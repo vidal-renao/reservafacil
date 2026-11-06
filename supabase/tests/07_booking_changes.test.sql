@@ -99,6 +99,7 @@ insert into r values ('bresch', to_jsonb(tap_h.mk(tap_h.slot(14), tap_h.slot(16)
 select is(tap_h.cancel('tokResch')->>'code', 'not_modifiable', 'una reserva ya modificada no se cancela');
 
 -- REQ-033: modificar la fecha ------------------------------------------------------
+insert into r values ('hits0', to_jsonb((select count(*)::int from private.rate_limit_hits)));
 insert into r values ('m1', to_jsonb(tap_h.mk(tap_h.slot(20), tap_h.slot(22), p_tok => 'tokM')));
 insert into r values ('m1res', tap_h.resched(tap_h.slot(40), 'tokM'));
 select is((select v->>'ok' from r where k = 'm1res'), 'true', 'el cliente modifica su reserva a otro hueco');
@@ -148,7 +149,7 @@ select is((select count(*)::int from public.bookings where id = (select (v->>'bo
 insert into r values ('m8', to_jsonb(tap_h.mk(tap_h.slot(130), tap_h.slot(132), p_cust => tap_h.u('cuAcc'))));
 select is(public.reschedule_as_customer(tap_h.slot(140), null, tap_h.u('uC'), (select (v#>>'{}')::uuid from r where k = 'm8'), null)->>'ok', 'true', 'la cuenta modifica su reserva por usuario + id');
 select is(public.reschedule_as_customer(tap_h.slot(150), null, tap_h.u('uE'), (select (v#>>'{}')::uuid from r where k = 'm8'), null)->>'code', 'not_found', 'otro usuario no modifica la reserva ajena');
-select is((select count(*)::int from private.rate_limit_hits), 0, 'modificar no cuenta como reserva nueva en los límites de uso');
+select is((select count(*)::int from private.rate_limit_hits), (select (v#>>'{}')::int from r where k = 'hits0'), 'modificar no cuenta como reserva nueva en los límites de uso');
 
 -- REQ-013, REQ-016: personal ------------------------------------------------------
 select tap_h.act('uO');
