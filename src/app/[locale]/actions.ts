@@ -82,7 +82,9 @@ export async function signupAction(locale: Locale, form: FormData): Promise<void
   // El límite de frecuencia de correos (429) solo salta si ya se envió uno a ese email: tratarlo como error delataría que
   // la cuenta existe y no está confirmada, así que da la misma respuesta que un registro normal. Cualquier otro fallo que
   // no dependa de la cuenta no debe decir «revisa tu correo».
-  if (error && error.code !== 'over_email_send_rate_limit' && error.status !== 429) return go('/signup', { status: 'error' });
+  // GoTrue responde 422 user_already_exists a un email ya registrado y confirmado: en pantalla es igual que un alta normal.
+  const sameAsSuccess = error?.code === 'over_email_send_rate_limit' || error?.code === 'user_already_exists' || error?.status === 429;
+  if (error && !sameAsSuccess) return go('/signup', { status: 'error' });
   return go('/signup', { status: 'check' });
 }
 
