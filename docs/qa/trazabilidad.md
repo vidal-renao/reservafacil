@@ -4,14 +4,14 @@ Creada en T-01. Cada tarea rellena sus filas con la prueba y el enlace a su evid
 
 | ID | Requisito | Tarea | Prueba | Evidencia |
 |---|---|---|---|---|
-| REQ-001 | Alta por invitación (D-1) | T-02, T-05 | | |
-| REQ-002 | Invitar empleados | T-02, T-05 | | |
+| REQ-001 | Alta por invitación (D-1) | T-02, T-05 | PARCIAL (T-02): tabla `private.company_invitations`, hash de 32 bytes y acceso solo desde servidor. Falta el flujo de alta (T-05). `supabase/tests/01_schema_constraints.test.sql`, `00_rls_catalog.test.sql` | [T-02](T-02.md) |
+| REQ-002 | Invitar empleados | T-02, T-05 | PARCIAL (T-02): `staff_invitations` con hash, caducidad y lectura solo del owner (sin `token_hash`). Falta el flujo de aceptación (T-05). `01_`, `02_rls_two_companies.test.sql` | [T-02](T-02.md) |
 | REQ-003 | Login de personal | T-05 | | |
 | REQ-004 | Cuenta de cliente (D-2) | T-05 | | |
 | REQ-005 | Reserva con enlace | T-05 | | |
-| REQ-006 | Servicios | T-02, T-06 | | |
-| REQ-007 | Servicios por empleado | T-02, T-06 | | |
-| REQ-008 | Horarios y ausencias | T-02, T-06 | | |
+| REQ-006 | Servicios | T-02, T-06 | PARCIAL (T-02): restricciones de duración y precio y permisos del owner. Faltan las pantallas (T-06). `01_`, `02_` | [T-02](T-02.md) |
+| REQ-007 | Servicios por empleado | T-02, T-06 | PARCIAL (T-02): `employee_services` con claves compuestas y permisos. Falta ocultar servicios sin empleados en la página pública (T-06/T-07). `01_`, `02_` | [T-02](T-02.md) |
+| REQ-008 | Horarios y ausencias | T-02, T-06 | PARCIAL (T-02): horarios sin solapes (EXCLUDE), ausencias válidas y permisos owner/employee. Falta el aviso de ausencia sobre reserva activa (T-03). `01_`, `02_` | [T-02](T-02.md) |
 | REQ-009 | Disponibilidad | T-04 | | |
 | REQ-010 | Calendario interno | T-06 | | |
 | REQ-011 | Crear reserva | T-03, T-07 | | |
@@ -27,12 +27,12 @@ Creada en T-01. Cada tarea rellena sus filas con la prueba y el enlace a su evid
 | REQ-021 | Consentimiento de SMS | T-08 | | |
 | REQ-022 | Idiomas | T-09 | | |
 | REQ-023 | PWA | T-09 | | |
-| REQ-030 | Baja de empleado | T-02, T-05 | | |
+| REQ-030 | Baja de empleado | T-02, T-05 | PARCIAL (T-02): la baja corta el acceso en la siguiente consulta y no se puede dejar la empresa sin owner. Falta el flujo de baja y reasignación de reservas (T-05/T-06). `01_`, `02_` | [T-02](T-02.md) |
 | REQ-031 | Acceso de cliente | T-05 | | |
 | REQ-032 | Perfil público | T-06, T-07 | | |
 | REQ-033 | Modificar fecha | T-03, T-07 | | |
 | REQ-034 | Calendario de días libres | T-04, T-07 | | |
-| REQ-024 | Aislamiento | T-02, T-03, T-10 | | |
+| REQ-024 | Aislamiento | T-02, T-03, T-10 | PARCIAL (T-02): RLS forzada en las tablas de T-02, probada con dos empresas y seis actores, y mutaciones detectadas. Faltan las tablas de T-03 en adelante. `00_`, `02_` | [T-02](T-02.md) |
 | REQ-025 | Permisos por rol | T-10 | | |
 | REQ-026 | Validación | T-03, T-05 | | |
 | REQ-027 | Auditoría | T-03 | | |

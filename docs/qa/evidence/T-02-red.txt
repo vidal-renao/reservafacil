@@ -1,0 +1,33 @@
+Connecting to local database...
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql:58: ERROR:  schema "private" does not exist
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql ......... 
+Dubious, test returned 3 (wstat 768, 0x300)
+Failed 1/7 subtests 
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/01_schema_constraints.test.sql:11: ERROR:  relation "public.companies" does not exist
+LINE 1: insert into public.companies (id, slug, name) values
+                    ^
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/01_schema_constraints.test.sql .. 
+Dubious, test returned 3 (wstat 768, 0x300)
+Failed 30/30 subtests 
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/02_rls_two_companies.test.sql:66: ERROR:  relation "public.companies" does not exist
+LINE 1: insert into public.companies (id, slug, name) values
+                    ^
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/02_rls_two_companies.test.sql ... 
+Dubious, test returned 3 (wstat 768, 0x300)
+Failed 83/83 subtests 
+
+Test Summary Report
+-------------------
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql       (Wstat: 768 (exited 3) Tests: 6 Failed: 0)
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 7 tests but ran 6.
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/01_schema_constraints.test.sql (Wstat: 768 (exited 3) Tests: 0 Failed: 0)
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 30 tests but ran 0.
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/02_rls_two_companies.test.sql (Wstat: 768 (exited 3) Tests: 0 Failed: 0)
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 83 tests but ran 0.
+Files=3, Tests=6,  0 wallclock secs ( 0.07 usr  0.04 sys +  0.05 cusr  0.04 csys =  0.20 CPU)
+Result: FAIL
+error running container: exit 1
+Try rerunning the command with --debug to troubleshoot the error.

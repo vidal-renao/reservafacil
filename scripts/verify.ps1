@@ -85,9 +85,11 @@ foreach ($s in @('lint', 'typecheck', 'test:unit')) {
     if (Test-NpmScript $s $s) { Invoke-Stage $s 'npm' @('run', $s, '--silent') }
 }
 
-# Base de datos: lint de esquema y pruebas pgTAP. Sin pruebas .sql la etapa queda PENDING.
+# Base de datos: aplica las migraciones pendientes, lint de esquema y pruebas pgTAP.
+# Sin pruebas .sql la etapa queda PENDING.
 $hasDbTests = (Test-Path 'supabase/tests') -and @(Get-ChildItem 'supabase/tests' -Filter '*.sql' -Recurse).Count -gt 0
 if ($hasDbTests) {
+    if (Test-Path 'supabase/migrations') { Invoke-Stage 'db migrate' 'supabase' @('migration', 'up') }
     Invoke-Stage 'db lint' 'supabase' @('db', 'lint', '--fail-on', 'warning')
     Invoke-Stage 'db test (pgTAP)' 'supabase' @('test', 'db')
 } else {

@@ -1,0 +1,43 @@
+Mutaciones aplicadas a mano sobre la BD local; despues se restauro con supabase db reset.
+### M1: weekly_schedules_select using (true) -> el employee veria horarios ajenos
+      1 # Failed test 1: "owner A ve solo los datos de su empresa"
+      1 # Failed test 5: "employee A ve su empresa y solo su horario y sus ausencias"
+      1 # Failed test 6: "employee A dado de baja no ve nada"
+      1 # Failed test 7: "owner B ve solo los datos de la empresa B"
+      1 # Failed test 83: "REQ-030: employee A pierde todo el acceso en la siguiente consulta"
+      1 # Failed test 8: "cliente con cuenta ve solo sus propias fichas de cliente"
+      1 # Failed test 9: "usuario autenticado sin membresía no ve nada"
+      1 Failed 7/83 subtests 
+      1 Result: FAIL
+### M2: is_member siempre true -> aislamiento entre empresas roto
+      1 # Failed test 1: "owner A ve solo los datos de su empresa"
+      1 # Failed test 5: "employee A ve su empresa y solo su horario y sus ausencias"
+      1 # Failed test 6: "employee A dado de baja no ve nada"
+      1 # Failed test 7: "owner B ve solo los datos de la empresa B"
+      1 # Failed test 83: "REQ-030: employee A pierde todo el acceso en la siguiente consulta"
+      1 # Failed test 8: "cliente con cuenta ve solo sus propias fichas de cliente"
+      1 # Failed test 9: "usuario autenticado sin membresía no ve nada"
+      1 Failed 7/83 subtests 
+      1 Result: FAIL
+### M3: is_member ignora 'active' -> la baja no cortaria el acceso (REQ-030)
+      1 # Failed test 6: "employee A dado de baja no ve nada"
+      1 # Failed test 83: "REQ-030: employee A pierde todo el acceso en la siguiente consulta"
+      1 Failed 2/83 subtests 
+      1 Result: FAIL
+### M4: SELECT completo en staff_invitations -> token_hash legible
+      1 # Failed test 3: "nadie lee token_hash desde la API"
+      1 # Failed test 6: "employee A dado de baja no ve nada"
+      1 # Failed test 83: "REQ-030: employee A pierde todo el acceso en la siguiente consulta"
+      1 Failed 3/83 subtests 
+      1 Result: FAIL
+### M5: anon con SELECT en companies
+      1 # Failed test 10: "anónimo no tiene acceso a ninguna tabla"
+      1 # Failed test 3: "anon no tiene privilegios sobre ninguna tabla ni vista de public"
+      1 # Failed test 3: "nadie lee token_hash desde la API"
+      1 # Failed test 6: "employee A dado de baja no ve nada"
+      1 # Failed test 83: "REQ-030: employee A pierde todo el acceso en la siguiente consulta"
+      1 Failed 1/7 subtests 
+      1 Failed 4/83 subtests 
+      1 Result: FAIL
+Files=3, Tests=120,  1 wallclock secs ( 0.08 usr  0.02 sys +  0.06 cusr  0.05 csys =  0.21 CPU)
+Result: PASS

@@ -1,0 +1,9 @@
+(R-06: lint con tipos; JSON.parse devuelve any y se propaga; el archivo se borro despues)
+
+C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\src\lib\zz_bad.ts
+  2:9   error  Unsafe assignment of an `any` value            @typescript-eslint/no-unsafe-assignment
+  3:3   error  Unsafe return of a value of type `any`         @typescript-eslint/no-unsafe-return
+  3:15  error  Unsafe member access .valor on an `any` value  @typescript-eslint/no-unsafe-member-access
+
+✖ 3 problems (3 errors, 0 warnings)
+
