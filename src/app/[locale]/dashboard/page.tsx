@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
 import { deactivateEmployeeAction, inviteStaffAction } from '@/app/[locale]/actions';
-import { redirect } from '@/i18n/navigation';
+import { Link, redirect } from '@/i18n/navigation';
 import { getCurrentUser } from '@/lib/auth';
 import { first, formatDateTime, pageLocale, type SearchParams } from '@/lib/page';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -18,6 +18,7 @@ export default async function DashboardPage({ params, searchParams }: { params: 
   const locale = await pageLocale(params);
   const query = await searchParams;
   const t = await getTranslations({ locale, namespace: 'dashboard' });
+  const c = await getTranslations({ locale, namespace: 'panel.calendar' });
   const user = await getCurrentUser();
   if (!user) return redirect({ href: { pathname: '/login', query: { next: `/${locale}/dashboard` } }, locale });
 
@@ -101,6 +102,9 @@ export default async function DashboardPage({ params, searchParams }: { params: 
             <span>
               {employee.display_name} · {employee.active ? t('active') : t('inactive')}
             </span>
+            {isOwner && !employee.active ? (
+              <Link href={{ pathname: '/dashboard/calendar', query: { view: 'upcoming', employee: employee.id } }}>{c('viewBookings')}</Link>
+            ) : null}
             {isOwner && employee.active ? (
               <form action={deactivateEmployeeAction.bind(null, locale, employee.id)}>
                 <button type="submit" className="secondary">

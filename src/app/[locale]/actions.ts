@@ -47,7 +47,8 @@ export async function loginAction(locale: Locale, form: FormData): Promise<void>
   if (error) return go('/login', { error: '1' });
   if (next) return nextRedirect(next);
   const { data } = await supabase.from('memberships').select('company_id').eq('active', true).limit(1);
-  return go(Array.isArray(data) && data.length > 0 ? '/dashboard' : '/account');
+  // El personal llega al calendario (REQ-003); quien solo es cliente, a su cuenta.
+  return go(Array.isArray(data) && data.length > 0 ? '/dashboard/calendar' : '/account');
 }
 
 export async function logoutAction(locale: Locale): Promise<void> {

@@ -1,0 +1,16 @@
+Running 12 tests using 1 worker
+
+  ok  1 [chromium] › tests\e2e\panel-calendar.spec.ts:68:1 › REQ-003: tras iniciar sesión el personal llega al calendario (3.9s)
+  ok  2 [chromium] › tests\e2e\panel-calendar.spec.ts:80:1 › REQ-010: el owner ve el calendario de todos y el empleado solo el suyo (aunque también sea cliente de otra reserva) (6.0s)
+  ok  3 [chromium] › tests\e2e\panel-calendar.spec.ts:124:1 › REQ-010: la vista semanal respeta los días de Zúrich, también en la semana del cambio de hora (3.8s)
+  ok  4 [chromium] › tests\e2e\panel-calendar.spec.ts:152:1 › REQ-016: el owner cancela una reserva sin límite de tiempo, queda registrado quién y se avisa de informar al cliente (3.8s)
+  ok  5 [chromium] › tests\e2e\panel-calendar.spec.ts:173:1 › REQ-016: un empleado no cancela la reserva de otro aunque fuerce el identificador (4.4s)
+  ok  6 [chromium] › tests\e2e\panel-calendar.spec.ts:195:1 › REQ-013: el owner crea una reserva interna eligiendo un hueco libre; se registra el consentimiento declarado (4.3s)
+  ok  7 [chromium] › tests\e2e\panel-calendar.spec.ts:235:1 › REQ-013: sin email ni teléfono basta el nombre; el consentimiento sin teléfono no se registra; nombre vacío se rechaza (4.4s)
+  ok  8 [chromium] › tests\e2e\panel-calendar.spec.ts:262:1 › REQ-012/013: si el hueco se ocupa entre la consulta y la confirmación se avisa y no se crea una segunda reserva (2.8s)
+  ok  9 [chromium] › tests\e2e\panel-calendar.spec.ts:280:1 › REQ-013: un empleado solo reserva para sí mismo; forzar a otro empleado se rechaza (5.5s)
+  ok 10 [chromium] › tests\e2e\panel-calendar.spec.ts:309:1 › REQ-030: las reservas futuras de un empleado dado de baja se reasignan o se cancelan desde el calendario (7.0s)
+  ok 11 [chromium] › tests\e2e\panel-calendar.spec.ts:358:1 › REQ-030: un empleado no reasigna reservas y la reasignación fuerza al destino que se pide (2.9s)
+  ok 12 [chromium] › tests\e2e\panel-calendar.spec.ts:374:1 › el calendario y la reserva interna cumplen axe y caben en 375 px (8.9s)
+
+  12 passed (1.4m)

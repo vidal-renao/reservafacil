@@ -3,8 +3,20 @@
 import { goer } from '@/lib/go';
 import type { Locale } from '@/lib/locales';
 import { requireMembership, type Membership } from '@/lib/membership';
-import { absenceSchema, assignEmployeesSchema, idSchema, profileSchema, scheduleSchema, serviceSchema } from '@/lib/panel-schemas';
+import {
+  absenceSchema,
+  assignEmployeesSchema,
+  bookInternalSchema,
+  bookingIdSchema,
+  idSchema,
+  profileSchema,
+  reassignSchema,
+  scheduleSchema,
+  serviceSchema,
+} from '@/lib/panel-schemas';
 import { rangeLiteral } from '@/lib/ranges';
+import { userRpc } from '@/lib/rpc';
+import { isValidDateString, localDateOf } from '@/lib/zurich';
 import { z } from 'zod';
 
 // Acciones del panel del salón. Cada una vuelve a comprobar sesión, empresa y rol en el servidor: nada del formulario (ni el
@@ -215,4 +227,81 @@ export async function deleteAbsenceAction(locale: Locale, form: FormData): Promi
   if (error) return go(SCHEDULE, { ...back, error: 'invalid' });
   if (!data || data.length === 0) return go(SCHEDULE, { ...back, error: 'notfound' });
   return go(SCHEDULE, { ...back, saved: '1' });
+}
+
+// --- Calendario: cancelar, reasignar y reservar por teléfono (REQ-013, REQ-016, REQ-030) --------------------------------
+
+const CALENDAR = '/dashboard/calendar';
+
+/** Vuelve a la misma vista del calendario. Solo se aceptan valores conocidos: nada del formulario se refleja sin validar. */
+function calendarBack(form: FormData): Record<string, string> {
+  const back: Record<string, string> = {};
+  const view = field(form, 'view');
+  if (view === 'day' || view === 'week' || view === 'upcoming') back.view = view;
+  const date = field(form, 'date');
+  if (isValidDateString(date)) back.date = date;
+  const employee = z.uuid().safeParse(field(form, 'employee'));
+  if (employee.success) back.employee = employee.data;
+  return back;
+}
+
+export async function cancelBookingAction(locale: Locale, form: FormData): Promise<void> {
+  const go = goer(locale);
+  const m = await requireMembership(locale, CALENDAR);
+  const back = calendarBack(form);
+  if (!m) return go(CALENDAR, { ...back, error: 'notfound' });
+  const id = bookingIdSchema.safeParse({ bookingId: field(form, 'bookingId') });
+  if (!id.success) return go(CALENDAR, { ...back, error: 'invalid' });
+  const result = await userRpc(m.supabase).cancelAsStaff(id.data.bookingId);
+  if (!result.ok) return go(CALENDAR, { ...back, error: result.code === 'invalid_input' ? 'invalid' : 'notfound' });
+  // El aviso al cliente (REQ-016) llega con las notificaciones (T-08): hasta entonces la pantalla pide avisar en persona.
+  return go(CALENDAR, { ...back, cancelled: id.data.bookingId });
+}
+
+export async function reassignBookingAction(locale: Locale, form: FormData): Promise<void> {
+  const go = goer(locale);
+  const m = await requireMembership(locale, CALENDAR);
+  const back = calendarBack(form);
+  if (!m) return go(CALENDAR, { ...back, error: 'notfound' });
+  const parsed = reassignSchema.safeParse({ bookingId: field(form, 'bookingId'), employeeId: field(form, 'newEmployeeId') });
+  if (!parsed.success) return go(CALENDAR, { ...back, error: 'invalid' });
+  const result = await userRpc(m.supabase).reassignBooking(parsed.data.bookingId, parsed.data.employeeId);
+  if (result.ok) return go(CALENDAR, { ...back, reassigned: '1' });
+  if (result.code === 'slot_taken') return go(CALENDAR, { ...back, reassign: 'slotTaken' });
+  if (result.code === 'absent') return go(CALENDAR, { ...back, reassign: 'absent' });
+  if (result.code === 'not_found' || result.code === 'forbidden') return go(CALENDAR, { ...back, error: 'notfound' });
+  return go(CALENDAR, { ...back, reassign: 'cannot' });
+}
+
+export async function bookInternalAction(locale: Locale, form: FormData): Promise<void> {
+  const go = goer(locale);
+  const NEW = '/dashboard/calendar/new';
+  const m = await requireMembership(locale, NEW);
+  const context: Record<string, string> = {};
+  const service = z.uuid().safeParse(field(form, 'serviceId'));
+  const employee = z.uuid().safeParse(field(form, 'employeeId'));
+  const date = field(form, 'date');
+  if (service.success) context.service = service.data;
+  if (employee.success) context.employee = employee.data;
+  if (isValidDateString(date)) context.date = date;
+  if (!m) return go(NEW, { ...context, error: 'notfound' });
+
+  const parsed = bookInternalSchema.safeParse({
+    serviceId: field(form, 'serviceId'),
+    employeeId: field(form, 'employeeId'),
+    start: field(form, 'start'),
+    name: field(form, 'name'),
+    email: field(form, 'email'),
+    phone: field(form, 'phone'),
+    smsConsentDeclared: field(form, 'smsConsentDeclared') || undefined,
+  });
+  if (!parsed.success) return go(NEW, { ...context, error: 'invalid' });
+
+  // La empresa es la de la sesión, nunca la del formulario. Un empleado solo reserva para sí mismo: lo exige la función.
+  const result = await userRpc(m.supabase).bookInternal({ companyId: m.companyId, ...parsed.data });
+  if (result.ok) return go(CALENDAR, { view: 'day', date: localDateOf(new Date(parsed.data.start)), booked: '1' });
+  if (result.code === 'slot_taken') return go(NEW, { ...context, error: 'slotTaken' });
+  if (result.code === 'invalid_input') return go(NEW, { ...context, error: 'invalid' });
+  if (result.code === 'forbidden' || result.code === 'not_found') return go(NEW, { ...context, error: 'notfound' });
+  return go(NEW, { ...context, error: 'unavailable' });
 }

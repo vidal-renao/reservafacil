@@ -29,6 +29,14 @@ const bookingByTokenResult = result.extend({
     .nullish(),
 });
 
+const bookingResult = result.extend({
+  booking_id: z.uuid().nullish(),
+  employee_id: z.uuid().nullish(),
+  token: z.string().nullish(),
+  changed: z.boolean().nullish(),
+});
+const slotRow = z.object({ slot_start: z.string() });
+
 const publicProfileResult = result.extend({
   company: z.object({ name: z.string(), address: z.string().nullable(), phone: z.string().nullable() }).nullish(),
   services: z
@@ -52,6 +60,48 @@ export function userRpc(client: SupabaseServerClient) {
       const response = await client.rpc('my_bookings');
       if (response.error) throw new Error('my_bookings falló');
       return z.array(myBookingRow).parse(response.data);
+    },
+    /** Cancelación por el salón (owner o empleado asignado), sin límite de tiempo. */
+    async cancelAsStaff(bookingId: string) {
+      const response = await client.rpc('cancel_as_staff', { p_booking: bookingId });
+      if (response.error) throw new Error('cancel_as_staff falló');
+      return bookingResult.parse(response.data);
+    },
+    /** Reasignación a otro empleado (solo owner): encadena la reserva y conserva el enlace del cliente. */
+    async reassignBooking(bookingId: string, employeeId: string) {
+      const response = await client.rpc('reassign_booking', { p_booking: bookingId, p_employee: employeeId });
+      if (response.error) throw new Error('reassign_booking falló');
+      return bookingResult.parse(response.data);
+    },
+    /** Reserva por teléfono o en persona; el servidor aplica las mismas reglas que a una reserva pública. */
+    async bookInternal(input: {
+      companyId: string;
+      serviceId: string;
+      employeeId: string;
+      start: string;
+      name: string;
+      email: string | null;
+      phone: string | null;
+      smsConsentDeclared: boolean;
+    }) {
+      const response = await client.rpc('book_internal', {
+        p_company: input.companyId,
+        p_service: input.serviceId,
+        p_employee: input.employeeId,
+        p_start: input.start,
+        p_name: input.name,
+        p_email: input.email,
+        p_phone: input.phone,
+        p_sms_consent_declared: input.smsConsentDeclared,
+      });
+      if (response.error) throw new Error('book_internal falló');
+      return bookingResult.parse(response.data);
+    },
+    /** Huecos libres de un día (día local AAAA-MM-DD) para un servicio y un empleado de la empresa. */
+    async availableSlots(slug: string, serviceId: string, employeeId: string, day: string) {
+      const response = await client.rpc('available_slots', { p_slug: slug, p_service: serviceId, p_employee: employeeId, p_day: day });
+      if (response.error) throw new Error('available_slots falló');
+      return z.array(slotRow).parse(response.data);
     },
     async createStaffInvitation(companyId: string, email: string) {
       const response = await client.rpc('create_staff_invitation', { p_company: companyId, p_email: email });
