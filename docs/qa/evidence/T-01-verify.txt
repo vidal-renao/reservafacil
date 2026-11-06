@@ -15,8 +15,8 @@
 
  Test Files  1 passed (1)
       Tests  5 passed (5)
-   Start at  11:38:38
-   Duration  239ms (import 45%, transform 28%, worker 16%, tests 11%, environment 1%)
+   Start at  11:43:13
+   Duration  420ms (transform 54%, import 27%, worker 11%, tests 7%)
 
 [PASS] test:unit 
 
@@ -34,7 +34,7 @@ We recommend updating regularly for new features and bug fixes: https://supabase
 Connecting to local database...
 /Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql .. ok
 All tests successful.
-Files=1, Tests=2,  0 wallclock secs ( 0.05 usr  0.01 sys +  0.01 cusr  0.01 csys =  0.08 CPU)
+Files=1, Tests=2,  0 wallclock secs ( 0.03 usr  0.02 sys +  0.02 cusr  0.00 csys =  0.07 CPU)
 Result: PASS
 A new version of Supabase CLI is available: v3.0.0 (currently installed v2.95.4)
 We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
@@ -47,8 +47,8 @@ We recommend updating regularly for new features and bug fixes: https://supabase
 
  Test Files  1 passed (1)
       Tests  5 passed (5)
-   Start at  11:38:42
-   Duration  429ms (tests 52%, import 28%, transform 8%, setup 7%, worker 4%)
+   Start at  11:43:18
+   Duration  473ms (tests 48%, import 23%, transform 19%, setup 6%, worker 4%)
 
 [PASS] test:integration 
 
@@ -56,11 +56,11 @@ We recommend updating regularly for new features and bug fixes: https://supabase
 
 Running 3 tests using 1 worker
 
-  ok 1 [chromium] › tests\e2e\home.spec.ts:4:1 › la página inicial en alemán carga con lang="de" (413ms)
-  ok 2 [chromium] › tests\e2e\home.spec.ts:10:1 › la página inicial no tiene violaciones de accesibilidad detectables por axe (1.1s)
-  ok 3 [chromium] › tests\e2e\home.spec.ts:16:1 › no hay scroll horizontal a 375 px (NFR-002) (349ms)
+  ok 1 [chromium] › tests\e2e\home.spec.ts:4:1 › la página inicial en alemán carga con lang="de" (436ms)
+  ok 2 [chromium] › tests\e2e\home.spec.ts:10:1 › la página inicial no tiene violaciones de accesibilidad detectables por axe (992ms)
+  ok 3 [chromium] › tests\e2e\home.spec.ts:16:1 › no hay scroll horizontal a 375 px (NFR-002) (259ms)
 
-  3 passed (15.5s)
+  3 passed (20.3s)
 [PASS] test:e2e 
 
 == Resumen
