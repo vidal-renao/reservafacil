@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr';
 import createIntlMiddleware from 'next-intl/middleware';
 import type { NextRequest } from 'next/server';
 import { routing } from './i18n/routing';
+import { sessionCookieOptions } from './lib/supabase/cookies';
 
 // Next.js 16: el antiguo «middleware» se llama «proxy» (ADR-0003). Un único proxy hace dos cosas: enrutar por idioma
 // (next-intl) y refrescar la sesión de Supabase en cada petición. No toma decisiones de autorización: cada página y cada
@@ -22,7 +23,7 @@ export async function proxy(request: NextRequest) {
         cookies: {
           getAll: () => request.cookies.getAll(),
           setAll: (list) => {
-            for (const { name, value, options } of list) response.cookies.set(name, value, options);
+            for (const { name, value, options } of list) response.cookies.set(name, value, sessionCookieOptions(options));
           },
         },
       });

@@ -29,8 +29,23 @@ const bookingByTokenResult = result.extend({
     .nullish(),
 });
 
+const myBookingRow = z.object({
+  id: z.uuid(),
+  status: z.enum(['confirmed', 'cancelled', 'rescheduled']),
+  period: z.string(),
+  service_name: z.string(),
+  employee_name: z.string(),
+  company_name: z.string(),
+});
+
 export function userRpc(client: SupabaseServerClient) {
   return {
+    /** Las reservas del propio usuario (por cuenta o por email verificado), no las de todo su salón. */
+    async myBookings() {
+      const response = await client.rpc('my_bookings');
+      if (response.error) throw new Error('my_bookings falló');
+      return z.array(myBookingRow).parse(response.data);
+    },
     async createStaffInvitation(companyId: string, email: string) {
       const response = await client.rpc('create_staff_invitation', { p_company: companyId, p_email: email });
       if (response.error) throw new Error('create_staff_invitation falló');

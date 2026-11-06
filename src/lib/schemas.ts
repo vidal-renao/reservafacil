@@ -53,5 +53,6 @@ export const deactivateEmployeeSchema = z.object({ employeeId: z.uuid() });
 
 export const confirmParamsSchema = z.object({
   token_hash: z.string().min(10).max(200),
-  type: z.enum(['signup', 'email', 'recovery', 'invite', 'email_change', 'magiclink']),
+  // Solo los dos flujos que usa la aplicación: confirmar la cuenta y recuperar la contraseña.
+  type: z.enum(['signup', 'recovery']),
 });

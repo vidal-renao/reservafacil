@@ -12,8 +12,19 @@ const config: NextConfig = {
   headers() {
     // Las páginas con un token en la ruta no deben filtrarlo por la cabecera Referer ni guardarse en cachés.
     const tokenPages = ['/:locale/onboarding/:token', '/:locale/staff-invite/:token', '/:locale/booking/:token'];
-    return Promise.resolve(
-      tokenPages.map((source) => ({
+    return Promise.resolve([
+      // Para todas las rutas: sin marcos de terceros (clickjacking sobre acciones de un clic como «Desactivar»).
+      // Una CSP completa necesita nonces para los scripts de Next y queda como mejora pendiente.
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        ],
+      },
+      ...tokenPages.map((source) => ({
         source,
         headers: [
           { key: 'Referrer-Policy', value: 'no-referrer' },
@@ -21,7 +32,7 @@ const config: NextConfig = {
           { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
         ],
       })),
-    );
+    ]);
   },
 };
 

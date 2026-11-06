@@ -55,11 +55,22 @@ test('A-02: un enlace con dos token_hash o dos type se rechaza (fijación de ses
   await expect(page).toHaveURL(/\/de\/login\?linkError=1$/);
 });
 
-test('A-02: el ataque completo (redirect_to con el token del atacante) no deja sesión', async ({ page }) => {
-  // El atacante pide a Auth un registro para el email de la víctima con un redirect_to que ya lleva su propio token_hash.
-  // El correo legítimo llegaría con dos token_hash; la ruta debe rechazarlo en lugar de usar el primero (el del atacante).
+test('A-02: el ataque completo con un token_hash VÁLIDO del atacante no deja a la víctima con la sesión del atacante', async ({ page }) => {
+  // 1) El atacante se registra con su propio email y obtiene de su correo un token_hash válido.
+  const attacker = uniqueEmail('atacante');
+  const own = await fetch(`${SUPABASE_URL}/auth/v1/signup?redirect_to=${encodeURIComponent('http://localhost:3100/auth/confirm?next=/de/account')}`, {
+    method: 'POST',
+    headers: { apikey: ANON_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: attacker, password: PASSWORD }),
+  });
+  expect(own.ok).toBe(true);
+  const attackerLink = (await waitForMail(attacker, 'ReservaFácil')).links.find((href) => href.includes('/auth/confirm')) ?? '';
+  const attackerHash = new URL(attackerLink).searchParams.get('token_hash');
+  expect(attackerHash).toBeTruthy();
+
+  // 2) Pide a Auth un registro para el email de la víctima con un redirect_to que ya lleva el token del atacante.
   const victim = uniqueEmail('victima');
-  const redirectTo = 'http://localhost:3100/auth/confirm?token_hash=ATACANTE1234567890ATACANTE1234567890&type=recovery&next=/de/reset-password';
+  const redirectTo = `http://localhost:3100/auth/confirm?token_hash=${attackerHash}&type=signup&next=/de/account`;
   const response = await fetch(`${SUPABASE_URL}/auth/v1/signup?redirect_to=${encodeURIComponent(redirectTo)}`, {
     method: 'POST',
     headers: { apikey: ANON_KEY, 'Content-Type': 'application/json' },
@@ -67,12 +78,12 @@ test('A-02: el ataque completo (redirect_to con el token del atacante) no deja s
   });
   expect(response.ok).toBe(true);
 
-  const mail = await waitForMail(victim, 'ReservaFácil');
-  const link = mail.links.find((href) => href.includes('/auth/confirm'));
-  expect(link).toBeTruthy();
-  expect(link?.match(/token_hash=/g)?.length, 'el correo trae dos token_hash').toBe(2);
+  // 3) El correo AUTÉNTICO de la víctima llega con dos token_hash, el del atacante primero.
+  const link = (await waitForMail(victim, 'ReservaFácil')).links.find((href) => href.includes('/auth/confirm')) ?? '';
+  expect(link.match(/token_hash=/g)?.length, 'el correo trae dos token_hash').toBe(2);
 
-  await page.goto(link ?? '');
+  // 4) La víctima abre su enlace: no debe quedar con la sesión del atacante.
+  await page.goto(link);
   await expect(page).toHaveURL(/\/de\/login\?linkError=1$/);
   await page.goto('/de/account');
   await expect(page).toHaveURL(/\/de\/login/);

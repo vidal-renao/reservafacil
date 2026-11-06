@@ -1,0 +1,5 @@
+(ataque completo contra el código SIN corregir)
+    Error: expect(page).toHaveURL(expected) failed
+    Expected pattern: /\/de\/login\?linkError=1$/
+    Received string:  "http://localhost:3100/de/account"
+  1 failed

@@ -1,0 +1,4 @@
+Error: Cannot find module 'C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\scripts\create-company-invitation.mjs'
+     × genera un token de 256 bits, guarda solo su hash y caduca a los 7 días 205ms
+     × la invitación generada sirve para dar de alta una empresa, una sola vez 198ms
+     × cada ejecución genera un token distinto 203ms

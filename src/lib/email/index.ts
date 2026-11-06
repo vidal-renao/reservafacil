@@ -1,7 +1,7 @@
 import 'server-only';
 import nodemailer from 'nodemailer';
 import { getEnv } from '../env';
-import { assertEmailHostAllowed } from './guard';
+import { assertEmailHostAllowed, isLocalHost } from './guard';
 
 export interface EmailMessage {
   to: string;
@@ -22,7 +22,8 @@ export async function sendEmail(message: EmailMessage): Promise<void> {
     host: env.SMTP_HOST,
     port: env.SMTP_PORT,
     secure: false,
-    ignoreTLS: true,
+    // Mailpit local no usa TLS. Con cualquier otro servidor (solo si EMAIL_REAL_ENABLED=true) el cifrado es obligatorio.
+    ...(isLocalHost(env.SMTP_HOST) ? { ignoreTLS: true } : { requireTLS: true }),
   });
   await transport.sendMail({
     from: env.EMAIL_FROM,

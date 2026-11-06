@@ -27,7 +27,8 @@ export default async function DashboardPage({ params, searchParams }: { params: 
     .from('memberships')
     .select('company_id, role, companies(name, slug)')
     .eq('user_id', user.id)
-    .eq('active', true);
+    .eq('active', true)
+    .order('created_at');
   const memberships = z.array(membershipRow).safeParse(rawMemberships);
   const membership = memberships.success ? memberships.data[0] : undefined;
 

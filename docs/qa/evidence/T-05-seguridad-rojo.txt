@@ -1,0 +1,3 @@
+    Error: expect(locator).toBeVisible() failed
+  10 failed
+  2 passed (1.1m)

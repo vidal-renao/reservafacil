@@ -14,6 +14,12 @@ export async function GET(request: NextRequest) {
   const locale = next.split('/')[1] ?? 'de';
   const failure = NextResponse.redirect(new URL(`/${locale}/login?linkError=1`, APP_URL));
 
+  // Un enlace legítimo lleva exactamente un token_hash y un type. Si un atacante consigue que el redirect_to de la
+  // petición a Auth ya traiga el suyo, el correo auténtico llegaría con dos: se rechaza en lugar de usar el primero
+  // (fijación de sesión: la víctima quedaría dentro de la cuenta del atacante).
+  if (params.getAll('token_hash').length !== 1 || params.getAll('type').length !== 1 || params.getAll('next').length > 1) {
+    return failure;
+  }
   const parsed = confirmParamsSchema.safeParse({ token_hash: params.get('token_hash'), type: params.get('type') });
   if (!parsed.success) return failure;
 

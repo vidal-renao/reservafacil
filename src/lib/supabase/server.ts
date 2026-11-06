@@ -2,6 +2,7 @@ import 'server-only';
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 import { getEnv } from '../env';
+import { sessionCookieOptions } from './cookies';
 
 /**
  * Cliente de Supabase con la sesión del usuario (cookies). Usa la clave anónima, así que todo pasa por RLS.
@@ -15,7 +16,8 @@ export async function createSupabaseServerClient() {
       getAll: () => store.getAll(),
       setAll: (list) => {
         try {
-          for (const { name, value, options } of list) store.set(name, value, options);
+          // La aplicación no tiene cliente de navegador: la sesión nunca debe ser legible desde JavaScript.
+          for (const { name, value, options } of list) store.set(name, value, sessionCookieOptions(options));
         } catch {
           // Desde un Server Component no se pueden escribir cookies; el proxy ya refresca la sesión.
         }
