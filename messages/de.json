@@ -159,6 +159,30 @@
       "phone": "Telefon",
       "save": "Profil speichern",
       "view": "Öffentliche Seite ansehen"
+    },
+    "schedule": {
+      "title": "Arbeitszeiten",
+      "employee": "Mitarbeiter",
+      "show": "Anzeigen",
+      "weekly": "Wochenplan",
+      "noneWeekly": "Keine Arbeitszeiten eingetragen.",
+      "weekday": "Wochentag",
+      "from": "Von",
+      "to": "Bis",
+      "add": "Zeitraum hinzufügen",
+      "remove": "Löschen",
+      "absences": "Abwesenheiten",
+      "noneAbsences": "Keine Abwesenheiten eingetragen.",
+      "fromDate": "Von (Datum)",
+      "fromTime": "Von (Uhrzeit, optional)",
+      "toDate": "Bis (Datum)",
+      "toTime": "Bis (Uhrzeit, optional)",
+      "addAbsence": "Abwesenheit eintragen",
+      "absenceHint": "Ohne Uhrzeiten gelten ganze Tage. Zeiten in Zürcher Ortszeit.",
+      "overlap": "Dieser Zeitraum überschneidet sich mit einem bestehenden Zeitraum.",
+      "affected": "Abwesenheit gespeichert. Achtung: {count, plural, one {# bestehende Reservierung fällt} other {# bestehende Reservierungen fallen}} in diese Zeit und {count, plural, one {wurde} other {wurden}} nicht storniert. Bitte im Kalender prüfen.",
+      "noEmployee": "Für Ihr Konto gibt es keine Mitarbeiterkarte.",
+      "weekdays": "Wochentage"
     }
   },
   "public": {

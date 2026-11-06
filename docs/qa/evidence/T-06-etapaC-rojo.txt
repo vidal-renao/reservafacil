@@ -1,0 +1,10 @@
+    Error: expect(locator).toBeVisible() failed
+  8 failed
+    [chromium] › tests\e2e\panel-schedule.spec.ts:46:1 › REQ-008: el owner añade y borra un tramo del horario semanal de un empleado 
+    [chromium] › tests\e2e\panel-schedule.spec.ts:70:1 › REQ-008: se rechazan los tramos solapados con un mensaje claro y los tramos contiguos se permiten 
+    [chromium] › tests\e2e\panel-schedule.spec.ts:87:1 › REQ-008: un tramo con el final antes del inicio o con horas inválidas se rechaza en el servidor 
+    [chromium] › tests\e2e\panel-schedule.spec.ts:99:1 › REQ-008: un empleado gestiona solo lo suyo y no puede tocar el horario de otro 
+    [chromium] › tests\e2e\panel-schedule.spec.ts:130:1 › REQ-008: una ausencia se guarda en hora de Zúrich y avisa de las reservas afectadas sin cancelarlas 
+    [chromium] › tests\e2e\panel-schedule.spec.ts:158:1 › REQ-008: una ausencia sin reservas afectadas se guarda sin aviso; hora inexistente y rangos inválidos se rechazan 
+    [chromium] › tests\e2e\panel-schedule.spec.ts:193:1 › REQ-008: borrar una ausencia; el owner de otra empresa no puede borrar la de esta 
+    [chromium] › tests\e2e\panel-schedule.spec.ts:218:1 › la pantalla de horarios cumple axe y cabe en 375 px 

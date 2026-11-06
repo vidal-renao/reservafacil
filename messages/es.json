@@ -159,6 +159,30 @@
       "phone": "Teléfono",
       "save": "Guardar perfil",
       "view": "Ver la página pública"
+    },
+    "schedule": {
+      "title": "Horarios",
+      "employee": "Empleado",
+      "show": "Mostrar",
+      "weekly": "Horario semanal",
+      "noneWeekly": "No hay horarios registrados.",
+      "weekday": "Día de la semana",
+      "from": "Desde",
+      "to": "Hasta",
+      "add": "Añadir tramo",
+      "remove": "Borrar",
+      "absences": "Ausencias",
+      "noneAbsences": "No hay ausencias registradas.",
+      "fromDate": "Desde (fecha)",
+      "fromTime": "Desde (hora, opcional)",
+      "toDate": "Hasta (fecha)",
+      "toTime": "Hasta (hora, opcional)",
+      "addAbsence": "Registrar ausencia",
+      "absenceHint": "Sin horas se entienden días completos. Horas locales de Zúrich.",
+      "overlap": "Este tramo se solapa con uno existente.",
+      "affected": "Ausencia guardada. Atención: {count, plural, one {# reserva existente cae} other {# reservas existentes caen}} en este periodo y no {count, plural, one {se ha cancelado} other {se han cancelado}}. Revisa el calendario.",
+      "noEmployee": "Tu cuenta no tiene ficha de empleado.",
+      "weekdays": "Días de la semana"
     }
   },
   "public": {

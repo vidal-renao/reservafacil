@@ -2,8 +2,10 @@
 
 import { goer } from '@/lib/go';
 import type { Locale } from '@/lib/locales';
-import { requireMembership } from '@/lib/membership';
-import { assignEmployeesSchema, idSchema, profileSchema, serviceSchema } from '@/lib/panel-schemas';
+import { requireMembership, type Membership } from '@/lib/membership';
+import { absenceSchema, assignEmployeesSchema, idSchema, profileSchema, scheduleSchema, serviceSchema } from '@/lib/panel-schemas';
+import { rangeLiteral } from '@/lib/ranges';
+import { z } from 'zod';
 
 // Acciones del panel del salón. Cada una vuelve a comprobar sesión, empresa y rol en el servidor: nada del formulario (ni el
 // identificador de empresa ni el de empleado) se da por bueno, y toda escritura se hace con la sesión del usuario, así que RLS
@@ -112,4 +114,105 @@ export async function saveProfileAction(locale: Locale, form: FormData): Promise
   if (error) return go('/dashboard/profile', { error: 'invalid' });
   if (!data || data.length === 0) return go('/dashboard/profile', { error: 'notfound' });
   return go('/dashboard/profile', { saved: '1' });
+}
+
+// --- Horarios y ausencias (REQ-008) --------------------------------------------------------------------------------
+
+const SCHEDULE = '/dashboard/schedule';
+
+/** El owner gestiona a cualquiera de su empresa; un empleado, solo su propia ficha. RLS lo vuelve a exigir. */
+async function mayManage(m: Membership, employeeId: string): Promise<boolean> {
+  if (!m.isOwner) return m.myEmployeeId === employeeId;
+  const { data } = await m.supabase.from('employees').select('id').eq('id', employeeId).eq('company_id', m.companyId).maybeSingle();
+  return Boolean(data);
+}
+
+const employeeParam = (form: FormData): Record<string, string> => {
+  const parsed = z.uuid().safeParse(field(form, 'employeeId'));
+  return parsed.success ? { employee: parsed.data } : {};
+};
+
+export async function addScheduleAction(locale: Locale, form: FormData): Promise<void> {
+  const go = goer(locale);
+  const m = await requireMembership(locale, SCHEDULE);
+  if (!m) return go(SCHEDULE, { error: 'notfound' });
+  const back = employeeParam(form);
+  const parsed = scheduleSchema.safeParse({
+    employeeId: field(form, 'employeeId'),
+    weekday: field(form, 'weekday'),
+    start: field(form, 'start'),
+    end: field(form, 'end'),
+  });
+  if (!parsed.success) return go(SCHEDULE, { ...back, error: 'invalid' });
+  if (!(await mayManage(m, parsed.data.employeeId))) return go(SCHEDULE, { ...back, error: 'notfound' });
+  const { error } = await m.supabase.from('weekly_schedules').insert({
+    company_id: m.companyId,
+    employee_id: parsed.data.employeeId,
+    weekday: parsed.data.weekday,
+    start_min: parsed.data.startMin,
+    end_min: parsed.data.endMin,
+  });
+  // 23P01: restricción EXCLUDE (tramo solapado). 42501 / 23503: RLS o empleado de otra empresa.
+  if (error?.code === '23P01') return go(SCHEDULE, { ...back, error: 'overlap' });
+  if (error?.code === '42501' || error?.code === '23503') return go(SCHEDULE, { ...back, error: 'notfound' });
+  if (error) return go(SCHEDULE, { ...back, error: 'invalid' });
+  return go(SCHEDULE, { ...back, saved: '1' });
+}
+
+export async function deleteScheduleAction(locale: Locale, form: FormData): Promise<void> {
+  const go = goer(locale);
+  const m = await requireMembership(locale, SCHEDULE);
+  if (!m) return go(SCHEDULE, { error: 'notfound' });
+  const back = employeeParam(form);
+  const id = idSchema.safeParse({ id: field(form, 'id') });
+  if (!id.success) return go(SCHEDULE, { ...back, error: 'invalid' });
+  const { data, error } = await m.supabase.from('weekly_schedules').delete().eq('id', id.data.id).eq('company_id', m.companyId).select('id');
+  if (error) return go(SCHEDULE, { ...back, error: 'invalid' });
+  // RLS bloquea sin error: 0 filas = no existe o no es tuyo.
+  if (!data || data.length === 0) return go(SCHEDULE, { ...back, error: 'notfound' });
+  return go(SCHEDULE, { ...back, saved: '1' });
+}
+
+export async function addAbsenceAction(locale: Locale, form: FormData): Promise<void> {
+  const go = goer(locale);
+  const m = await requireMembership(locale, SCHEDULE);
+  if (!m) return go(SCHEDULE, { error: 'notfound' });
+  const back = employeeParam(form);
+  const parsed = absenceSchema.safeParse({
+    employeeId: field(form, 'employeeId'),
+    fromDate: field(form, 'fromDate'),
+    fromTime: field(form, 'fromTime'),
+    toDate: field(form, 'toDate'),
+    toTime: field(form, 'toTime'),
+  });
+  if (!parsed.success) return go(SCHEDULE, { ...back, error: 'invalid' });
+  const { employeeId, from, to } = parsed.data;
+  if (!(await mayManage(m, employeeId))) return go(SCHEDULE, { ...back, error: 'notfound' });
+
+  const period = rangeLiteral(from, to);
+  const { error } = await m.supabase.from('absences').insert({ company_id: m.companyId, employee_id: employeeId, period });
+  if (error?.code === '42501' || error?.code === '23503') return go(SCHEDULE, { ...back, error: 'notfound' });
+  if (error) return go(SCHEDULE, { ...back, error: 'invalid' });
+
+  // La ausencia no cancela nada sola: se cuenta cuántas reservas activas caen dentro y se avisa a quien la registra.
+  const { count } = await m.supabase
+    .from('bookings')
+    .select('id', { count: 'exact', head: true })
+    .eq('employee_id', employeeId)
+    .eq('status', 'confirmed')
+    .overlaps('period', period);
+  return go(SCHEDULE, count && count > 0 ? { ...back, affected: String(count) } : { ...back, saved: '1' });
+}
+
+export async function deleteAbsenceAction(locale: Locale, form: FormData): Promise<void> {
+  const go = goer(locale);
+  const m = await requireMembership(locale, SCHEDULE);
+  if (!m) return go(SCHEDULE, { error: 'notfound' });
+  const back = employeeParam(form);
+  const id = idSchema.safeParse({ id: field(form, 'id') });
+  if (!id.success) return go(SCHEDULE, { ...back, error: 'invalid' });
+  const { data, error } = await m.supabase.from('absences').delete().eq('id', id.data.id).eq('company_id', m.companyId).select('id');
+  if (error) return go(SCHEDULE, { ...back, error: 'invalid' });
+  if (!data || data.length === 0) return go(SCHEDULE, { ...back, error: 'notfound' });
+  return go(SCHEDULE, { ...back, saved: '1' });
 }
