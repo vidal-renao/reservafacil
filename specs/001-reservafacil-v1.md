@@ -1,17 +1,26 @@
 # SPEC-001: ReservaFácil v1
 
-**Estado:** Proposed, pendiente de aprobación del propietario.
+**Estado:** Approved por el propietario el 2026-11-06, con los cambios de la sección 0.
 **Fecha:** 2026-11-06
+
+## 0. Cambios de la aprobación (2026-11-06)
+
+- D-1, D-2 y D-3 aprobadas tal como estaban recomendadas.
+- Aprobados los huecos de 15 minutos y los límites de REQ-028.
+- La cancelación del cliente pasa de 24 h a **12 h** antes (matriz 4.1, REQ-014 y REQ-015).
+- Nuevo REQ-033: el cliente modifica la fecha de su reserva en un solo paso, hasta 12 h antes.
+- Nuevo REQ-034: calendario visual que muestra solo días con huecos libres, al reservar y al modificar.
+- Para una fase posterior: reglas de cancelación distintas para clientes habituales y nuevos (sección 9).
 
 ## 1. Objetivo
 
-Permitir que varias peluquerías gestionen sus reservas en una misma plataforma, con los datos de cada una aislados, y que sus clientes reserven y cancelen desde el móvil o el ordenador.
+Permitir que varias peluquerías gestionen sus reservas en una misma plataforma, con los datos de cada una aislados, y que sus clientes reserven, modifiquen y cancelen desde el móvil o el ordenador.
 
 ## 2. Alcance
 
-**Dentro:** login, servicios, calendario de empleados, reservas, cancelaciones, SMS de confirmación y recordatorio, DE/EN/ES y PWA instalable.
+**Dentro:** login, servicios, calendario de empleados, reservas, modificación de fecha por el cliente, cancelaciones, calendario visual de días libres, SMS de confirmación y recordatorio, DE/EN/ES y PWA instalable.
 
-**Fuera:** pagos, app nativa, notificaciones push, cambio directo de una reserva (se cancela y se reserva de nuevo) y panel de administración de la plataforma.
+**Fuera:** pagos, app nativa, notificaciones push, cambio de servicio en una reserva existente (se cancela y se reserva de nuevo), panel de administración de la plataforma y reglas por tipo de cliente (sección 9).
 
 ## 3. Glosario
 
@@ -20,16 +29,19 @@ Permitir que varias peluquerías gestionen sus reservas en una misma plataforma,
 - **owner:** propietario de una peluquería.
 - **Hueco:** inicio posible para un servicio con un empleado, en pasos de 15 minutos desde el inicio de cada tramo de horario.
 - **Reserva activa:** reserva en estado `confirmed`.
+- **Límite de cambios:** 12 h antes del inicio de la reserva, comparado en tiempo absoluto en el servidor. Hasta ese momento el cliente puede cancelar o modificar.
+- **Horizonte de reserva:** número de días hacia delante en los que se ofrecen huecos (D-4).
 
-## 4. Decisiones abiertas
+## 4. Decisiones
 
-| ID | Decisión | Recomendación |
+| ID | Decisión | Estado |
 |---|---|---|
-| D-1 | ¿Cómo se da de alta una peluquería? | Por invitación tuya. Evita abusos y costes de SMS mientras no hay pagos. |
-| D-2 | ¿La cuenta del cliente sirve para todas las peluquerías? | Sí: una cuenta global, y cada peluquería ve solo a sus propios clientes. |
-| D-3 | ¿Cuándo se envía el recordatorio? | 48 h antes. Con 24 h llegaría justo cuando el cliente ya no puede cancelar. |
+| D-1 | ¿Cómo se da de alta una peluquería? | **Aprobada:** por invitación de Vidal. Evita abusos y costes de SMS mientras no hay pagos. |
+| D-2 | ¿La cuenta del cliente sirve para todas las peluquerías? | **Aprobada:** una cuenta global, y cada peluquería ve solo a sus propios clientes. |
+| D-3 | ¿Cuándo se envía el recordatorio? | **Aprobada:** 48 h antes. Llega con margen para cancelar o modificar antes del límite de 12 h. |
+| D-4 | ¿Hasta cuántos días hacia delante se puede reservar? | **Abierta, propuesta en la fase 2:** 60 días, configurable por empresa entre 7 y 180. REQ-034 la necesita para acotar el calendario. |
 
-Los requisitos están redactados con estas recomendaciones. Si cambia una decisión, cambia el requisito indicado.
+Los requisitos están redactados con estas decisiones. Si cambia una decisión, cambia el requisito indicado.
 
 ## 4.1 Matriz de permisos
 
@@ -39,13 +51,17 @@ Los requisitos están redactados con estas recomendaciones. Si cambia una decisi
 | Crear reserva pública | Sí | Sí | Sí | Sí | Sí |
 | Ver reservas | Empresa | Propias | Propias | Solo la suya | No |
 | Crear reserva interna | Cualquier empleado | Para sí | No | No | No |
-| Cancelar con 24 h o más | Sí | Propias | Propias | Solo la suya | No |
-| Cancelar con menos de 24 h | Sí | Propias | No | No | No |
+| Cancelar con 12 h o más | Sí | Propias | Propias | Solo la suya | No |
+| Cancelar con menos de 12 h | Sí | Propias | No | No | No |
+| Modificar fecha con 12 h o más (REQ-033) | No en v1 | No en v1 | Propias | Solo la suya | No |
+| Modificar fecha con menos de 12 h | No | No | No | No | No |
 | Gestionar servicios y empleados | Sí | No | No | No | No |
 | Gestionar horarios y ausencias | Todos | Los suyos | No | No | No |
 | Ver datos de clientes | Empresa | Sus citas | Los suyos | Los de su reserva | No |
 
 Cliente, enlace y anónimo nunca escriben directamente en las tablas de reservas. Usan funciones de servidor acotadas que devuelven solo huecos libres, sin datos de otras reservas ni ausencias, y aplican las reglas de negocio en el servidor. Una función con privilegios elevados debe validar empresa, token y permisos antes de actuar.
+
+En la v1 el personal no usa la modificación de REQ-033: cancela (REQ-016) y crea una reserva interna (REQ-013).
 
 ## 5. Requisitos funcionales
 
@@ -67,14 +83,14 @@ Cliente, enlace y anónimo nunca escriben directamente en las tablas de reservas
 - Casos límite: un usuario sin empresa ve un aviso y ningún dato; una sesión caducada vuelve al login.
 - Validación: E2E.
 
-**REQ-004 Cuenta de cliente (D-2).** WHERE un cliente crea una cuenta, THE system SHALL permitirle ver y cancelar sus reservas en cualquier peluquería.
+**REQ-004 Cuenta de cliente (D-2).** WHERE un cliente crea una cuenta, THE system SHALL permitirle ver, modificar (REQ-033) y cancelar sus reservas en cualquier peluquería.
 - Criterios: las reservas se muestran con empresa, servicio, empleado, fecha y hora.
 - Casos límite: email ya usado en una reserva con enlace; se vincula solo tras verificar el email.
 - Seguridad: una empresa solo ve los datos de sus propios clientes.
 - Validación: E2E y RLS.
 
-**REQ-005 Reserva con enlace.** WHEN un cliente sin cuenta reserva, THE system SHALL enviarle por email un enlace personal para ver y cancelar esa reserva.
-- Criterios: el enlace da acceso solo a esa reserva y caduca cuando termina la cita.
+**REQ-005 Reserva con enlace.** WHEN un cliente sin cuenta reserva, THE system SHALL enviarle por email un enlace personal para ver, modificar (REQ-033) y cancelar esa reserva.
+- Criterios: el enlace da acceso solo a esa reserva y caduca cuando termina la cita. Tras una modificación, el mismo enlace pasa a apuntar a la reserva nueva y caduca cuando termina la nueva cita.
 - Casos límite: enlace caducado, manipulado o reenviado tras la cita.
 - Seguridad: token aleatorio de al menos 256 bits, guardado solo como hash.
 - Validación: integración y E2E.
@@ -97,7 +113,7 @@ Cliente, enlace y anónimo nunca escriben directamente en las tablas de reservas
 - Validación: integración.
 
 **REQ-009 Disponibilidad.** WHEN un cliente elige servicio, fecha y opcionalmente empleado, THE system SHALL mostrar solo huecos en los que el servicio cabe entero.
-- Criterios: se excluyen ausencias, reservas activas y horas pasadas. Horarios interpretados en Europe/Zurich.
+- Criterios: se excluyen ausencias, reservas activas, horas pasadas y días fuera del horizonte de reserva (D-4). Horarios interpretados en Europe/Zurich.
 - Casos límite: la hora local inexistente de marzo no ofrece huecos; la hora repetida de octubre solo se ofrece una vez, en su primera aparición; un servicio puede terminar justo al cierre; con «cualquier empleado» se muestra un hueco si hay al menos uno libre.
 - Validación: unitaria con fechas fijas.
 
@@ -122,13 +138,13 @@ Cliente, enlace y anónimo nunca escriben directamente en las tablas de reservas
 - Criterios: nombre obligatorio; email y teléfono opcionales. El consentimiento de SMS se registra como declarado por el personal, con actor y fecha. Sin email no hay enlace y la cancelación pasa por la peluquería. Un empleado solo crea reservas para sí mismo; el `owner`, para cualquiera.
 - Validación: integración.
 
-**REQ-014 Cancelación del cliente.** WHEN el cliente cancela con 24 h o más de antelación, THE system SHALL cancelar la reserva y liberar el hueco.
-- Criterios: el límite se compara en tiempo absoluto en el servidor. Con exactamente 24 h se permite.
+**REQ-014 Cancelación del cliente.** WHEN el cliente cancela con 12 h o más de antelación, THE system SHALL cancelar la reserva y liberar el hueco.
+- Criterios: el límite se compara en tiempo absoluto en el servidor. Con exactamente 12 h se permite.
 - Casos límite: cancelar una reserva ya cancelada no cambia nada y no reenvía avisos.
 - Validación: unitaria con reloj fijo y E2E.
 
-**REQ-015 Cancelación tardía.** IF faltan menos de 24 h, THEN THE system SHALL rechazar la cancelación del cliente y mostrar el contacto de la peluquería.
-- Criterios: el rechazo se aplica en el servidor aunque se fuerce la petición. Una reserva creada con menos de 24 h se permite, con un aviso previo de que no podrá cancelarse online.
+**REQ-015 Cancelación tardía.** IF faltan menos de 12 h, THEN THE system SHALL rechazar la cancelación y la modificación del cliente y mostrar el contacto de la peluquería.
+- Criterios: el rechazo se aplica en el servidor aunque se fuerce la petición. Una reserva creada con menos de 12 h se permite, con un aviso previo de que no podrá cancelarse ni modificarse online.
 - Validación: integración.
 
 **REQ-016 Cancelación del salón.** WHEN un `owner` o el empleado asignado cancela una reserva, THE system SHALL cancelarla sin límite de tiempo y avisar al cliente.
@@ -151,7 +167,7 @@ Cliente, enlace y anónimo nunca escriben directamente en las tablas de reservas
 - Seguridad: el proveedor real exige `SMS_REAL_ENABLED=true`, que solo se configura con autorización de Vidal. Ningún `owner` puede activarlo. Sin esa variable, nunca se contacta con un proveedor.
 - Validación: unitaria y prueba que bloquea la red.
 
-**REQ-020 Email.** WHEN se crea o cancela una reserva, THE system SHALL enviar un email al cliente en su idioma.
+**REQ-020 Email.** WHEN se crea, modifica o cancela una reserva, THE system SHALL enviar un email al cliente en su idioma.
 - Criterios: en local se captura en el buzón de Supabase. Sin envíos reales.
 - Validación: integración.
 
@@ -183,6 +199,19 @@ Cliente, enlace y anónimo nunca escriben directamente en las tablas de reservas
 - Criterios: un slug inexistente devuelve 404. REQ-015 muestra este contacto.
 - Validación: E2E.
 
+### Modificación y calendario del cliente
+
+**REQ-033 Modificar fecha.** WHEN un cliente con cuenta o con enlace elige un hueco nuevo para su reserva activa con 12 h o más de antelación respecto a la reserva actual, THE system SHALL moverla en un solo paso.
+- Criterios: el cliente elige día (REQ-034) y hueco para el mismo servicio, con el mismo empleado o con otro que lo realice. La operación es atómica en el servidor: la reserva antigua sigue activa hasta que la nueva queda confirmada; si la nueva no se puede crear, la antigua queda exactamente como estaba. La reserva nueva cumple todas las reglas de REQ-009, REQ-011 y REQ-012. La antigua pasa al estado `rescheduled` con referencia a la nueva y su hueco se libera en la misma transacción. El hueco nuevo puede solapar con el de la propia reserva antigua. Una modificación no cuenta como reserva nueva en los límites de REQ-028. Se envía un email de modificación (REQ-020) y, con consentimiento, un SMS; el recordatorio de REQ-018 se calcula sobre la reserva nueva.
+- Casos límite: si el hueco se ocupa entre la consulta y la confirmación, se ofrece elegir otro y la reserva antigua se mantiene; con menos de 12 h se rechaza y se muestra el contacto (REQ-015); una reserva cancelada o ya modificada no se puede modificar; dos modificaciones simultáneas de la misma reserva producen como mucho una reserva nueva; un hueco nuevo a menos de 12 h se permite con el aviso de REQ-015; elegir el mismo hueco no cambia nada.
+- Seguridad: solo el titular de la cuenta o del enlace; se revalidan empresa, servicio y empleado en el servidor.
+- Validación: unitaria con reloj fijo, integración contra PostgreSQL real (concurrencia) y E2E.
+
+**REQ-034 Calendario de días libres.** WHEN un cliente reserva (REQ-011) o modifica (REQ-033), THE system SHALL mostrar un calendario mensual en el que solo se pueden elegir los días con al menos un hueco libre para el servicio y el empleado elegidos.
+- Criterios: los días sin huecos, pasados o fuera del horizonte de reserva (D-4) aparecen deshabilitados y no se pueden elegir. La disponibilidad por día sale del mismo cálculo que REQ-009, sin exponer datos de reservas ni ausencias. Se navega por meses dentro del horizonte. Semana empezando en lunes y nombres en el idioma activo. Usable con teclado y lector de pantalla (NFR-001) y sin scroll horizontal a 375 px (NFR-002).
+- Casos límite: un día que se llena tras cargar el calendario se rechaza al elegir hueco y el calendario se refresca; un mes sin días libres lo indica con un mensaje y permite pasar al siguiente; días con cambio de hora calculados en Europe/Zurich.
+- Validación: unitaria del cálculo por día con fechas fijas, E2E y axe.
+
 ## 6. Seguridad y datos
 
 **REQ-024 Aislamiento.** THE system SHALL impedir, mediante RLS, que una empresa lea o modifique datos de otra.
@@ -196,7 +225,7 @@ Cliente, enlace y anónimo nunca escriben directamente en las tablas de reservas
 **REQ-026 Validación.** IF una entrada no cumple su esquema Zod, THEN THE system SHALL rechazarla sin cambiar datos y sin exponer detalles internos.
 - Validación: unitaria.
 
-**REQ-027 Auditoría.** WHEN se crea o cancela una reserva o cambia un rol, THE system SHALL registrar un identificador opaco del actor, fecha, acción y empresa en un registro de solo inserción.
+**REQ-027 Auditoría.** WHEN se crea, modifica o cancela una reserva o cambia un rol, THE system SHALL registrar un identificador opaco del actor, fecha, acción y empresa en un registro de solo inserción.
 - Criterios: el registro no guarda datos personales. `REVOKE` y un trigger bloquean `UPDATE` y `DELETE`, también con service role.
 - Validación: integración contra PostgreSQL real.
 
@@ -225,5 +254,11 @@ No bloquea la construcción local, pero sí el despliegue:
 - Elegir proveedor real de SMS y email, con su coste y país.
 - Decidir región y proyecto de Supabase y la región de Vercel. El estándar pide consentimiento explícito si los datos salen de Suiza.
 - Revisión legal de textos de privacidad y consentimiento. Esta especificación no certifica el cumplimiento de la nDSG.
+
+## 9. Fase posterior
+
+Fuera de la v1, apuntado para planificar después:
+
+- Reglas de cancelación distintas para clientes habituales y nuevos, por ejemplo límites de antelación o número de cancelaciones diferentes. Requiere definir qué es un cliente habitual y revisar REQ-014, REQ-015, REQ-033 y la matriz 4.1.
 
 © VIDAL ECOSYSTEM
