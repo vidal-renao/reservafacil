@@ -113,3 +113,60 @@ export async function cleanup(): Promise<void> {
   }
   // La conexión no se cierra aquí: varios ficheros de prueba comparten el módulo dentro del mismo proceso.
 }
+
+// --- T-06: datos del salón para las pruebas del panel -------------------------------------------------------------
+
+export async function addEmployee(companyId: string, name: string, options: { userId?: string; active?: boolean } = {}): Promise<string> {
+  const rows = await sql<{ id: string }[]>`
+    insert into public.employees (company_id, user_id, display_name, active)
+    values (${companyId}, ${options.userId ?? null}, ${name}, ${options.active ?? true}) returning id`;
+  const id = rows[0]?.id;
+  if (!id) throw new Error('No se creó el empleado');
+  return id;
+}
+
+/** Usuario con membresía de empleado y su ficha. */
+export async function addStaffUser(companyId: string, label: string, name: string): Promise<{ userId: string; email: string; employeeId: string }> {
+  const email = uniqueEmail(label);
+  const userId = await createUser(email);
+  await sql`insert into public.memberships (company_id, user_id, role) values (${companyId}, ${userId}, 'employee')`;
+  const employeeId = await addEmployee(companyId, name, { userId });
+  return { userId, email, employeeId };
+}
+
+export async function addService(companyId: string, name: string, options: { duration?: number; active?: boolean; price?: number | null } = {}): Promise<string> {
+  const rows = await sql<{ id: string }[]>`
+    insert into public.services (company_id, name, duration_min, active, price_chf)
+    values (${companyId}, ${name}, ${options.duration ?? 30}, ${options.active ?? true}, ${options.price ?? null}) returning id`;
+  const id = rows[0]?.id;
+  if (!id) throw new Error('No se creó el servicio');
+  return id;
+}
+
+export async function assignService(companyId: string, employeeId: string, serviceId: string): Promise<void> {
+  await sql`insert into public.employee_services (company_id, employee_id, service_id) values (${companyId}, ${employeeId}, ${serviceId})`;
+}
+
+/** Tramo semanal en minutos desde la medianoche (weekday: 1 = lunes … 7 = domingo). */
+export async function addSchedule(companyId: string, employeeId: string, weekday: number, startMin: number, endMin: number): Promise<void> {
+  await sql`insert into public.weekly_schedules (company_id, employee_id, weekday, start_min, end_min)
+            values (${companyId}, ${employeeId}, ${weekday}, ${startMin}, ${endMin})`;
+}
+
+export async function addCustomer(companyId: string, name: string, email: string | null = null): Promise<string> {
+  const rows = await sql<{ id: string }[]>`insert into public.customers (company_id, name, email) values (${companyId}, ${name}, ${email}) returning id`;
+  const id = rows[0]?.id;
+  if (!id) throw new Error('No se creó el cliente');
+  return id;
+}
+
+/** Reserva confirmada entre dos instantes (ISO). */
+export async function addBooking(companyId: string, args: { customerId: string; employeeId: string; serviceId: string; start: string; end: string }): Promise<string> {
+  const rows = await sql<{ id: string }[]>`
+    insert into public.bookings (company_id, customer_id, employee_id, service_id, period, source)
+    values (${companyId}, ${args.customerId}, ${args.employeeId}, ${args.serviceId},
+            tstzrange(${args.start}::timestamptz, ${args.end}::timestamptz), 'internal') returning id`;
+  const id = rows[0]?.id;
+  if (!id) throw new Error('No se creó la reserva');
+  return id;
+}

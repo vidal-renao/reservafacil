@@ -122,5 +122,50 @@
       "subject": "Your booking at {company}",
       "body": "Your booking at {company} is confirmed. Use this personal link to view it and manage it later. Do not share the link."
     }
+  },
+  "panel": {
+    "nav": {
+      "label": "Salon navigation",
+      "calendar": "Calendar",
+      "services": "Services",
+      "schedule": "Working hours",
+      "profile": "Salon profile",
+      "team": "Team"
+    },
+    "ownerOnly": "This area is for owners only.",
+    "saved": "Saved.",
+    "invalid": "Please check your input.",
+    "notFound": "Not found or not allowed.",
+    "services": {
+      "title": "Services",
+      "new": "New service",
+      "list": "Existing services",
+      "name": "Name",
+      "duration": "Duration in minutes",
+      "price": "Price in CHF (optional)",
+      "priceHint": "The price is for information only; nothing is charged.",
+      "active": "Active",
+      "create": "Add service",
+      "save": "Save",
+      "employees": "Staff",
+      "saveAssign": "Save assignment",
+      "noEmployees": "No staff assigned: this service does not appear on the public page.",
+      "none": "No services yet."
+    },
+    "profile": {
+      "title": "Salon profile",
+      "name": "Salon name",
+      "address": "Address",
+      "phone": "Phone",
+      "save": "Save profile",
+      "view": "View public page"
+    }
+  },
+  "public": {
+    "services": "Services",
+    "minutes": "{count} min",
+    "noServices": "No services can be booked right now.",
+    "address": "Address",
+    "phone": "Phone"
   }
 }

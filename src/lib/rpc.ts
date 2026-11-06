@@ -29,6 +29,13 @@ const bookingByTokenResult = result.extend({
     .nullish(),
 });
 
+const publicProfileResult = result.extend({
+  company: z.object({ name: z.string(), address: z.string().nullable(), phone: z.string().nullable() }).nullish(),
+  services: z
+    .array(z.object({ id: z.uuid(), name: z.string(), duration_min: z.number().int(), price_chf: z.union([z.number(), z.string()]).nullable() }))
+    .nullish(),
+});
+
 const myBookingRow = z.object({
   id: z.uuid(),
   status: z.enum(['confirmed', 'cancelled', 'rescheduled']),
@@ -80,6 +87,11 @@ export function serviceRpc() {
       });
       if (response.error) throw new Error('accept_staff_invitation falló');
       return acceptStaffResult.parse(response.data);
+    },
+    async getPublicProfile(slug: string) {
+      const response = await admin.rpc('get_public_profile', { p_slug: slug });
+      if (response.error) throw new Error('get_public_profile falló');
+      return publicProfileResult.parse(response.data);
     },
     async getBookingByToken(token: string) {
       const response = await admin.rpc('get_booking_by_token', { p_token: token });

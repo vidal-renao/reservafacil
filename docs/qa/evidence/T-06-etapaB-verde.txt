@@ -1,0 +1,3 @@
+  ok 9 [chromium] › tests\e2e\panel-services.spec.ts:242:1 › las pantallas de servicios y perfil cumplen axe y caben en 375 px (4.2s)
+
+  9 passed (1.0m)

@@ -1,0 +1,30 @@
+    > 42 |   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+         |                                                                                                          ^
+      43 | }
+      44 |
+      45 | test('REQ-006: el owner crea un servicio y queda guardado con sus datos', async ({ browser }) => {
+        at axeClean (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\panel-services.spec.ts:42:106)
+        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\panel-services.spec.ts:246:5
+
+    Error Context: test-results\panel-services-las-pantall-5522d-mplen-axe-y-caben-en-375-px-chromium\error-context.md
+
+    Error Context: test-results\panel-services-las-pantall-5522d-mplen-axe-y-caben-en-375-px-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\panel-services-las-pantall-5522d-mplen-axe-y-caben-en-375-px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\panel-services-las-pantall-5522d-mplen-axe-y-caben-en-375-px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9 failed
+    [chromium] › tests\e2e\panel-services.spec.ts:45:1 › REQ-006: el owner crea un servicio y queda guardado con sus datos 
+    [chromium] › tests\e2e\panel-services.spec.ts:62:1 › REQ-006: se rechaza una duración no válida en el servidor y no se guarda nada 
+    [chromium] › tests\e2e\panel-services.spec.ts:79:1 › REQ-006: editar la duración no cambia las reservas existentes y desactivar las conserva 
+    [chromium] › tests\e2e\panel-services.spec.ts:109:1 › REQ-007: asignar empleados a un servicio; sin empleados aparece el aviso 
+    [chromium] › tests\e2e\panel-services.spec.ts:135:1 › REQ-006: un empleado (no owner) no gestiona servicios y un owner no toca los de otra empresa 
+    [chromium] › tests\e2e\panel-services.spec.ts:167:1 › REQ-032: el owner edita el perfil y la página pública lo muestra con los servicios activos asignados 
+    [chromium] › tests\e2e\panel-services.spec.ts:206:1 › REQ-032: un campo de horizonte añadido a mano no se guarda (D-4) y un empleado no edita el perfil 
+    [chromium] › tests\e2e\panel-services.spec.ts:228:1 › REQ-032: una dirección inexistente da 404 y los datos de contacto se escapan 
+    [chromium] › tests\e2e\panel-services.spec.ts:239:1 › las pantallas de servicios y perfil cumplen axe y caben en 375 px 

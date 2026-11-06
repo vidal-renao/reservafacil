@@ -122,5 +122,50 @@
       "subject": "Ihre Reservierung bei {company}",
       "body": "Ihre Reservierung bei {company} ist bestätigt. Über diesen persönlichen Link sehen Sie sie ein und können sie später verwalten. Teilen Sie den Link nicht."
     }
+  },
+  "panel": {
+    "nav": {
+      "label": "Salon-Navigation",
+      "calendar": "Kalender",
+      "services": "Leistungen",
+      "schedule": "Arbeitszeiten",
+      "profile": "Salonprofil",
+      "team": "Team"
+    },
+    "ownerOnly": "Dieser Bereich ist nur für Inhaber:innen.",
+    "saved": "Gespeichert.",
+    "invalid": "Bitte Eingaben prüfen.",
+    "notFound": "Nicht gefunden oder keine Berechtigung.",
+    "services": {
+      "title": "Leistungen",
+      "new": "Neue Leistung",
+      "list": "Bestehende Leistungen",
+      "name": "Name",
+      "duration": "Dauer in Minuten",
+      "price": "Preis in CHF (optional)",
+      "priceHint": "Der Preis ist nur eine Information; es wird nichts abgerechnet.",
+      "active": "Aktiv",
+      "create": "Leistung anlegen",
+      "save": "Speichern",
+      "employees": "Mitarbeiter",
+      "saveAssign": "Zuordnung speichern",
+      "noEmployees": "Keine Mitarbeiter zugeordnet: Diese Leistung erscheint nicht auf der öffentlichen Seite.",
+      "none": "Noch keine Leistungen."
+    },
+    "profile": {
+      "title": "Salonprofil",
+      "name": "Name des Salons",
+      "address": "Adresse",
+      "phone": "Telefon",
+      "save": "Profil speichern",
+      "view": "Öffentliche Seite ansehen"
+    }
+  },
+  "public": {
+    "services": "Leistungen",
+    "minutes": "{count} Min.",
+    "noServices": "Zurzeit sind keine Leistungen buchbar.",
+    "address": "Adresse",
+    "phone": "Telefon"
   }
 }

@@ -122,5 +122,50 @@
       "subject": "Tu reserva en {company}",
       "body": "Tu reserva en {company} está confirmada. Con este enlace personal puedes verla y gestionarla más adelante. No lo compartas."
     }
+  },
+  "panel": {
+    "nav": {
+      "label": "Navegación del salón",
+      "calendar": "Calendario",
+      "services": "Servicios",
+      "schedule": "Horarios",
+      "profile": "Perfil del salón",
+      "team": "Equipo"
+    },
+    "ownerOnly": "Esta zona es solo para propietarios.",
+    "saved": "Guardado.",
+    "invalid": "Revisa los datos.",
+    "notFound": "No encontrado o sin permiso.",
+    "services": {
+      "title": "Servicios",
+      "new": "Nuevo servicio",
+      "list": "Servicios existentes",
+      "name": "Nombre",
+      "duration": "Duración en minutos",
+      "price": "Precio en CHF (opcional)",
+      "priceHint": "El precio es solo informativo; no se cobra nada.",
+      "active": "Activo",
+      "create": "Añadir servicio",
+      "save": "Guardar",
+      "employees": "Personal",
+      "saveAssign": "Guardar asignación",
+      "noEmployees": "Sin personal asignado: este servicio no aparece en la página pública.",
+      "none": "Aún no hay servicios."
+    },
+    "profile": {
+      "title": "Perfil del salón",
+      "name": "Nombre del salón",
+      "address": "Dirección",
+      "phone": "Teléfono",
+      "save": "Guardar perfil",
+      "view": "Ver la página pública"
+    }
+  },
+  "public": {
+    "services": "Servicios",
+    "minutes": "{count} min",
+    "noServices": "Ahora mismo no hay servicios reservables.",
+    "address": "Dirección",
+    "phone": "Teléfono"
   }
 }
