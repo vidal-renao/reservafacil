@@ -19,9 +19,15 @@ function Add-Result([string]$Stage, [string]$Status, [string]$Detail) {
 
 function Invoke-Stage([string]$Stage, [string]$Exe, [string[]]$ArgList) {
     Write-Host "`n== $Stage" -ForegroundColor Cyan
+    if (-not (Get-Command $Exe -ErrorAction SilentlyContinue)) {
+        Add-Result $Stage 'FAIL' "no se encuentra '$Exe' en el PATH"
+        return
+    }
+    $global:LASTEXITCODE = $null
     & $Exe @ArgList
-    if ($LASTEXITCODE -eq 0) { Add-Result $Stage 'PASS' '' }
-    else { Add-Result $Stage 'FAIL' "codigo $LASTEXITCODE" }
+    # Una etapa solo es PASS si el programa se ejecuto y devolvio 0 explicitamente.
+    if ($null -ne $LASTEXITCODE -and $LASTEXITCODE -eq 0) { Add-Result $Stage 'PASS' '' }
+    else { Add-Result $Stage 'FAIL' "codigo '$LASTEXITCODE'" }
 }
 
 # --- hygiene: siempre se ejecuta -------------------------------------------
@@ -38,7 +44,7 @@ if ($LASTEXITCODE -ne 0) {
     $secretPattern = 'sb_secret_[A-Za-z0-9_-]{10,}|eyJhbGciOiJIUzI1NiIs[A-Za-z0-9._-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
     $textFiles = $tracked | Where-Object { $_ -match '\.(md|ts|tsx|js|mjs|cjs|json|sql|toml|ya?ml|ps1|sh|txt)$|^\.env\.example$' }
     foreach ($f in $textFiles) {
-        if ((Test-Path $f) -and (Select-String -Path $f -Pattern $secretPattern -Quiet)) {
+        if ((Test-Path -LiteralPath $f) -and (Select-String -LiteralPath $f -Pattern $secretPattern -Quiet)) {
             $problems += "posible secreto en $f"
         }
     }

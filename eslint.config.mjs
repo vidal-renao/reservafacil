@@ -21,6 +21,11 @@ export default tseslint.config(
         'error',
         { selector: 'TSAsExpression > TSUnknownKeyword', message: 'Prohibido "as unknown" (constitución 8).' },
         { selector: 'TSTypeAssertion > TSUnknownKeyword', message: 'Prohibido "<unknown>" (constitución 8).' },
+        // Una prueba omitida da falsa evidencia verde: prohibido skip, only, todo y fixme.
+        {
+          selector: 'CallExpression[callee.property.name=/^(skip|only|todo|fixme)$/]',
+          message: 'Prohibido omitir o aislar pruebas (skip, only, todo, fixme).',
+        },
       ],
     },
   },

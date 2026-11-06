@@ -1,0 +1,22 @@
+﻿=== R-01: secreto falso en src/app/[locale]/ (exit 1)
+
+== hygiene
+[FAIL] hygiene posible secreto en src/app/[locale]/zz_secret.ts
+== Resumen
+hygiene          FAIL   posible secreto en src/app/[locale]/zz_secret.ts
+
+
+
+=== R-02: supabase fuera del PATH (exit 1)
+
+[PASS] hygiene 
+[PASS] lint 
+[PASS] typecheck 
+[PASS] test:unit 
+[FAIL] db lint no se encuentra 'supabase' en el PATH
+[FAIL] db test (pgTAP) no se encuentra 'supabase' en el PATH
+[PASS] test:integration 
+[SKIP] test:e2e -Fast
+
+
+

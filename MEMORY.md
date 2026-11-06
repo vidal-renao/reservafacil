@@ -11,6 +11,8 @@
 - **Pending:** CI. `.github/workflows/ci.yml` está escrito pero no probado; no cuenta como verificado hasta que el repositorio esté en GitHub y la CI pase allí.
 - **Verified (T-01):** `scripts/verify.ps1 -CI` completo en verde, exit 0, ocho etapas PASS. Evidencia en `docs/qa/T-01.md`.
 - **Implemented:** harness en la rama `task/T-01-harness`. Ramas apiladas, ninguna fusionada con `main`: main → spec/001-aprobacion → plan/001-fase2 → task/T-01-harness.
+- **Decisión (ADR-0003):** Next.js 16.4.5 aceptado por el propietario. Sin verificar: posible cambio de middleware/proxy en T-05 y T-09.
+- **Verified:** revisión independiente de T-01 (otro agente de la misma sesión); R-01, R-02, R-04 y R-05 corregidos. R-06 y R-08 aplazados.
 - **Decisión técnica:** TypeScript fijado en 6.0.3 porque typescript-eslint 8.72.1 no soporta la 7.
 
 ## Decisiones aprobadas
