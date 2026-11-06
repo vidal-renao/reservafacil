@@ -1,0 +1,6 @@
+  ok 1 [chromium] › tests\e2e\panel-review.spec.ts:24:1 › A-01: el perfil público no se queda en caché: se ve lo editado y un slug creado después de un 404 (4.6s)
+  ok 2 [chromium] › tests\e2e\panel-review.spec.ts:52:1 › REQ-016: un empleado cancela con éxito su propia reserva (4.8s)
+  ok 3 [chromium] › tests\e2e\panel-review.spec.ts:70:1 › A-08: una reserva ya empezada no ofrece reasignar, y cancelar una ya cancelada da un mensaje propio (2.4s)
+  ok 4 [chromium] › tests\e2e\panel-review.spec.ts:89:1 › A-09: guardar la asignación no borra las de un empleado dado de baja (2.5s)
+  ok 5 [chromium] › tests\e2e\panel-review.spec.ts:105:1 › A-04/A-05: más de 500 reservas se recortan por orden con un aviso y todos los nombres de cliente se resuelven (3.5s)
+  5 passed (40.1s)

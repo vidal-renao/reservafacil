@@ -1,0 +1,18 @@
+D1	detectada	reassign_booking sin comprobar que sea owner
+D2	detectada	reassign_booking acepta reservas ya empezadas
+D3	detectada	reassign_booking no mueve el enlace del cliente
+D4	detectada	reassign_booking no audita
+D5	detectada	reassign_booking valida con una duración fija en vez de la de la reserva
+D6	detectada	reassign_booking exige el servicio activo
+D7	detectada	get_public_profile ignora la membresía activa del empleado
+D8	detectada	get_public_profile incluye servicios desactivados
+D9	SOBREVIVE	reassign_booking sin bloqueo por empleado
+U1	detectada	zurich: hora repetida de octubre elige la segunda aparición
+U2	detectada	zurich: el día local se calcula en UTC
+U3	detectada	esquema: los empleados dejan de validarse como UUID
+U4	detectada	esquema: la duración deja de exigir múltiplos de 15
+U5	detectada	esquema: la ausencia admite rangos de cualquier longitud
+U6	detectada	zurich: el final del día 24:00 deja de admitirse
+U7	detectada	rangos: se lee el desfase horario como UTC
+
+15 de 16 detectadas

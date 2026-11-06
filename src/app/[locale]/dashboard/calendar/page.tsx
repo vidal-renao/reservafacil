@@ -101,10 +101,11 @@ export default async function CalendarPage({ params, searchParams }: { params: P
     .eq('company_id', m.companyId)
     .eq('status', 'confirmed')
     .overlaps('period', rangeLiteral(from, to))
-    .limit(MAX_BOOKINGS);
+    .order('period')
+    .limit(MAX_BOOKINGS + 1);
   if (scope) bookingsQuery = bookingsQuery.eq('employee_id', scope);
-  const { data: rawBookings } = await bookingsQuery;
-  const bookings = z
+  const { data: rawBookings, error: bookingsError } = await bookingsQuery;
+  const parsedBookings = z
     .array(bookingRow)
     .catch([])
     .parse(rawBookings)
@@ -113,13 +114,21 @@ export default async function CalendarPage({ params, searchParams }: { params: P
       return range ? [{ ...row, range }] : [];
     })
     .sort((a, b) => a.range.start.getTime() - b.range.start.getTime());
+  // Se pide una fila de más para saber si hay recorte: se ordena en el servidor, así que lo que se muestra son las primeras.
+  const truncated = parsedBookings.length > MAX_BOOKINGS;
+  const bookings = truncated ? parsedBookings.slice(0, MAX_BOOKINGS) : parsedBookings;
 
   const customerIds = [...new Set(bookings.map((b) => b.customer_id))];
   const customers = new Map<string, z.infer<typeof customerRow>>();
-  if (customerIds.length > 0) {
-    const { data } = await m.supabase.from('customers').select('id, name, email, phone').in('id', customerIds);
+  let customersFailed = false;
+  // En trozos: la lista de identificadores va en la dirección de la petición y una lista larga la superaría.
+  for (let i = 0; i < customerIds.length; i += 100) {
+    const { data, error } = await m.supabase.from('customers').select('id, name, email, phone').in('id', customerIds.slice(i, i + 100));
+    if (error) customersFailed = true;
     for (const customer of z.array(customerRow).catch([]).parse(data)) customers.set(customer.id, customer);
   }
+  // Si algo no se pudo leer, se dice: un calendario vacío por un fallo no debe pasar por «no hay reservas».
+  const loadFailed = Boolean(bookingsError) || customersFailed || Boolean(employeesResult.error) || Boolean(servicesResult.error);
 
   // Quién puede asumir cada servicio (para reasignar): empleados activos que lo realizan.
   const canServe = new Map<string, Set<string>>();
@@ -175,6 +184,21 @@ export default async function CalendarPage({ params, searchParams }: { params: P
     <>
       <h1>{t('calendar.title')}</h1>
       <Flash locale={locale} saved={undefined} error={first(query.error)} />
+      {first(query.error) === 'notModifiable' ? (
+        <p role="alert" className="notice error">
+          {t('calendar.notModifiable')}
+        </p>
+      ) : null}
+      {loadFailed ? (
+        <p role="alert" className="notice error">
+          {t('loadError')}
+        </p>
+      ) : null}
+      {truncated ? (
+        <p role="status" className="notice error">
+          {t('calendar.truncated', { count: MAX_BOOKINGS })}
+        </p>
+      ) : null}
       {first(query.booked) ? (
         <p role="status" className="notice ok">
           {t('calendar.booked')}
@@ -241,7 +265,7 @@ export default async function CalendarPage({ params, searchParams }: { params: P
         </p>
       ) : null}
 
-      {bookings.length === 0 ? <p>{t('calendar.empty')}</p> : null}
+      {bookings.length === 0 && !loadFailed ? <p>{t('calendar.empty')}</p> : null}
       <ul className="plain stack" aria-label={t('calendar.list')}>
         {[...byDay.entries()].flatMap(([day, items]) =>
           items.map((booking, index) => {
@@ -262,7 +286,7 @@ export default async function CalendarPage({ params, searchParams }: { params: P
                     {t('calendar.cancel')}
                   </button>
                 </form>
-                {m.isOwner && others.length > 0 ? (
+                {m.isOwner && others.length > 0 && booking.range.start.getTime() > Date.now() ? (
                   <form action={reassignBookingAction.bind(null, locale)}>
                     <input type="hidden" name="bookingId" value={booking.id} />
                     {hidden}

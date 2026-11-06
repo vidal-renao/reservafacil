@@ -105,9 +105,25 @@ export async function assignEmployeesAction(locale: Locale, form: FormData): Pro
       );
     if (error) return go('/dashboard/services', { error: 'invalid' });
   }
-  const remove = m.supabase.from('employee_services').delete().eq('service_id', serviceId).eq('company_id', m.companyId);
-  const { error: deleteError } = await (employeeIds.length > 0 ? remove.not('employee_id', 'in', `(${employeeIds.join(',')})`) : remove);
-  if (deleteError) return go('/dashboard/services', { error: 'invalid' });
+  // Solo se quitan asignaciones de empleados activos (los que muestra la pantalla): las de un empleado dado de baja se
+  // conservan, para que reactivarlo no le haga perder sus servicios sin que nadie lo haya pedido.
+  const { data: activeRows } = await m.supabase.from('employees').select('id').eq('company_id', m.companyId).eq('active', true);
+  const checked = new Set(employeeIds);
+  const toRemove = z
+    .array(z.object({ id: z.uuid() }))
+    .catch([])
+    .parse(activeRows)
+    .map((row) => row.id)
+    .filter((id) => !checked.has(id));
+  if (toRemove.length > 0) {
+    const { error: deleteError } = await m.supabase
+      .from('employee_services')
+      .delete()
+      .eq('service_id', serviceId)
+      .eq('company_id', m.companyId)
+      .in('employee_id', toRemove);
+    if (deleteError) return go('/dashboard/services', { error: 'invalid' });
+  }
   return go('/dashboard/services', { saved: '1' });
 }
 
@@ -207,13 +223,15 @@ export async function addAbsenceAction(locale: Locale, form: FormData): Promise<
   if (error) return go(SCHEDULE, { ...back, error: 'invalid' });
 
   // La ausencia no cancela nada sola: se cuenta cuántas reservas activas caen dentro y se avisa a quien la registra.
-  const { count } = await m.supabase
+  const { count, error: countError } = await m.supabase
     .from('bookings')
     .select('id', { count: 'exact', head: true })
     .eq('employee_id', employeeId)
     .eq('status', 'confirmed')
     .overlaps('period', period);
-  return go(SCHEDULE, count && count > 0 ? { ...back, affected: String(count) } : { ...back, saved: '1' });
+  // Si la comprobación falla, se dice: callar equivaldría a «no hay reservas afectadas».
+  if (countError || count === null) return go(SCHEDULE, { ...back, error: 'check' });
+  return go(SCHEDULE, count > 0 ? { ...back, affected: String(count) } : { ...back, saved: '1' });
 }
 
 export async function deleteAbsenceAction(locale: Locale, form: FormData): Promise<void> {
@@ -253,7 +271,10 @@ export async function cancelBookingAction(locale: Locale, form: FormData): Promi
   const id = bookingIdSchema.safeParse({ bookingId: field(form, 'bookingId') });
   if (!id.success) return go(CALENDAR, { ...back, error: 'invalid' });
   const result = await userRpc(m.supabase).cancelAsStaff(id.data.bookingId);
-  if (!result.ok) return go(CALENDAR, { ...back, error: result.code === 'invalid_input' ? 'invalid' : 'notfound' });
+  if (!result.ok) {
+    if (result.code === 'not_modifiable') return go(CALENDAR, { ...back, error: 'notModifiable' });
+    return go(CALENDAR, { ...back, error: result.code === 'invalid_input' ? 'invalid' : 'notfound' });
+  }
   // El aviso al cliente (REQ-016) llega con las notificaciones (T-08): hasta entonces la pantalla pide avisar en persona.
   return go(CALENDAR, { ...back, cancelled: id.data.bookingId });
 }
@@ -270,6 +291,7 @@ export async function reassignBookingAction(locale: Locale, form: FormData): Pro
   if (result.code === 'slot_taken') return go(CALENDAR, { ...back, reassign: 'slotTaken' });
   if (result.code === 'absent') return go(CALENDAR, { ...back, reassign: 'absent' });
   if (result.code === 'not_found' || result.code === 'forbidden') return go(CALENDAR, { ...back, error: 'notfound' });
+  if (result.code === 'not_modifiable') return go(CALENDAR, { ...back, error: 'notModifiable' });
   return go(CALENDAR, { ...back, reassign: 'cannot' });
 }
 

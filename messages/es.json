@@ -182,7 +182,8 @@
       "overlap": "Este tramo se solapa con uno existente.",
       "affected": "Ausencia guardada. Atención: {count, plural, one {# reserva existente cae} other {# reservas existentes caen}} en este periodo y no {count, plural, one {se ha cancelado} other {se han cancelado}}. Revisa el calendario.",
       "noEmployee": "Tu cuenta no tiene ficha de empleado.",
-      "weekdays": "Días de la semana"
+      "weekdays": "Días de la semana",
+      "checkFailed": "Ausencia guardada, pero ha fallado la comprobación de reservas afectadas. Revisa el calendario."
     },
     "calendar": {
       "title": "Calendario",
@@ -214,7 +215,9 @@
       "slotTaken": "El nuevo empleado ya tiene una reserva a esa hora.",
       "absent": "El nuevo empleado está ausente a esa hora.",
       "cannotReassign": "El empleado no puede asumir esta reserva.",
-      "viewBookings": "Ver reservas"
+      "viewBookings": "Ver reservas",
+      "truncated": "Hay más de {count} reservas en este periodo; se muestran las primeras {count}. Acota el periodo o el empleado.",
+      "notModifiable": "Esta reserva ya no se puede cambiar (cancelada, movida o ya empezada)."
     },
     "newBooking": {
       "title": "Nueva reserva",
@@ -234,7 +237,8 @@
       "submit": "Crear reserva",
       "slotTaken": "Este hueco se acaba de ocupar. Elige otra hora.",
       "unavailable": "Este hueco ya no se puede reservar."
-    }
+    },
+    "loadError": "No se han podido cargar los datos. Recarga la página."
   },
   "public": {
     "services": "Servicios",

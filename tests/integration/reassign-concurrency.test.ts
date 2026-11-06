@@ -123,4 +123,21 @@ describe('reasignación simultánea (REQ-030)', () => {
       }
     }
   });
+
+  it('intercambio simultáneo A→B y B→A de la misma hora: nunca un error, nunca solapes', async () => {
+    for (let round = 0; round < ROUNDS; round += 1) {
+      const start = await mondaySlot(3 + round, 90);
+      const a = await createBooking(ana, start);
+      const b = await createBooking(berta, start);
+      const results = await Promise.all([reassign(a, berta), reassign(b, ana)]);
+      // Cada reserva sigue ocupando la hora del otro mientras no se mueve: ninguna debería poder cambiar, y si el motor
+      // detecta un bloqueo mutuo se devuelve slot_taken, no una excepción (Promise.all no se rechaza).
+      for (const result of results) expect(['slot_taken', true].includes(result.ok ? true : (result.code ?? ''))).toBe(true);
+      for (const employee of [ana, berta]) {
+        const rows = await sql<{ n: number }[]>`
+          select count(*)::int as n from public.bookings where employee_id = ${employee} and status = 'confirmed' and lower(period) = ${start.toISOString()}::timestamptz`;
+        expect(rows[0]?.n).toBe(1);
+      }
+    }
+  });
 });

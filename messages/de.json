@@ -182,7 +182,8 @@
       "overlap": "Dieser Zeitraum überschneidet sich mit einem bestehenden Zeitraum.",
       "affected": "Abwesenheit gespeichert. Achtung: {count, plural, one {# bestehende Reservierung fällt} other {# bestehende Reservierungen fallen}} in diese Zeit und {count, plural, one {wurde} other {wurden}} nicht storniert. Bitte im Kalender prüfen.",
       "noEmployee": "Für Ihr Konto gibt es keine Mitarbeiterkarte.",
-      "weekdays": "Wochentage"
+      "weekdays": "Wochentage",
+      "checkFailed": "Abwesenheit gespeichert, aber die Prüfung auf betroffene Reservierungen ist fehlgeschlagen. Bitte im Kalender prüfen."
     },
     "calendar": {
       "title": "Kalender",
@@ -214,7 +215,9 @@
       "slotTaken": "Der neue Mitarbeiter hat zu dieser Zeit schon eine Reservierung.",
       "absent": "Der neue Mitarbeiter ist zu dieser Zeit abwesend.",
       "cannotReassign": "Der Mitarbeiter kann diese Reservierung nicht übernehmen.",
-      "viewBookings": "Reservierungen ansehen"
+      "viewBookings": "Reservierungen ansehen",
+      "truncated": "Es gibt mehr als {count} Reservierungen in diesem Zeitraum; angezeigt werden die ersten {count}. Bitte Zeitraum oder Mitarbeiter eingrenzen.",
+      "notModifiable": "Diese Reservierung kann nicht mehr geändert werden (bereits storniert, verschoben oder begonnen)."
     },
     "newBooking": {
       "title": "Neue Reservierung",
@@ -234,7 +237,8 @@
       "submit": "Reservierung anlegen",
       "slotTaken": "Dieser Termin wurde soeben vergeben. Bitte wählen Sie eine andere Zeit.",
       "unavailable": "Dieser Termin ist nicht mehr buchbar."
-    }
+    },
+    "loadError": "Die Daten konnten nicht geladen werden. Bitte laden Sie die Seite neu."
   },
   "public": {
     "services": "Leistungen",

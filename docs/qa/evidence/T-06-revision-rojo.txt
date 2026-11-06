@@ -1,0 +1,13 @@
+# Failed test 35: "duración del servicio ampliada después: la reserva de 30 min sigue pudiéndose reasignar"
+#         have: false
+#         want: true
+# Failed test 36: "duración reducida después: se valida la reserva de 60 min real contra la ausencia"
+#         have: NULL
+#         want: absent
+# Failed test 37: "una reserva de un servicio desactivado se puede reasignar"
+#         have: false
+#         want: true
+Failed 3/47 subtests 
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/15_panel_salon.test.sql (Wstat: 0 Tests: 47 Failed: 3)
+  Failed tests:  35-37
+Result: FAIL

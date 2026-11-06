@@ -8,6 +8,10 @@ import { serviceRpc } from '@/lib/rpc';
 // React escapa el texto: un nombre con HTML se muestra como texto.
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+// Siempre se genera en cada petición: el owner edita el perfil y un slug que todavía no existe puede crearse después. Sin
+// esto Next podría servir una copia en caché (o un 404 en caché).
+export const dynamic = 'force-dynamic';
+
 export default async function PublicProfilePage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const locale = await pageLocale(params);
   const { slug } = await params;

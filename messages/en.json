@@ -182,7 +182,8 @@
       "overlap": "This time range overlaps an existing one.",
       "affected": "Absence saved. Note: {count, plural, one {# existing booking falls} other {# existing bookings fall}} in this period and {count, plural, one {was} other {were}} not cancelled. Please check the calendar.",
       "noEmployee": "There is no staff record for your account.",
-      "weekdays": "Weekdays"
+      "weekdays": "Weekdays",
+      "checkFailed": "Absence saved, but checking for affected bookings failed. Please check the calendar."
     },
     "calendar": {
       "title": "Calendar",
@@ -214,7 +215,9 @@
       "slotTaken": "The new staff member already has a booking at that time.",
       "absent": "The new staff member is absent at that time.",
       "cannotReassign": "The staff member cannot take over this booking.",
-      "viewBookings": "View bookings"
+      "viewBookings": "View bookings",
+      "truncated": "There are more than {count} bookings in this period; the first {count} are shown. Please narrow the period or staff member.",
+      "notModifiable": "This booking can no longer be changed (already cancelled, moved or started)."
     },
     "newBooking": {
       "title": "New booking",
@@ -234,7 +237,8 @@
       "submit": "Create booking",
       "slotTaken": "This slot has just been taken. Please choose another time.",
       "unavailable": "This slot can no longer be booked."
-    }
+    },
+    "loadError": "The data could not be loaded. Please reload the page."
   },
   "public": {
     "services": "Services",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, dayRangeUtc, isValidDateString, localToUtc, mondayOf, weekDays } from '../../src/lib/zurich';
+import { addDays, dayRangeUtc, formatMinutes, isoWeekday, isValidDateString, localDateOf, localToUtc, mondayOf, parseTime, todayLocal, weekDays } from '../../src/lib/zurich';
 
 // Horas de Europe/Zurich sin librería externa. Fechas fijas, incluidos los cambios de hora de 2026:
 //  · domingo 29 de marzo: a las 02:00 CET pasa a las 03:00 CEST (el día dura 23 h; 02:30 no existe)
@@ -112,5 +112,39 @@ describe('fecha y hora local → instante UTC', () => {
     expect(localToUtc('2026-01-15', '10:60')).toBeNull();
     expect(localToUtc('2026-01-15', '')).toBeNull();
     expect(localToUtc('2026-02-30', '10:00')).toBeNull();
+  });
+});
+
+describe('día local de un instante', () => {
+  it('usa la zona de Zúrich, no UTC: las 23:30 UTC ya son el día siguiente', () => {
+    expect(localDateOf(new Date('2026-01-15T22:59:00Z'))).toBe('2026-01-15');
+    expect(localDateOf(new Date('2026-01-15T23:00:00Z'))).toBe('2026-01-16'); // 00:00 CET
+    expect(localDateOf(new Date('2026-07-15T21:59:00Z'))).toBe('2026-07-15');
+    expect(localDateOf(new Date('2026-07-15T22:00:00Z'))).toBe('2026-07-16'); // 00:00 CEST
+    expect(todayLocal(new Date('2026-12-31T23:30:00Z'))).toBe('2027-01-01');
+  });
+
+  it('el domingo del cambio de octubre dura 25 horas y el cambio de día cae donde toca', () => {
+    expect(localDateOf(new Date('2026-10-24T22:00:00Z'))).toBe('2026-10-25');
+    expect(localDateOf(new Date('2026-10-25T22:59:00Z'))).toBe('2026-10-25');
+    expect(localDateOf(new Date('2026-10-25T23:00:00Z'))).toBe('2026-10-26');
+  });
+});
+
+describe('día de la semana y horas', () => {
+  it('ISO: lunes 1 … domingo 7', () => {
+    expect(isoWeekday('2026-03-23')).toBe(1);
+    expect(isoWeekday('2026-03-28')).toBe(6);
+    expect(isoWeekday('2026-03-29')).toBe(7);
+  });
+
+  it('minutos ↔ HH:MM', () => {
+    expect(parseTime('09:30')).toBe(570);
+    expect(parseTime('24:00')).toBe(1440);
+    expect(parseTime('24:01')).toBeNull();
+    expect(parseTime('9:30')).toBeNull();
+    expect(formatMinutes(570)).toBe('09:30');
+    expect(formatMinutes(1440)).toBe('24:00');
+    expect(formatMinutes(0)).toBe('00:00');
   });
 });

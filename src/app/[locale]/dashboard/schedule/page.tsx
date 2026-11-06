@@ -85,12 +85,17 @@ export default async function SchedulePage({ params, searchParams }: { params: P
           {t('schedule.overlap')}
         </p>
       ) : null}
+      {error === 'check' ? (
+        <p role="alert" className="notice error">
+          {t('schedule.checkFailed')}
+        </p>
+      ) : null}
       {Number.isInteger(affected) && affected > 0 ? (
         <p role="alert" className="notice error">
           {t('schedule.affected', { count: affected })}
         </p>
       ) : null}
-      <Flash locale={locale} saved={first(query.saved)} error={error === 'overlap' ? undefined : error} />
+      <Flash locale={locale} saved={first(query.saved)} error={error === 'overlap' || error === 'check' ? undefined : error} />
 
       {m.isOwner ? (
         <form method="get" action={`/${locale}/dashboard/schedule`}>

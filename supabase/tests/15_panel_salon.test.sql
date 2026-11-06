@@ -4,7 +4,7 @@
 -- cliente (los datos de una reserva son inmutables por trigger): la antigua pasa a 'rescheduled', nace una nueva y el
 -- enlace del cliente pasa a la nueva.
 begin;
-select plan(43);
+select plan(47);
 
 create schema tap_h;
 grant usage on schema tap_h to anon, authenticated;
@@ -152,6 +152,50 @@ select is((select v->>'code' from r where k = 'employee'), 'forbidden', 'un empl
 select is((select v->>'code' from r where k = 'customer'), 'not_found', 'un cliente no reasigna');
 select is((select count(*)::int from public.bookings where id in (tap_h.u('b1'), tap_h.u('b6'), tap_h.u('b7')) and status = 'confirmed' and employee_id = tap_h.u('eAna')), 3, 'las llamadas rechazadas no movieron nada');
 select is((select count(*)::int from public.bookings where rescheduled_from_id is not null), 1, 'solo existe la cadena de la reasignación válida');
+
+-- Revisión (A-02, A-03): la reasignación valida con la duración REAL de la reserva y no exige que el servicio siga activo.
+create temp table k2 as
+select ((date_trunc('week', now() at time zone 'Europe/Zurich') + interval '28 days')::date + time '09:00') at time zone 'Europe/Zurich' as m9,
+       ((date_trunc('week', now() at time zone 'Europe/Zurich') + interval '28 days')::date + time '10:00') at time zone 'Europe/Zurich' as m10,
+       ((date_trunc('week', now() at time zone 'Europe/Zurich') + interval '28 days')::date + time '10:45') at time zone 'Europe/Zurich' as m1045,
+       ((date_trunc('week', now() at time zone 'Europe/Zurich') + interval '28 days')::date + time '11:15') at time zone 'Europe/Zurich' as m1115,
+       ((date_trunc('week', now() at time zone 'Europe/Zurich') + interval '28 days')::date + time '11:30') at time zone 'Europe/Zurich' as m1130,
+       ((date_trunc('week', now() at time zone 'Europe/Zurich') + interval '28 days')::date + time '12:00') at time zone 'Europe/Zurich' as m12;
+grant select on k2 to public;
+insert into public.employee_services (company_id, employee_id, service_id) values (tap_h.u('cA'), tap_h.u('eBerta'), tap_h.u('sAnti'));
+insert into public.bookings (id, company_id, customer_id, employee_id, service_id, period) values
+  -- r1: 11:30-12:00 (30 min); luego el servicio pasa a 60 min y no cabría con la duración actual
+  (tap_h.u('r1'), tap_h.u('cA'), tap_h.u('c1'), tap_h.u('eAna'), tap_h.u('sCorte'), (select tstzrange(m1130, m12) from k2)),
+  -- r2: 10:00-11:00 (60 min); el servicio vuelve a 30 min y Berta está ausente de 10:45 a 11:15
+  (tap_h.u('r2'), tap_h.u('cA'), tap_h.u('c1'), tap_h.u('eAna'), tap_h.u('sCorte'), (select tstzrange(m10, m10 + interval '60 minutes') from k2)),
+  -- r3: servicio desactivado
+  (tap_h.u('r3'), tap_h.u('cA'), tap_h.u('c1'), tap_h.u('eAna'), tap_h.u('sAnti'), (select tstzrange(m9, m9 + interval '30 minutes') from k2)),
+  -- r4: en curso (empezó hace 10 minutos)
+  (tap_h.u('r4'), tap_h.u('cA'), tap_h.u('c1'), tap_h.u('eAna'), tap_h.u('sCorte'), tstzrange(now() - interval '10 minutes', now() + interval '20 minutes'));
+insert into public.absences (company_id, employee_id, period) select tap_h.u('cA'), tap_h.u('eBerta'), tstzrange(m1045, m1115) from k2;
+
+update public.services set duration_min = 60 where id = tap_h.u('sCorte');
+select tap_h.act('uOwnerA');
+insert into r values ('dur_up', public.reassign_booking(tap_h.u('r1'), tap_h.u('eBerta')));
+select tap_h.act('postgres');
+update public.services set duration_min = 30 where id = tap_h.u('sCorte');
+select tap_h.act('uOwnerA');
+insert into r values ('dur_down', public.reassign_booking(tap_h.u('r2'), tap_h.u('eBerta')));
+insert into r values ('inactive_service', public.reassign_booking(tap_h.u('r3'), tap_h.u('eBerta')));
+insert into r values ('in_progress', public.reassign_booking(tap_h.u('r4'), tap_h.u('eBerta')));
+select tap_h.act('postgres');
+
+select is((select v->>'ok' from r where k = 'dur_up'), 'true', 'duración del servicio ampliada después: la reserva de 30 min sigue pudiéndose reasignar');
+select is((select v->>'code' from r where k = 'dur_down'), 'absent', 'duración reducida después: se valida la reserva de 60 min real contra la ausencia');
+select is((select v->>'ok' from r where k = 'inactive_service'), 'true', 'una reserva de un servicio desactivado se puede reasignar');
+select is((select v->>'code' from r where k = 'in_progress'), 'not_modifiable', 'una reserva ya empezada no se reasigna');
+
+-- Un servicio cuyo único empleado tiene la membresía inactiva no aparece en el perfil público.
+insert into auth.users (id, email, email_confirmed_at) values (tap_h.u('uGone'), 'gone@test.local', now());
+insert into public.memberships (company_id, user_id, role, active) values (tap_h.u('cA'), tap_h.u('uGone'), 'employee', false);
+insert into public.employees (id, company_id, user_id, display_name, active) values (tap_h.u('eGone'), tap_h.u('cA'), tap_h.u('uGone'), 'Membresía inactiva', true);
+insert into public.services (id, company_id, name, duration_min, active) values (tap_h.u('sGone'), tap_h.u('cA'), 'Solo membresía inactiva', 30, true);
+insert into public.employee_services (company_id, employee_id, service_id) values (tap_h.u('cA'), tap_h.u('eGone'), tap_h.u('sGone'));
 
 -- Perfil público ---------------------------------------------------------------------------------------------------
 create temp table p as select public.get_public_profile('salon-a') as v, public.get_public_profile('no-existe') as missing, public.get_public_profile(null) as nul;

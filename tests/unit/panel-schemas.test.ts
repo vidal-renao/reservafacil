@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   absenceSchema,
+  assignEmployeesSchema,
+  bookingIdSchema,
+  idSchema,
   bookInternalSchema,
   profileSchema,
   reassignSchema,
@@ -145,5 +148,25 @@ describe('reasignar', () => {
     expect(reassignSchema.safeParse({ bookingId: id, employeeId: id }).success).toBe(true);
     expect(reassignSchema.safeParse({ bookingId: id }).success).toBe(false);
     expect(reassignSchema.safeParse({ bookingId: 'x', employeeId: id }).success).toBe(false);
+  });
+});
+
+describe('identificadores (barrera frente a la inyección en filtros de PostgREST)', () => {
+  it('la lista de empleados solo admite UUID y como mucho 200', () => {
+    expect(assignEmployeesSchema.safeParse({ serviceId: id, employeeIds: [id] }).success).toBe(true);
+    expect(assignEmployeesSchema.safeParse({ serviceId: id, employeeIds: [] }).success).toBe(true);
+    expect(assignEmployeesSchema.safeParse({ serviceId: id, employeeIds: ['a),(b'] }).success).toBe(false);
+    expect(assignEmployeesSchema.safeParse({ serviceId: id, employeeIds: [`${id},${id}`] }).success).toBe(false);
+    expect(assignEmployeesSchema.safeParse({ serviceId: id, employeeIds: Array.from({ length: 201 }, () => id) }).success).toBe(false);
+    expect(assignEmployeesSchema.safeParse({ serviceId: id, employeeIds: Array.from({ length: 200 }, () => id) }).success).toBe(true);
+  });
+
+  it('bookingId e id solo admiten UUID', () => {
+    for (const schema of [bookingIdSchema, idSchema]) {
+      expect(schema.safeParse(schema === bookingIdSchema ? { bookingId: id } : { id }).success).toBe(true);
+    }
+    expect(bookingIdSchema.safeParse({ bookingId: "x' or '1'='1" }).success).toBe(false);
+    expect(idSchema.safeParse({ id: '' }).success).toBe(false);
+    expect(idSchema.safeParse({}).success).toBe(false);
   });
 });

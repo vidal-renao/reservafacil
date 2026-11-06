@@ -355,8 +355,8 @@ test('REQ-030: las reservas futuras de un empleado dado de baja se reasignan o s
   expect((await sql<{ status: string }[]>`select status from public.bookings where id = ${cancel}`)[0]?.status).toBe('cancelled');
 });
 
-test('REQ-030: un empleado no reasigna reservas y la reasignación fuerza al destino que se pide', async ({ browser }) => {
-  const { company, ownerEmployeeId, serviceId } = await salon(browser);
+test('REQ-030: un empleado no ve la opción de reasignar (la barrera real, forbidden, la prueba pgTAP 15)', async ({ browser }) => {
+  const { company, serviceId } = await salon(browser);
   const staff = await addStaffUser(company.id, 'staff', 'Berta');
   await assignService(company.id, staff.employeeId, serviceId);
   const customerId = await addCustomer(company.id, 'Clienta');
@@ -368,7 +368,6 @@ test('REQ-030: un empleado no reasigna reservas y la reasignación fuerza al des
   await expect(list(staffPage).getByText('Clienta')).toBeVisible();
   await expect(staffPage.getByLabel('Neuer Mitarbeiter')).toHaveCount(0);
   await expect(staffPage.getByRole('button', { name: 'Neu zuweisen' })).toHaveCount(0);
-  expect(ownerEmployeeId).toBeTruthy();
 });
 
 test('el calendario y la reserva interna cumplen axe y caben en 375 px', async ({ browser }) => {

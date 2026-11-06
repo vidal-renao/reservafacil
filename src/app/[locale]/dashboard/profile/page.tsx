@@ -48,7 +48,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
         </label>
         <label>
           {t('profile.address')}
-          <input name="address" defaultValue={current.address ?? ''} maxLength={200} autoComplete="street-address" />
+          <input name="address" defaultValue={current.address ?? ''} maxLength={200} autoComplete="off" />
         </label>
         <label>
           {t('profile.phone')}
