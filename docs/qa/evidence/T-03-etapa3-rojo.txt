@@ -1,0 +1,34 @@
+Connecting to local database...
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql ......... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/01_schema_constraints.test.sql .. ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/02_rls_two_companies.test.sql ... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/03_bookings_schema.test.sql ..... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/04_audit_log.test.sql ........... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/05_slot_rules.test.sql .......... ok
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/06_booking_public.test.sql:24: ERROR:  function public.book_public(uuid, uuid, uuid, timestamp with time zone, text, text, text, unknown, boolean, uuid, text) does not exist
+LINE 6:   select public.book_public(
+                 ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/06_booking_public.test.sql ...... 
+Dubious, test returned 3 (wstat 768, 0x300)
+Failed 46/46 subtests 
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/07_booking_changes.test.sql:40: ERROR:  function public.cancel_as_customer(text, unknown, unknown) does not exist
+LINE 1: ...tok text) returns jsonb language sql as $$ select public.can...
+                                                             ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/07_booking_changes.test.sql ..... 
+Dubious, test returned 3 (wstat 768, 0x300)
+Failed 65/65 subtests 
+
+Test Summary Report
+-------------------
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/06_booking_public.test.sql    (Wstat: 768 (exited 3) Tests: 0 Failed: 0)
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 46 tests but ran 0.
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/07_booking_changes.test.sql   (Wstat: 768 (exited 3) Tests: 0 Failed: 0)
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 65 tests but ran 0.
+Files=8, Tests=221,  1 wallclock secs ( 0.10 usr  0.02 sys +  0.11 cusr  0.10 csys =  0.33 CPU)
+Result: FAIL
+error running container: exit 1
+Try rerunning the command with --debug to troubleshoot the error.
