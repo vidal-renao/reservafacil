@@ -1,0 +1,161 @@
+
+== hygiene
+[PASS] hygiene 
+
+== lint
+[PASS] lint 
+
+== typecheck
+[PASS] typecheck 
+
+== test:unit
+
+ RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+
+
+ Test Files  5 passed (5)
+      Tests  57 passed (57)
+   Start at  20:14:15
+   Duration  1.07s (tests 35%, transform 32%, import 29%, worker 3%)
+
+[PASS] test:unit 
+
+== db migrate
+Connecting to local database...
+Local database is up to date.
+A new version of Supabase CLI is available: v3.0.0 (currently installed v2.95.4)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+[PASS] db migrate 
+
+== db lint
+Connecting to local database...
+Linting schema: extensions
+Linting schema: private
+Linting schema: public
+
+No schema errors found
+A new version of Supabase CLI is available: v3.0.0 (currently installed v2.95.4)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+[PASS] db lint 
+
+== db test (pgTAP)
+Connecting to local database...
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql ......... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/01_schema_constraints.test.sql .. ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/02_rls_two_companies.test.sql ... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/03_bookings_schema.test.sql ..... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/04_audit_log.test.sql ........... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/05_slot_rules.test.sql .......... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/06_booking_public.test.sql ...... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/07_booking_changes.test.sql ..... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/08_bookings_rls.test.sql ........ ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/09_booking_guards.test.sql ...... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/10_normalization.test.sql ....... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/11_availability.test.sql ........ ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/12_company_onboarding.test.sql .. ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/13_staff_invitations.test.sql ... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/14_account_linking.test.sql ..... ok
+All tests successful.
+Files=15, Tests=586,  4 wallclock secs ( 0.17 usr  0.06 sys +  0.22 cusr  0.19 csys =  0.64 CPU)
+Result: PASS
+A new version of Supabase CLI is available: v3.0.0 (currently installed v2.95.4)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+[PASS] db test (pgTAP) 
+
+== test:integration
+
+ RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+
+
+ Test Files  6 passed (6)
+      Tests  28 passed (28)
+   Start at  20:14:25
+   Duration  13.38s (tests 93%, import 5%, transform 1%, setup 1%)
+
+[PASS] test:integration 
+
+== test:e2e
+
+Running 54 tests using 1 worker
+
+  ok  1 [chromium] › tests\e2e\access.spec.ts:12:1 › un cliente con cuenta inicia sesión y ve su cuenta (1.3s)
+  ok  2 [chromium] › tests\e2e\access.spec.ts:21:1 › REQ-003: contraseña incorrecta y email inexistente dan exactamente el mismo error (1.3s)
+  ok  3 [chromium] › tests\e2e\access.spec.ts:37:1 › REQ-003: un usuario sin empresa ve un aviso y ningún dato en el panel del salón (1.5s)
+  ok  4 [chromium] › tests\e2e\access.spec.ts:46:1 › REQ-003: el panel del salón exige sesión y devuelve al panel tras iniciarla (1.6s)
+  ok  5 [chromium] › tests\e2e\access.spec.ts:59:1 › el parámetro next no permite redirigir fuera de la aplicación (1.7s)
+  ok  6 [chromium] › tests\e2e\access.spec.ts:69:1 › REQ-031: registro, verificación por email, inicio de sesión y cierre de sesión (3.1s)
+  ok  7 [chromium] › tests\e2e\access.spec.ts:98:1 › REQ-031: registrar un email que ya existe da la misma respuesta y no revela la cuenta (1.5s)
+  ok  8 [chromium] › tests\e2e\access.spec.ts:114:1 › el registro rechaza una contraseña corta con un aviso, sin crear la cuenta (520ms)
+  ok  9 [chromium] › tests\e2e\access.spec.ts:128:1 › REQ-031: recuperar la contraseña (misma respuesta exista o no la cuenta) y entrar con la nueva (4.3s)
+  ok 10 [chromium] › tests\e2e\access.spec.ts:159:1 › no se envía ningún correo al pedir recuperar una cuenta que no existe (2.1s)
+  ok 11 [chromium] › tests\e2e\access.spec.ts:170:1 › un enlace de confirmación manipulado o caducado lleva al login con un aviso (328ms)
+  ok 12 [chromium] › tests\e2e\access.spec.ts:176:1 › la ruta de confirmación no redirige fuera de la aplicación (320ms)
+  ok 13 [chromium] › tests\e2e\access.spec.ts:181:1 › el proxy único añade su cabecera y enruta por idioma (65ms)
+  ok 14 [chromium] › tests\e2e\access.spec.ts:189:3 › accesibilidad y 375 px: /de/login (1.1s)
+  ok 15 [chromium] › tests\e2e\access.spec.ts:189:3 › accesibilidad y 375 px: /de/signup (993ms)
+  ok 16 [chromium] › tests\e2e\access.spec.ts:189:3 › accesibilidad y 375 px: /de/forgot-password (1.2s)
+  ok 17 [chromium] › tests\e2e\access.spec.ts:189:3 › accesibilidad y 375 px: /en/login (1.1s)
+  ok 18 [chromium] › tests\e2e\access.spec.ts:189:3 › accesibilidad y 375 px: /es/signup (1.1s)
+  ok 19 [chromium] › tests\e2e\access.spec.ts:197:1 › idioma: los textos cambian con la ruta y la página declara su lang (623ms)
+  ok 20 [chromium] › tests\e2e\booking-link.spec.ts:10:1 › el enlace muestra la reserva del salón sin datos personales del cliente (711ms)
+  ok 21 [chromium] › tests\e2e\booking-link.spec.ts:26:1 › un enlace caducado, uno manipulado y uno inexistente dan exactamente el mismo mensaje (1.2s)
+  ok 22 [chromium] › tests\e2e\booking-link.spec.ts:41:1 › el enlace sirve en los tres idiomas (832ms)
+  ok 23 [chromium] › tests\e2e\booking-link.spec.ts:52:1 › accesibilidad y 375 px de la página de la reserva (1.4s)
+  ok 24 [chromium] › tests\e2e\home.spec.ts:4:1 › la página inicial en alemán carga con lang="de" (368ms)
+  ok 25 [chromium] › tests\e2e\home.spec.ts:10:1 › la página inicial no tiene violaciones de accesibilidad detectables por axe (1.1s)
+  ok 26 [chromium] › tests\e2e\home.spec.ts:16:1 › no hay scroll horizontal a 375 px (NFR-002) (234ms)
+  ok 27 [chromium] › tests\e2e\onboarding.spec.ts:20:1 › una invitación válida crea la empresa y deja a quien acepta como owner (2.5s)
+  ok 28 [chromium] › tests\e2e\onboarding.spec.ts:37:1 › una invitación ya usada se rechaza y no crea una segunda empresa (2.1s)
+  ok 29 [chromium] › tests\e2e\onboarding.spec.ts:52:1 › una invitación caducada y una manipulada dan exactamente el mismo mensaje y no crean nada (4.7s)
+  ok 30 [chromium] › tests\e2e\onboarding.spec.ts:74:1 › un slug repetido pide otro sin consumir la invitación (4.5s)
+  ok 31 [chromium] › tests\e2e\onboarding.spec.ts:98:1 › sin sesión se pide crear una cuenta y los enlaces vuelven a la invitación (295ms)
+  ok 32 [chromium] › tests\e2e\onboarding.spec.ts:106:1 › una cuenta con el email sin verificar no puede dar de alta el salón (882ms)
+  ok 33 [chromium] › tests\e2e\onboarding.spec.ts:115:1 › las páginas con token envían Referrer-Policy: no-referrer y no se cachean (46ms)
+  ok 34 [chromium] › tests\e2e\onboarding.spec.ts:124:1 › accesibilidad y 375 px del formulario de alta (1.9s)
+  ok 35 [chromium] › tests\e2e\security.spec.ts:13:1 › A-01: la cookie de sesión es httpOnly y SameSite=Lax (847ms)
+  ok 36 [chromium] › tests\e2e\security.spec.ts:28:3 › A-03: cabeceras de seguridad en /de/login (23ms)
+  ok 37 [chromium] › tests\e2e\security.spec.ts:28:3 › A-03: cabeceras de seguridad en /en/signup (23ms)
+  ok 38 [chromium] › tests\e2e\security.spec.ts:28:3 › A-03: cabeceras de seguridad en /es/forgot-password (18ms)
+  ok 39 [chromium] › tests\e2e\security.spec.ts:38:3 › las páginas con token mantienen no-referrer y no-store en /de (56ms)
+  ok 40 [chromium] › tests\e2e\security.spec.ts:38:3 › las páginas con token mantienen no-referrer y no-store en /en (45ms)
+  ok 41 [chromium] › tests\e2e\security.spec.ts:38:3 › las páginas con token mantienen no-referrer y no-store en /es (46ms)
+  ok 42 [chromium] › tests\e2e\security.spec.ts:48:1 › A-02: un enlace con dos token_hash o dos type se rechaza (fijación de sesión) (640ms)
+  ok 43 [chromium] › tests\e2e\security.spec.ts:58:1 › A-02: el ataque completo con un token_hash VÁLIDO del atacante no deja a la víctima con la sesión del atacante (829ms)
+  ok 44 [chromium] › tests\e2e\security.spec.ts:92:1 › A-07: «mis reservas» de un owner no lista las reservas de los clientes del salón (1.5s)
+  ok 45 [chromium] › tests\e2e\security.spec.ts:103:1 › A-04: registrar dos veces seguidas el mismo email da la misma respuesta (el límite de frecuencia no delata la cuenta) (1.2s)
+  ok 46 [chromium] › tests\e2e\security.spec.ts:117:1 › A-12: un fallo del registro que no depende de la cuenta no dice «revisa tu correo» (604ms)
+  ok 47 [chromium] › tests\e2e\staff.spec.ts:31:1 › REQ-002: el owner invita por email, el invitado acepta con su cuenta y entra como empleado (5.1s)
+  ok 48 [chromium] › tests\e2e\staff.spec.ts:61:1 › REQ-002: un enlace reenviado a otra cuenta no da acceso ni consume la invitación (7.6s)
+  ok 49 [chromium] › tests\e2e\staff.spec.ts:89:1 › REQ-002: una invitación caducada o con una cuenta sin sesión se rechaza (5.4s)
+  ok 50 [chromium] › tests\e2e\staff.spec.ts:107:1 › REQ-002: un email inválido no envía ninguna invitación (1.8s)
+  ok 51 [chromium] › tests\e2e\staff.spec.ts:120:1 › REQ-030: al dar de baja a un empleado, su siguiente petición ya no ve nada del salón (6.4s)
+  ok 52 [chromium] › tests\e2e\staff.spec.ts:144:1 › REQ-030: no se puede dar de baja al último owner (2.4s)
+  ok 53 [chromium] › tests\e2e\staff.spec.ts:152:1 › no se envía correo a un destinatario cuando la invitación falla (2.3s)
+  ok 54 [chromium] › tests\e2e\staff.spec.ts:167:1 › accesibilidad y 375 px del panel del salón (2.8s)
+
+  54 passed (2.1m)
+[PASS] test:e2e 
+
+== build-secrets
+Sin fugas: SUPABASE_SERVICE_ROLE_KEY, SUPABASE_DB_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, NEXT_PUBLIC_SUPABASE_URL no aparecen en el código del navegador
+[PASS] build-secrets 
+
+== Resumen
+
+Stage            Status Detail
+-----            ------ ------
+hygiene          PASS         
+lint             PASS         
+typecheck        PASS         
+test:unit        PASS         
+db migrate       PASS         
+db lint          PASS         
+db test (pgTAP)  PASS         
+test:integration PASS         
+test:e2e         PASS         
+build-secrets    PASS         
+
+
+
+Verificacion completa en verde.
+EXIT 0
