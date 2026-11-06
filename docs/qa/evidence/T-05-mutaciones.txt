@@ -1,0 +1,99 @@
+Mutaciones de T-05 (funciones de acceso y cuentas): se aplica una, se ejecuta pgTAP (y la concurrencia cuando importa) y se restaura la original.
+
+### C1: la invitación de empresa usada se acepta otra vez
+pgTAP: FALLA -> una invitación usada se rechaza; y no crea ninguna empresa; una invitación marcada como usada se rechaza; ninguna de las anteriores crea datos
+
+### C2: la invitación de empresa caducada se acepta
+pgTAP: FALLA -> una invitación caducada se rechaza; ninguna de las anteriores crea datos; con otro slug la misma invitación sirve
+
+### C3: la invitación de empresa no se bloquea (sin FOR UPDATE)
+concurrencia: FALLA -> REQ-001: 10 cuentas aceptan a la vez la misma invitación de empresa: gana exactamente una
+
+### C4: el alta de empresa no exige el email verificado
+pgTAP: FALLA -> un usuario sin email verificado no puede aceptar; y la invitación sigue sin usar; dos invitaciones usadas, dos empresas
+
+### C5: el alta acepta slugs inválidos
+pgTAP: FALLA
+
+### C6: el alta no se audita
+pgTAP: FALLA -> REQ-027: el alta queda auditada
+
+### C7: aceptar una invitación de personal no exige el email verificado
+pgTAP: FALLA -> una cuenta sin email verificado no puede aceptar; las tres aceptaciones válidas quedan auditadas
+
+### C8: aceptar una invitación de personal no comprueba que el email coincida
+pgTAP: FALLA -> un enlace reenviado a otra cuenta no da acceso (el email no coincide); y no crea ninguna membresía; ni consume la invitación; las tres aceptaciones válidas quedan auditadas
+
+### C9: aceptar una invitación de personal degrada a un owner a employee
+pgTAP: FALLA
+
+### C10: la invitación de personal aceptada se acepta otra vez
+pgTAP: FALLA -> una invitación aceptada no se reutiliza; las tres aceptaciones válidas quedan auditadas
+
+### C11: la invitación de personal caducada se acepta
+pgTAP: FALLA -> una invitación caducada se rechaza; las tres aceptaciones válidas quedan auditadas
+
+### C12: la invitación de personal no se bloquea (sin FOR UPDATE)
+concurrencia: FALLA -> REQ-002: 10 aceptaciones simultáneas de la misma invitación de empleado con la misma cuenta crean una sola membresía
+
+### C13: cualquiera crea invitaciones de personal
+pgTAP: FALLA -> un employee no invita; un miembro sin ficha de empleado no invita (NULL en la autorización); el owner de otra empresa no invita; solo la invitación válida queda auditada
+
+### C14: la baja solo desactiva la ficha, no la membresía (S-02)
+pgTAP: FALLA -> no se da de baja al último owner; y el owner queda intacto; se desactivan a la vez la membresía y la ficha (S-02); REQ-030: en la siguiente consulta el empleado ya no ve nada
+
+### C15: cualquiera da de baja a un empleado
+pgTAP: FALLA -> un employee no da de baja a nadie; un miembro sin ficha de empleado no da de baja a nadie; el owner de otra empresa no da de baja; las bajas quedan auditadas
+
+### C16: la baja no cuenta las reservas futuras
+pgTAP: FALLA -> devuelve las 2 reservas futuras confirmadas para reasignarlas o cancelarlas
+
+### C17: un enlace de reserva caducado sigue funcionando
+pgTAP: FALLA -> un enlace caducado devuelve not_found
+
+### C18: el email sin verificar cuenta como verificado
+pgTAP: FALLA -> una cuenta con el email SIN verificar no ve nada (REQ-004); una cuenta sin verificar no cancela ni con su propio email; la reserva de la cuenta sin verificar sigue confirmada
+
+### C19: la vinculación por email ignora el email (cualquier ficha de invitado es de la cuenta)
+pgTAP: FALLA -> owner A ve las reservas, la auditoría y los clientes de su empresa; employee A1 ve sus reservas y los clientes de sus citas; ninguna auditoría; employee A2 ve sus reservas y los clientes de sus citas; el cliente con cuenta ve solo su reserva y su ficha
+
+### C20: cancelar con la cuenta acepta cualquier reserva de invitado
+pgTAP: FALLA -> no cancela la reserva de otro email; una cuenta sin verificar no cancela ni con su propio email; una cuenta no cancela la reserva de otro; la reserva de la cuenta sin verificar sigue confirmada
+
+### C21: la política de customers pierde la vinculación por email
+pgTAP: FALLA -> y sus fichas de invitado
+
+### C22: authenticated puede aceptar invitaciones de empresa
+pgTAP: FALLA -> authenticated no puede aceptar invitaciones
+
+### C23: service_role vuelve a escribir en customers
+pgTAP: FALLA -> service_role no escribe directamente en customers
+
+### C24: anon puede ejecutar get_booking_by_token
+pgTAP: FALLA -> get_booking_by_token es solo de service_role
+
+## Resumen
+DETECTADA     C1: la invitación de empresa usada se acepta otra vez
+DETECTADA     C2: la invitación de empresa caducada se acepta
+DETECTADA     C3: la invitación de empresa no se bloquea (sin FOR UPDATE)
+DETECTADA     C4: el alta de empresa no exige el email verificado
+DETECTADA     C5: el alta acepta slugs inválidos
+DETECTADA     C6: el alta no se audita
+DETECTADA     C7: aceptar una invitación de personal no exige el email verificado
+DETECTADA     C8: aceptar una invitación de personal no comprueba que el email coincida
+DETECTADA     C9: aceptar una invitación de personal degrada a un owner a employee
+DETECTADA     C10: la invitación de personal aceptada se acepta otra vez
+DETECTADA     C11: la invitación de personal caducada se acepta
+DETECTADA     C12: la invitación de personal no se bloquea (sin FOR UPDATE)
+DETECTADA     C13: cualquiera crea invitaciones de personal
+DETECTADA     C14: la baja solo desactiva la ficha, no la membresía (S-02)
+DETECTADA     C15: cualquiera da de baja a un empleado
+DETECTADA     C16: la baja no cuenta las reservas futuras
+DETECTADA     C17: un enlace de reserva caducado sigue funcionando
+DETECTADA     C18: el email sin verificar cuenta como verificado
+DETECTADA     C19: la vinculación por email ignora el email (cualquier ficha de invitado es de la cuenta)
+DETECTADA     C20: cancelar con la cuenta acepta cualquier reserva de invitado
+DETECTADA     C21: la política de customers pierde la vinculación por email
+DETECTADA     C22: authenticated puede aceptar invitaciones de empresa
+DETECTADA     C23: service_role vuelve a escribir en customers
+DETECTADA     C24: anon puede ejecutar get_booking_by_token

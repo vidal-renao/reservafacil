@@ -1,7 +1,7 @@
 -- T-05: invitar empleados (REQ-002) y darlos de baja (REQ-030). Crear una invitación es cosa del owner; aceptarla exige el
 -- email verificado de quien está conectado y que coincida con el de la invitación (un enlace reenviado no da acceso).
 begin;
-select plan(45);
+select plan(48);
 
 create schema tap_h;
 grant usage on schema tap_h to anon, authenticated;
@@ -40,7 +40,8 @@ insert into auth.users (id, email, email_confirmed_at) values
   (tap_h.u('uNew'), 'Nuevo@Test.local', now()),
   (tap_h.u('uNewUnver'), 'nuevo2@test.local', null),
   (tap_h.u('uOther'), 'otro@test.local', now()),
-  (tap_h.u('uGone'), 'gone@test.local', now());
+  (tap_h.u('uGone'), 'gone@test.local', now()),
+  (tap_h.u('uNoMail'), null, now());
 insert into public.companies (id, slug, name) values (tap_h.u('cA'), 'salon-a', 'Salon A'), (tap_h.u('cB'), 'salon-b', 'Salon B');
 insert into public.memberships (company_id, user_id, role, active) values
   (tap_h.u('cA'), tap_h.u('uOwnerA'), 'owner', true), (tap_h.u('cA'), tap_h.u('uEmpA'), 'employee', true),
@@ -80,6 +81,15 @@ select is((select v->>'code' from r where k = 'c5'), 'forbidden', 'el owner de o
 select is((select count(*)::int from public.audit_log where action = 'staff_invitation.created' and company_id = tap_h.u('cA')), 1, 'solo la invitación válida queda auditada');
 select is((select count(*)::int from public.staff_invitations where company_id = tap_h.u('cA')), 1, 'y es la única que existe');
 
+-- A-11: máximo de invitaciones pendientes por empresa (anti spam)
+insert into public.staff_invitations (company_id, email, token_hash, expires_at)
+select tap_h.u('cA'), 'bulk' || g || '@test.local', tap_h.tok('bulk' || g), now() + interval '7 days' from generate_series(1, 19) g;
+select tap_h.act('uOwnerA');
+insert into r values ('c6', public.create_staff_invitation(tap_h.u('cA'), 'una-mas@test.local'));
+select tap_h.act('postgres');
+select is((select v->>'code' from r where k = 'c6'), 'too_many_pending', 'A-11: con 20 invitaciones pendientes no se crean más');
+delete from public.staff_invitations where email like 'bulk%@test.local';
+
 -- Aceptar invitaciones ------------------------------------------------------------------------------------------
 insert into public.staff_invitations (id, company_id, email, token_hash, expires_at) values
   (tap_h.u('iOtro'), tap_h.u('cA'), 'solo-para-otro@test.local', tap_h.tok('tok-otro'), now() + interval '7 days'),
@@ -101,6 +111,9 @@ select is(tap_h.accept('tok-otro', 'uOther')->>'code', 'invalid_invitation', 'un
 select is((select count(*)::int from public.memberships where company_id = tap_h.u('cA') and user_id = tap_h.u('uOther')), 0, 'y no crea ninguna membresía');
 select is((select count(*)::int from public.staff_invitations where id = tap_h.u('iOtro') and accepted_at is null), 1, 'ni consume la invitación');
 select is(tap_h.accept('tok-unver', 'uNewUnver')->>'code', 'email_not_verified', 'una cuenta sin email verificado no puede aceptar');
+insert into public.staff_invitations (id, company_id, email, token_hash, expires_at) values (tap_h.u('iNull'), tap_h.u('cA'), 'victim@example.com', tap_h.tok('tok-null'), now() + interval '7 days');
+select is(tap_h.accept('tok-null', 'uNoMail')->>'code', 'invalid_invitation', 'A-05: una cuenta sin email no acepta la invitación de otro (NULL)');
+select is((select count(*)::int from public.memberships where user_id = tap_h.u('uNoMail')), 0, 'y no se crea ninguna membresía');
 select is(tap_h.accept('tok-exp', 'uOther')->>'code', 'invalid_invitation', 'una invitación caducada se rechaza');
 select is(tap_h.accept('tok-no-existe', 'uOther')->>'code', 'invalid_invitation', 'una invitación manipulada se rechaza');
 select is(public.accept_staff_invitation(null, tap_h.u('uOther'), null)->>'code', 'invalid_invitation', 'sin token se rechaza');

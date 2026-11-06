@@ -1,0 +1,57 @@
+# ADR-0004: Acceso y cuentas
+
+**Estado:** propuesto el 2026-11-06 en T-05, pendiente de confirmación del propietario en las partes marcadas.
+
+## Contexto
+
+T-05 es la primera tarea con código de aplicación y abre la vía HTTP: login del personal, cuentas de cliente, alta de
+peluquerías por invitación, invitaciones de empleados y reserva con enlace. Hay decisiones que afectan a la seguridad y a la
+experiencia y que conviene dejar escritas.
+
+## Decisiones
+
+1. **Autorización en el servidor.** Cada página y cada acción comprueba al usuario con `getUser()` (valida contra Auth). Nunca
+   se autoriza con `getSession()` ni con el contenido de la cookie. El proxy solo enruta por idioma y refresca la sesión.
+2. **Un único proxy.** Next.js 16 renombró el middleware a `proxy.ts` (cierra el riesgo anotado en ADR-0003). Combina
+   `next-intl` y el refresco de la sesión de Supabase.
+3. **Tres vías de acceso a la base de datos, sin mezclar.** `userRpc` (sesión del usuario, RLS), `serviceRpc` (funciones
+   concedidas solo a `service_role`) y consultas con la sesión del usuario. `service_role` no escribe en tablas, solo ejecuta
+   funciones. El envoltorio tipado fija qué cliente llama a qué función.
+4. **Enlaces de los correos con `token_hash`.** Las plantillas de Auth apuntan a `/auth/confirm` de la aplicación con
+   `token_hash` y `type`, no al enlace implícito de GoTrue. Así el enlace funciona desde cualquier dispositivo y no depende
+   del navegador que se registró. Se construyen sobre `APP_URL`, nunca sobre la cabecera `Host`.
+5. **Plantillas de Auth trilingües** (DE/EN/ES en un mismo correo), porque GoTrue no elige el idioma por usuario de forma
+   fiable. REQ-022 queda parcial hasta T-09.
+6. **Respuestas indistinguibles** para login fallido, registro de un email existente y recuperación de contraseña, comprobadas
+   comparando el texto real en las pruebas E2E (REQ-003 y REQ-031).
+7. **Vinculación de la cuenta de cliente al leer, por email verificado** (REQ-004). Como cada reserva de invitado lleva su
+   propia ficha (T-03), no se mueven filas: una cuenta con el email verificado ve y cancela las reservas de invitado con ese
+   email. Una cuenta con el email sin verificar no ve nada. Consecuencia: quien conoce un email no puede suplantar a su
+   dueño, pero una reserva hecha por un tercero con ese email aparecerá en la cuenta del dueño.
+8. **Aceptar una invitación de personal exige el email verificado y coincidente** con el de la invitación. Un enlace
+   reenviado a otra cuenta no da acceso y no consume la invitación.
+9. **La baja de un empleado cambia a la vez la membresía y la ficha** en una sola función, y respeta la regla del último
+   owner. Las reservas futuras se conservan para reasignarlas o cancelarlas.
+10. **Correo por SMTP desde el servidor** hasta que T-08 lo pase a una cola. Un servidor que no sea local exige
+    `EMAIL_REAL_ENABLED=true`, que solo se configura con autorización del propietario (constitución 9).
+11. **Contraseña de al menos 10 caracteres** (la configuración por defecto era 6).
+
+## Alternativas descartadas
+
+- **Enlace implícito de GoTrue (`#access_token`):** no llega al servidor y obliga a gestionar la sesión en el cliente.
+- **Mover las fichas de invitado a la cuenta al verificar:** choca con `unique(company_id, user_id)` y con que `customer_id`
+  de una reserva sea inmutable.
+- **Vincular por email sin comprobar que esté verificado:** permitiría leer reservas ajenas registrando un email que no es
+  tuyo.
+
+## Antes de producción
+
+La configuración de Auth de `supabase/config.toml` solo vale en local. En el proyecto de Supabase real hay que repetirla y
+verificarla en el panel: confirmación de email activada, longitud mínima de contraseña, límites de correos y de registros,
+URLs de redirección permitidas (solo el dominio real), plantillas de correo y el proveedor SMTP. Está recogido en la sección 8
+de la especificación.
+
+## Consecuencias
+
+La interfaz de T-06 y T-07 reutiliza este envoltorio y estas rutas. Cualquier función nueva que llame la aplicación pasa por
+`src/lib/rpc.ts`.

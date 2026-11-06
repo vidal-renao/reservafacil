@@ -1,7 +1,7 @@
 -- T-05: alta de peluquería por invitación (REQ-001, D-1). La invitación la genera Vidal con un comando de servidor
 -- (private.company_invitations); public.accept_company_invitation la consume. Solo service_role puede llamarla.
 begin;
-select plan(30);
+select plan(33);
 
 create function pg_temp.u(n text) returns uuid language sql immutable as $$ select md5(n)::uuid $$;
 create function pg_temp.tok(n text) returns bytea language sql immutable as $$ select sha256(convert_to(n, 'UTF8')) $$;
@@ -51,6 +51,9 @@ select is(pg_temp.accept('tok-noverif', 'usuario-que-no-existe', 'sin-verificar'
 select is(pg_temp.accept('tok-slug', 'uOk2', 'Mayusculas')->>'code', 'invalid_slug', 'un slug con mayúsculas se rechaza');
 select is(pg_temp.accept('tok-slug', 'uOk2', 'ab')->>'code', 'invalid_slug', 'un slug demasiado corto se rechaza');
 select is(pg_temp.accept('tok-slug', 'uOk2', 'con espacios')->>'code', 'invalid_slug', 'un slug con espacios se rechaza');
+select is(pg_temp.accept('tok-slug', 'uOk2', 'dashboard')->>'code', 'invalid_slug', 'A-08: un slug reservado (dashboard) se rechaza');
+select is(pg_temp.accept('tok-slug', 'uOk2', 'login')->>'code', 'invalid_slug', 'A-08: un slug reservado (login) se rechaza');
+select is(pg_temp.accept('tok-slug', 'uOk2', 'reservafacil')->>'code', 'invalid_slug', 'A-08: el nombre de la plataforma está reservado');
 select is(pg_temp.accept('tok-slug', 'uOk2', 'salon-nuevo')->>'code', 'slug_taken', 'un slug duplicado pide otro');
 select is((select count(*)::int from private.company_invitations where token_hash = pg_temp.tok('tok-slug') and used_at is null), 1, 'y la invitación sigue sin usar tras esos fallos');
 select is(pg_temp.accept('tok-slug', 'uOk2', 'otro-salon')->>'ok', 'true', 'con otro slug la misma invitación sirve');

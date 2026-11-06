@@ -2,7 +2,7 @@
 -- (decisión de T-03), así que la cuenta se vincula al LEER, por email verificado: una cuenta con el email verificado ve las
 -- fichas de invitado con ese email y puede cancelar esas reservas; una cuenta sin verificar no ve nada.
 begin;
-select plan(29);
+select plan(34);
 
 create schema tap_h;
 grant usage on schema tap_h to anon, authenticated;
@@ -33,8 +33,10 @@ insert into auth.users (id, email, email_confirmed_at) values
   (tap_h.u('uC'), 'Cli@Test.local', now()),
   (tap_h.u('uUnver'), 'cli2@test.local', null),
   (tap_h.u('uOther'), 'otro2@test.local', now()),
-  (tap_h.u('uSinFilas'), 'sinfilas@test.local', now());
+  (tap_h.u('uSinFilas'), 'sinfilas@test.local', now()),
+  (tap_h.u('uOwnerA'), 'owner-a@test.local', now());
 insert into public.companies (id, slug, name, phone) values (tap_h.u('cA'), 'salon-a', 'Salon A', '+41 44 000 00 00'), (tap_h.u('cB'), 'salon-b', 'Salon B', null);
+insert into public.memberships (company_id, user_id, role) values (tap_h.u('cA'), tap_h.u('uOwnerA'), 'owner');
 insert into public.employees (id, company_id, display_name) values (tap_h.u('eA'), tap_h.u('cA'), 'Ana'), (tap_h.u('eB'), tap_h.u('cB'), 'Bea');
 insert into public.services (id, company_id, name, duration_min) values (tap_h.u('sA'), tap_h.u('cA'), 'Corte', 30), (tap_h.u('sB'), tap_h.u('cB'), 'Corte B', 30);
 insert into public.customers (id, company_id, user_id, name, email, phone) values
@@ -64,6 +66,17 @@ select is(tap_h.n('select 1 from public.bookings'), 1, 'una cuenta con fichas pr
 select tap_h.act('uSinFilas');
 select is(tap_h.n('select 1 from public.bookings') + tap_h.n('select 1 from public.customers'), 0, 'una cuenta sin coincidencias no ve nada');
 select tap_h.act('postgres');
+
+-- A-07: «mis reservas» son las del propio usuario, no las de todo el salón
+select tap_h.act('uOwnerA');
+select is(tap_h.n('select 1 from public.bookings'), 4, 'el owner de A ve las 4 reservas de su salón con la política general');
+select is(tap_h.n('select 1 from public.my_bookings()'), 0, 'pero «mis reservas» (my_bookings) no incluye las de los clientes del salón');
+select tap_h.act('uC');
+select is(tap_h.n('select 1 from public.my_bookings()'), 2, 'una cuenta ve en my_bookings sus reservas vinculadas por email verificado');
+select tap_h.act('uUnver');
+select is(tap_h.n('select 1 from public.my_bookings()'), 0, 'y una cuenta sin verificar no ve ninguna');
+select tap_h.act('postgres');
+select is(has_function_privilege('anon', 'public.my_bookings()', 'EXECUTE') or has_function_privilege('service_role', 'public.my_bookings()', 'EXECUTE'), false, 'my_bookings no la ejecutan anon ni service_role');
 
 -- Cancelar con la cuenta (usuario + id de reserva)
 insert into r values ('c1', public.cancel_as_customer(null, tap_h.u('uC'), tap_h.u('bG')));
