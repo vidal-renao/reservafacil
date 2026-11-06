@@ -1,6 +1,6 @@
 # PLAN-001: Fase 2 de ReservaFácil v1
 
-**Estado:** Proposed, pendiente de aprobación del propietario (puerta 2).
+**Estado:** Approved por el propietario el 2026-11-06 (puerta 2), con D-4 = 60 días y REQ-033 = día, hora y empleado, no servicio, y solo el cliente.
 **Fecha:** 2026-11-06
 **Base:** SPEC-001 aprobada (rama `spec/001-aprobacion`), ADR-0001 y ADR-0002 (propuesto).
 **Autor:** coordinator. Sin revisión independiente todavía: el rol `reviewer` no se ha ejecutado como agente real sobre este plan.

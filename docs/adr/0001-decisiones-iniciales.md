@@ -26,6 +26,11 @@ Aprobado por el propietario junto con la especificación:
 - Calendario visual con solo los días que tienen huecos libres, al reservar y al modificar (REQ-034).
 - Fase posterior: reglas de cancelación distintas para clientes habituales y nuevos.
 
+## Actualización 2026-11-06 (puerta 2): aprobación del plan de la fase 2
+
+- D-4: horizonte de reserva de 60 días, configurable por empresa entre 7 y 180.
+- Alcance de REQ-033: el cliente puede modificar día, hora y empleado, no el servicio, y solo él. El personal cancela y crea una reserva interna.
+
 ## Consecuencias
 
 Una sola base de código cubre web y móvil. Las notificaciones de la v1 dependen de SMS y email, no de push. La modificación de fecha exige una operación atómica en base de datos y un estado `rescheduled` en las reservas. El calendario de días libres exige acotar el horizonte de reserva (D-4, abierta).

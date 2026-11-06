@@ -9,6 +9,8 @@
 - Aprobados los huecos de 15 minutos y los límites de REQ-028.
 - La cancelación del cliente pasa de 24 h a **12 h** antes (matriz 4.1, REQ-014 y REQ-015).
 - Nuevo REQ-033: el cliente modifica la fecha de su reserva en un solo paso, hasta 12 h antes.
+- Aprobada D-4: horizonte de reserva de 60 días, configurable por empresa entre 7 y 180 (Puerta 2, 2026-11-06).
+- Alcance aprobado de REQ-033: el cliente puede cambiar día, hora y empleado, no el servicio, y solo él (el personal no lo usa).
 - Nuevo REQ-034: calendario visual que muestra solo días con huecos libres, al reservar y al modificar.
 - Para una fase posterior: reglas de cancelación distintas para clientes habituales y nuevos (sección 9).
 
@@ -39,7 +41,7 @@ Permitir que varias peluquerías gestionen sus reservas en una misma plataforma,
 | D-1 | ¿Cómo se da de alta una peluquería? | **Aprobada:** por invitación de Vidal. Evita abusos y costes de SMS mientras no hay pagos. |
 | D-2 | ¿La cuenta del cliente sirve para todas las peluquerías? | **Aprobada:** una cuenta global, y cada peluquería ve solo a sus propios clientes. |
 | D-3 | ¿Cuándo se envía el recordatorio? | **Aprobada:** 48 h antes. Llega con margen para cancelar o modificar antes del límite de 12 h. |
-| D-4 | ¿Hasta cuántos días hacia delante se puede reservar? | **Abierta, propuesta en la fase 2:** 60 días, configurable por empresa entre 7 y 180. REQ-034 la necesita para acotar el calendario. |
+| D-4 | ¿Hasta cuántos días hacia delante se puede reservar? | **Aprobada (2026-11-06):** 60 días por defecto, configurable por empresa entre 7 y 180. REQ-034 la usa para acotar el calendario. |
 
 Los requisitos están redactados con estas decisiones. Si cambia una decisión, cambia el requisito indicado.
 

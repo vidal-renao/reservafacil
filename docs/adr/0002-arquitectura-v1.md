@@ -1,6 +1,6 @@
 # ADR-0002: Arquitectura de la v1
 
-**Estado:** propuesto el 2026-11-06, pendiente de aprobación en la puerta 2.
+**Estado:** aceptado por el propietario el 2026-11-06 (puerta 2).
 
 ## Contexto
 
