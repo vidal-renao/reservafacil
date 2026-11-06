@@ -21,8 +21,10 @@ const customer = randomUUID();
 const service = randomUUID();
 const slug = 'perf-' + run.slice(0, 8);
 const employees = Array.from({ length: 10 }, () => randomUUID());
-// Se puede forzar un límite menor con AVAILABILITY_MAX_MS para ver los tiempos reales en el mensaje de fallo.
-const TIMEOUT_MS = Number(process.env.AVAILABILITY_MAX_MS ?? 3000);
+// El límite real de anon es 3 s (statement_timeout), pero medido sin la parada anticipada de available_days el caso peor
+// tarda ~2,3 s: un umbral de 3 s no protegería la optimización. Con ella tarda ~35 ms, así que 1 s deja un margen de
+// unas 30 veces frente al ruido de la máquina. AVAILABILITY_MAX_MS permite forzar otro límite para ver los tiempos reales.
+const TIMEOUT_MS = Number(process.env.AVAILABILITY_MAX_MS ?? 1000);
 
 async function asAnon<T>(fn: (tx: postgres.TransactionSql) => Promise<T>): Promise<{ result: T; ms: number }> {
   let ms = 0;

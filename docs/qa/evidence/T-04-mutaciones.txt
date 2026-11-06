@@ -1,59 +1,40 @@
-Mutaciones de T-04: se aplica una, se ejecuta pgTAP y se restaura la original.
+Mutaciones de T-04: se aplica una, se ejecuta pgTAP (y el test de rendimiento como anon cuando importa) y se restaura la original.
 
-### A1: se ignoran las reservas confirmadas
+### B1: se ignoran las reservas confirmadas
 pgTAP: FALLA -> una reserva confirmada de 10:00 a 10:30 quita los huecos de 09:45, 10:00 y 10:15; una ausencia de 11:00 a 11:30 quita los huecos de 10:45, 11:00 y 11:15; pidiendo a E1 ocupado, faltan sus tres huecos; cualquier empleado: con todos ocupados a las 10:00 faltan esos huecos
 
-### A2: las reservas canceladas y modificadas también bloquean
+### B2: las reservas canceladas y modificadas también bloquean
 pgTAP: FALLA -> una reserva cancelada no bloquea; una reserva modificada no bloquea
 
-### A3: no se aplica la regla de hueco
+### B3: no se aplica la regla de hueco
 pgTAP: FALLA -> una ausencia de 11:00 a 11:30 quita los huecos de 10:45, 11:00 y 11:15; hoy no se ofrece ningún hueco pasado; un día con una ausencia de todo el día no sale en la lista; marzo: el día de 23 horas ofrece 89 huecos de 30 minutos
 
-### A4: la primera aparición de la hora repetida no se genera
+### B4: la primera aparición de la hora repetida no se genera
 pgTAP: FALLA -> octubre: el día de 25 horas ofrece 93 huecos (la hora repetida solo en su primera aparición); octubre: se ofrecen 02:00 y 02:15 CEST (primera aparición)
 
-### A5: los pasos son de 30 minutos en lugar de 15
-pgTAP: FALLA -> un día sin reservas: 09:00 a 12:00 en pasos de 15 minutos con un servicio de 30 minutos da 11 huecos; el primero es a las 09:00 y el último a las 11:30 (termina justo al cierre); una reserva confirmada de 10:00 a 10:30 quita los huecos de 09:45, 10:00 y 10:15; pero 09:30 (termina a las 10:00) y 10:30 (empieza justo al terminar) siguen libres
+### B5: los pasos son de 30 minutos en lugar de 15
+pgTAP: FALLA -> un día sin reservas: 09:00 a 12:00 en pasos de 15 minutos con un servicio de 30 minutos da 11 huecos; el primero es a las 09:00 y el último a las 11:30 (termina justo al cierre); dos tramos el mismo día: 09:00-10:00 y 14:00-15:00 dan 3 + 3 huecos; una reserva confirmada de 10:00 a 10:30 quita los huecos de 09:45, 10:00 y 10:15
 
-### A6: el último hueco sobrepasa el cierre
+### B6: el solape con reservas dura siempre 30 minutos
+pgTAP: FALLA -> un servicio de 60 minutos junto a una reserva de 10:00 a 10:30 solo cabe a las 09:00, 10:30, 10:45 y 11:00
+
+### B7: los huecos pueden repetirse (sin DISTINCT)
+pgTAP: FALLA -> los huecos salen ordenados y sin repetir (se compara el orden real de salida, sin ORDER BY interno); cualquier empleado: si E2 está libre, el hueco de E1 ocupado sigue ofreciéndose; cualquier empleado: con todos ocupados a las 10:00 faltan esos huecos
+
+### B8: los huecos salen sin ordenar
 pgTAP: pasa
 
-### A7: los huecos pueden repetirse (sin DISTINCT)
-pgTAP: FALLA -> los huecos salen ordenados y sin repetir; cualquier empleado: si E2 está libre, el hueco de E1 ocupado sigue ofreciéndose; cualquier empleado: con todos ocupados a las 10:00 faltan esos huecos
+### B9: available_days admite 63 días
+pgTAP: FALLA -> un rango de 63 días devuelve vacío
 
-### A8: available_days sin límite de rango
-pgTAP: FALLA -> un rango de más de 62 días devuelve vacío
+### B10: available_days solo admite 61 días
+pgTAP: FALLA -> un rango de exactamente 62 días se admite (y llega hasta el horizonte: 60 días)
 
-### A9: available_days acepta un rango invertido
+### B11: available_days no valida las fechas infinitas
+pgTAP: FALLA
+
+### B12: available_slots no valida la fecha (sin where a.ok)
 pgTAP: pasa
 
-### A10: se ofrecen días fuera del horizonte
-pgTAP: pasa
-
-### A11: no se descarta el servicio desactivado
-pgTAP: pasa
-
-### A12: la lista de días usa la fecha UTC en lugar de la de Zurich
-pgTAP: FALLA -> cualquier empleado: el día sale si alguien tiene huecos
-
-### A13: private.free_slots ejecutable por anon
-pgTAP: FALLA -> nadie ejecuta private.free_slots desde la API
-
-### A14: available_slots no ejecutable por anon
-pgTAP: FALLA -> anon, authenticated y service_role pueden consultar la disponibilidad
-
-## Resumen
-DETECTADA     A1: se ignoran las reservas confirmadas
-DETECTADA     A2: las reservas canceladas y modificadas también bloquean
-DETECTADA     A3: no se aplica la regla de hueco
-DETECTADA     A4: la primera aparición de la hora repetida no se genera
-DETECTADA     A5: los pasos son de 30 minutos en lugar de 15
-SOBREVIVE     A6: el último hueco sobrepasa el cierre
-DETECTADA     A7: los huecos pueden repetirse (sin DISTINCT)
-DETECTADA     A8: available_days sin límite de rango
-SOBREVIVE     A9: available_days acepta un rango invertido
-SOBREVIVE     A10: se ofrecen días fuera del horizonte
-SOBREVIVE     A11: no se descarta el servicio desactivado
-DETECTADA     A12: la lista de días usa la fecha UTC en lugar de la de Zurich
-DETECTADA     A13: private.free_slots ejecutable por anon
-DETECTADA     A14: available_slots no ejecutable por anon
+### B13: free_slots sin descartar la hora local inexistente
+pgTAP: FALLA -> marzo: el día de 23 horas ofrece 89 huecos de 30 minutos
