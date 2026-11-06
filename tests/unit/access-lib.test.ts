@@ -33,7 +33,18 @@ describe('paridad de idiomas (REQ-022)', () => {
     for (const locale of ['en', 'es']) {
       for (const [key, value] of flat(load(locale))) {
         expect(value.trim().length, `${locale}:${key}`).toBeGreaterThan(0);
-        const placeholders = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join(',');
+        // Argumentos ICU de primer nivel ({name} o {count, plural, …}); el texto de las ramas de un plural no cuenta.
+        const placeholders = (s: string) => {
+          const names: string[] = [];
+          let depth = 0;
+          for (let i = 0; i < s.length; i += 1) {
+            if (s[i] === '{') {
+              if (depth === 0) names.push(/^\w+/.exec(s.slice(i + 1))?.[0] ?? '');
+              depth += 1;
+            } else if (s[i] === '}') depth -= 1;
+          }
+          return names.sort().join(',');
+        };
         expect(placeholders(value), `${locale}:${key}`).toBe(placeholders(de.get(key) ?? ''));
       }
     }
