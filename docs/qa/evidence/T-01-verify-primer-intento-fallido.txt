@@ -1,0 +1,72 @@
+
+== hygiene
+[PASS] hygiene 
+
+== lint
+[PASS] lint 
+
+== typecheck
+[PASS] typecheck 
+
+== test:unit
+
+ RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  14:23:01
+   Duration  266ms (transform 53%, import 29%, worker 11%, tests 7%)
+
+[PASS] test:unit 
+
+== db lint
+Connecting to local database...
+Linting schema: extensions
+Linting schema: public
+
+No schema errors found
+A new version of Supabase CLI is available: v3.0.0 (currently installed v2.95.4)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+[PASS] db lint 
+
+== db test (pgTAP)
+Connecting to local database...
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql .. ok
+All tests successful.
+Files=1, Tests=2,  0 wallclock secs ( 0.03 usr  0.02 sys +  0.01 cusr  0.00 csys =  0.06 CPU)
+Result: PASS
+A new version of Supabase CLI is available: v3.0.0 (currently installed v2.95.4)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+[PASS] db test (pgTAP) 
+
+== test:integration
+
+ RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  14:23:05
+   Duration  499ms (tests 58%, import 19%, transform 15%, setup 5%, worker 3%)
+
+[PASS] test:integration 
+
+== test:e2e
+[FAIL] test:e2e codigo '-1073740791'
+
+== Resumen
+
+Stage            Status Detail              
+-----            ------ ------              
+hygiene          PASS                       
+lint             PASS                       
+typecheck        PASS                       
+test:unit        PASS                       
+db lint          PASS                       
+db test (pgTAP)  PASS                       
+test:integration PASS                       
+test:e2e         FAIL   codigo '-1073740791'
+
+
+
