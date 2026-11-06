@@ -3,6 +3,22 @@
 begin;
 select plan(61);
 
+-- Ayudante para llamar como anon o authenticated. En la imagen local de Supabase (PostgreSQL 17.6), ejecutar una función
+-- sin permiso EXECUTE tumba el servidor, así que no se ejecuta si el rol no tiene el permiso: la prueba falla con -1.
+create schema tap_h;
+grant usage on schema tap_h to anon, authenticated;
+create function tap_h.rowcount(p_sql text, p_fn text) returns int language plpgsql as $$
+declare
+  n int;
+begin
+  if not has_function_privilege(current_user, p_fn, 'EXECUTE') then
+    return -1;
+  end if;
+  execute p_sql into n;
+  return n;
+end $$;
+grant execute on function tap_h.rowcount(text, text) to anon, authenticated;
+
 create function pg_temp.u(n text) returns uuid language sql immutable as $$ select md5(n)::uuid $$;
 create function pg_temp.today() returns date language sql stable as $$ select (now() at time zone 'Europe/Zurich')::date $$;
 -- instante a partir de una fecha y hora local de Zurich
@@ -206,11 +222,11 @@ select is(
       and p.prosecdef and p.proconfig @> array['search_path=""']),
   2, 'las dos funciones públicas son SECURITY DEFINER con search_path vacío');
 set local role anon;
-select is((select count(*)::int from public.available_slots('salon-a', md5('sA')::uuid, md5('E1')::uuid, (now() at time zone 'Europe/Zurich')::date + 10)), 11, 'anon consulta los huecos sin acceso a las tablas');
-select is((select count(*)::int from public.available_days('salon-a', md5('sA')::uuid, md5('E1')::uuid, (now() at time zone 'Europe/Zurich')::date + 1, (now() at time zone 'Europe/Zurich')::date + 14)), 14, 'anon consulta los días libres');
+select is(tap_h.rowcount($q$select count(*)::int from public.available_slots('salon-a', md5('sA')::uuid, md5('E1')::uuid, (now() at time zone 'Europe/Zurich')::date + 10)$q$, 'public.available_slots(text,uuid,uuid,date)'), 11, 'anon consulta los huecos sin acceso a las tablas');
+select is(tap_h.rowcount($q$select count(*)::int from public.available_days('salon-a', md5('sA')::uuid, md5('E1')::uuid, (now() at time zone 'Europe/Zurich')::date + 1, (now() at time zone 'Europe/Zurich')::date + 14)$q$, 'public.available_days(text,uuid,uuid,date,date)'), 14, 'anon consulta los días libres');
 reset role;
 set local role authenticated;
-select is((select count(*)::int from public.available_slots('salon-a', md5('sA')::uuid, md5('E1')::uuid, (now() at time zone 'Europe/Zurich')::date + 10)), 11, 'authenticated consulta los huecos');
+select is(tap_h.rowcount($q$select count(*)::int from public.available_slots('salon-a', md5('sA')::uuid, md5('E1')::uuid, (now() at time zone 'Europe/Zurich')::date + 10)$q$, 'public.available_slots(text,uuid,uuid,date)'), 11, 'authenticated consulta los huecos');
 reset role;
 select is(pg_get_function_result('public.available_slots(text,uuid,uuid,date)'::regprocedure), 'TABLE(slot_start timestamp with time zone)', 'available_slots solo devuelve horas: ni empleados ni datos de otras reservas');
 select is(pg_get_function_result('public.available_days(text,uuid,uuid,date,date)'::regprocedure), 'TABLE(day date)', 'available_days solo devuelve fechas');

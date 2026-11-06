@@ -38,3 +38,17 @@ pgTAP: pasa
 
 ### B13: free_slots sin descartar la hora local inexistente
 pgTAP: FALLA -> marzo: el día de 23 horas ofrece 89 huecos de 30 minutos
+
+(continuacion: B14 en adelante; la ejecucion se interrumpio por una mutacion mal escrita y se repite con el umbral de rendimiento de 1 s)
+
+### B14: available_days sin parada anticipada (calcula todos los huecos de cada día)
+rendimiento (anon, 3 s): FALLA -> 2784 ms
+
+### B15: free_slots usa solo el primer tramo de cada día
+pgTAP: FALLA -> dos tramos el mismo día: 09:00-10:00 y 14:00-15:00 dan 3 + 3 huecos
+
+### B16: se ofrecen días fuera del horizonte
+pgTAP: pasa
+
+### B17: no se descarta el servicio desactivado
+pgTAP: pasa
