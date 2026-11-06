@@ -1,5 +1,5 @@
 # ReservaFacil CI. Sin secretos y sin despliegue (puerta 3).
-# En T-01 se fijan las acciones por SHA y se anade .nvmrc.
+# Acciones fijadas por SHA (consultados con git ls-remote el 2026-11-06).
 name: ci
 
 on:
@@ -21,14 +21,14 @@ jobs:
       SMS_PROVIDER: simulated
       SMS_REAL_ENABLED: "false"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version-file: .nvmrc
           cache: npm
 
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
         with:
           version: 2.95.4
 
@@ -37,6 +37,9 @@ jobs:
 
       - name: Supabase local
         run: supabase start -x studio,imgproxy,vector,logflare
+
+      - name: Variables locales (.env.local con claves del Supabase del runner)
+        run: node scripts/write-env-local.mjs
 
       - name: Navegadores de Playwright
         run: npx playwright install --with-deps chromium
@@ -47,7 +50,7 @@ jobs:
 
       - name: Informe de Playwright
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:
           name: playwright-report
           path: playwright-report/

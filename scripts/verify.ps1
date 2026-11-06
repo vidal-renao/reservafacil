@@ -64,22 +64,35 @@ if ($hasPackage) {
     }
 }
 
-foreach ($s in @('lint', 'typecheck', 'test:unit', 'test:integration', 'test:e2e')) {
-    if ($Fast -and $s -eq 'test:e2e') { Add-Result $s 'SKIP' '-Fast'; continue }
-    if (-not $hasPackage) { Add-Result $s 'PENDING' 'falta package.json (T-01)'; continue }
-    if (-not $scripts.ContainsKey($s)) { Add-Result $s 'PENDING' "falta el script npm '$s' (T-01)"; continue }
-    if ($s -eq 'test:integration') {
-        # La BD va antes de las pruebas de integracion.
-        $hasDbTests = (Test-Path 'supabase/tests') -and @(Get-ChildItem 'supabase/tests' -Filter '*.sql' -Recurse).Count -gt 0
-        if ($hasDbTests) {
-            Invoke-Stage 'db lint' 'supabase' @('db', 'lint', '--fail-on', 'warning')
-            Invoke-Stage 'db test (pgTAP)' 'supabase' @('test', 'db')
-        } else {
-            Add-Result 'db' 'PENDING' 'sin pruebas en supabase/tests (T-01/T-02)'
-        }
-    }
-    Invoke-Stage $s 'npm' @('run', $s, '--silent')
+if ($CI -and $Fast) {
+    Write-Host 'DETENIDO: -CI y -Fast no se pueden combinar (en CI no se omite ninguna etapa).' -ForegroundColor Red
+    exit 1
 }
+
+function Test-NpmScript([string]$Name, [string]$Stage) {
+    if (-not $hasPackage) { Add-Result $Stage 'PENDING' 'falta package.json (T-01)'; return $false }
+    if (-not $scripts.ContainsKey($Name)) { Add-Result $Stage 'PENDING' "falta el script npm '$Name' (T-01)"; return $false }
+    return $true
+}
+
+foreach ($s in @('lint', 'typecheck', 'test:unit')) {
+    if (Test-NpmScript $s $s) { Invoke-Stage $s 'npm' @('run', $s, '--silent') }
+}
+
+# Base de datos: lint de esquema y pruebas pgTAP. Sin pruebas .sql la etapa queda PENDING.
+$hasDbTests = (Test-Path 'supabase/tests') -and @(Get-ChildItem 'supabase/tests' -Filter '*.sql' -Recurse).Count -gt 0
+if ($hasDbTests) {
+    Invoke-Stage 'db lint' 'supabase' @('db', 'lint', '--fail-on', 'warning')
+    Invoke-Stage 'db test (pgTAP)' 'supabase' @('test', 'db')
+} else {
+    Add-Result 'db' 'PENDING' 'sin pruebas .sql en supabase/tests'
+}
+
+# Integracion: falla (no se omite) si Supabase local no responde.
+if (Test-NpmScript 'test:integration' 'test:integration') { Invoke-Stage 'test:integration' 'npm' @('run', 'test:integration', '--silent') }
+
+if ($Fast) { Add-Result 'test:e2e' 'SKIP' '-Fast' }
+elseif (Test-NpmScript 'test:e2e' 'test:e2e') { Invoke-Stage 'test:e2e' 'npm' @('run', 'test:e2e', '--silent') }
 
 # --- resumen ---------------------------------------------------------------
 Write-Host "`n== Resumen" -ForegroundColor Cyan
@@ -89,6 +102,10 @@ if ($results | Where-Object { $_.Status -eq 'FAIL' }) { exit 1 }
 if ($results | Where-Object { $_.Status -eq 'PENDING' }) {
     Write-Host 'Hay etapas PENDING: la verificacion no esta completa.' -ForegroundColor Yellow
     exit 2
+}
+if ($results | Where-Object { $_.Status -eq 'SKIP' }) {
+    Write-Host 'Verificacion parcial (-Fast): se omitio alguna etapa.' -ForegroundColor Yellow
+    exit 0
 }
 Write-Host 'Verificacion completa en verde.' -ForegroundColor Green
 exit 0

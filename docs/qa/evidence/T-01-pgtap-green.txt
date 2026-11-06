@@ -1,0 +1,5 @@
+Connecting to local database...
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql .. ok
+All tests successful.
+Files=1, Tests=2,  1 wallclock secs ( 0.03 usr  0.01 sys +  0.01 cusr  0.01 csys =  0.06 CPU)
+Result: PASS

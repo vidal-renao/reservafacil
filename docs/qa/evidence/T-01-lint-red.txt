@@ -1,0 +1,9 @@
+
+C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\src\lib\zz_bad.ts
+  1:17  error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  2:25  error  Prohibido "as unknown" (constitución 8)                                                                              no-restricted-syntax
+  3:1   error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  5:18  error  Forbidden non-null assertion                                                                                         @typescript-eslint/no-non-null-assertion
+
+✖ 4 problems (4 errors, 0 warnings)
+

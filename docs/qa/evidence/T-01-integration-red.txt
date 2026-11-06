@@ -1,0 +1,48 @@
+
+ RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+
+ ❯ |integration| tests/integration/supabase-local.test.ts (5 tests | 3 failed) 105ms
+   ❯ Supabase local (5)
+     × PostgreSQL 17 responde 13ms
+     × la extensión btree_gist se puede instalar (la necesita la restricción anti solape) 25ms
+     × Auth responde 55ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/integration/supabase-local.test.ts > Supabase local > PostgreSQL 17 responde
+Error: connect ECONNREFUSED 127.0.0.1:59999
+ ❯ tests/integration/supabase-local.test.ts:27:48
+     25|
+     26|   it('PostgreSQL 17 responde', async () => {
+     27|     const rows = await sql<{ major: number }[]>`select current_setting…
+       |                                                ^
+     28|     expect(rows[0]?.major).toBe(17);
+     29|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |integration| tests/integration/supabase-local.test.ts > Supabase local > la extensión btree_gist se puede instalar (la necesita la restricción anti solape)
+Error: connect ECONNREFUSED 127.0.0.1:59999
+ ❯ tests/integration/supabase-local.test.ts:32:47
+     30|
+     31|   it('la extensión btree_gist se puede instalar (la necesita la restri…
+     32|     const rows = await sql<{ name: string }[]>`select name from pg_ava…
+       |                                               ^
+     33|     expect(rows).toHaveLength(1);
+     34|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |integration| tests/integration/supabase-local.test.ts > Supabase local > Auth responde
+TypeError: fetch failed
+Caused by: Error: connect ECONNREFUSED 127.0.0.1:59998
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4078, code: 'ECONNREFUSED', syscall: 'connect', address: '127.0.0.1', port: 59998 }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  11:29:57
+   Duration  566ms (tests 41%, import 27%, transform 22%, setup 6%, worker 4%)
+

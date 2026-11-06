@@ -1,0 +1,36 @@
+Connecting to local database...
+3.36: Pulling from supabase/pg_prove
+4f4fb700ef54: Pulling fs layer
+dcccee43ad5d: Pulling fs layer
+06d62d0de6d7: Pulling fs layer
+a22cb17b3b93: Pulling fs layer
+4f4fb700ef54: Already exists
+4f4fb700ef54: Pull complete
+a22cb17b3b93: Download complete
+dcccee43ad5d: Download complete
+a008cf086da5: Download complete
+dcccee43ad5d: Pull complete
+06d62d0de6d7: Download complete
+06d62d0de6d7: Pull complete
+a22cb17b3b93: Pull complete
+Digest: sha256:eda7c5e68719e9c8287e78c017118407b48df904a51c935f5ab6098b8c0bc6bc
+Status: Downloaded newer image for public.ecr.aws/supabase/pg_prove:3.36
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql .. ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/zz_red.test.sql .......... 
+# Failed test 1: "toda tabla de public tiene RLS activada"
+#         have: 1
+#         want: 0
+# Failed test 2: "toda tabla de public tiene RLS forzada"
+#         have: 1
+#         want: 0
+# Looks like you failed 2 tests of 2
+Failed 2/2 subtests 
+
+Test Summary Report
+-------------------
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/zz_red.test.sql        (Wstat: 0 Tests: 2 Failed: 2)
+  Failed tests:  1-2
+Files=2, Tests=4,  1 wallclock secs ( 0.04 usr  0.02 sys +  0.02 cusr  0.01 csys =  0.09 CPU)
+Result: FAIL
+error running container: exit 1
+Try rerunning the command with --debug to troubleshoot the error.

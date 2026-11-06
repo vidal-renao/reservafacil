@@ -1,0 +1,5 @@
+(Transcripcion del rojo mostrado en pantalla el 2026-11-06, antes de crear src/lib/booking-rules.ts)
+ FAIL  |unit| tests/unit/booking-rules.test.ts [ tests/unit/booking-rules.test.ts ]
+Error: Cannot find module '../../src/lib/booking-rules' imported from tests/unit/booking-rules.test.ts
+ Test Files  1 failed (1)
+      Tests  no tests

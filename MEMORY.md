@@ -1,6 +1,6 @@
 # MEMORY.md — ReservaFácil
 
-**Puerta actual:** 3 aún no alcanzada. Puerta 2 aprobada el 2026-11-06; construcción en curso, tarea T-01.
+**Puerta actual:** 3 aún no alcanzada. Puerta 2 aprobada el 2026-11-06; construcción en curso. T-01 terminada y pendiente de revisión; no se empieza T-02 sin tu visto bueno.
 
 ## Estado
 
@@ -8,9 +8,10 @@
 - **Verified:** entorno local: Node 24.15.0, npm 11.12.1, Docker 29.9.2, Supabase CLI 2.95.4 con Supabase local en marcha (PostgreSQL 17).
 - **Implemented:** estructura del repositorio y especificación v1 aprobada en la rama `spec/001-aprobacion`, sin merge a `main`.
 - **Implemented:** fase 2 en la rama `plan/001-fase2` (plan, ADR-0002, CI y `scripts/verify.ps1`), aprobada por el propietario.
-- **Verified:** `scripts/verify.ps1` en Windows PowerShell 5.1: `hygiene` PASS, resto PENDING hasta T-01, salida 2.
 - **Unknown:** la CI no se ha ejecutado nunca; el repositorio no tiene remoto en GitHub.
-- **Pending:** instalar Playwright con versión fijada al crear `package.json`, en la tarea del harness.
+- **Verified (T-01):** `scripts/verify.ps1 -CI` completo en verde, exit 0, ocho etapas PASS. Evidencia en `docs/qa/T-01.md`.
+- **Implemented:** harness en la rama `task/T-01-harness`. Ramas apiladas, ninguna fusionada con `main`: main → spec/001-aprobacion → plan/001-fase2 → task/T-01-harness.
+- **Decisión técnica:** TypeScript fijado en 6.0.3 porque typescript-eslint 8.72.1 no soporta la 7.
 
 ## Decisiones aprobadas
 
