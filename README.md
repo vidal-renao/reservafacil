@@ -2,7 +2,7 @@
 
 App multiempresa de reservas para peluquerías. Web instalable (PWA) en alemán, inglés y español.
 
-**Estado:** especificación y plan aprobados. T-01 (harness) hecha; la app aún no tiene funciones de reserva. Verificación: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scriptserify.ps1`.
+**Estado:** especificación y plan aprobados. T-01 (harness) hecha; la app aún no tiene funciones de reserva. Verificación: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1`.
 
 ## Empezar
 
