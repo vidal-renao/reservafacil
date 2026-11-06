@@ -1,0 +1,63 @@
+Connecting to local database...
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql ......... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/01_schema_constraints.test.sql .. ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/02_rls_two_companies.test.sql ... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/03_bookings_schema.test.sql ..... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/04_audit_log.test.sql ........... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/05_slot_rules.test.sql .......... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/06_booking_public.test.sql ...... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/07_booking_changes.test.sql ..... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/08_bookings_rls.test.sql ........ ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/09_booking_guards.test.sql ...... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/10_normalization.test.sql ....... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/11_availability.test.sql ........ ok
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/12_company_onboarding.test.sql:10: ERROR:  function public.accept_company_invitation(text, uuid, text, text) does not exist
+LINE 2:   select public.accept_company_invitation(p_token, pg_temp.u...
+                 ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/12_company_onboarding.test.sql .. 
+Dubious, test returned 3 (wstat 768, 0x300)
+Failed 30/30 subtests 
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/13_staff_invitations.test.sql:32: ERROR:  function public.accept_staff_invitation(text, uuid, text) does not exist
+LINE 2:   select public.accept_staff_invitation(p_token, tap_h.u(p_u...
+                 ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/13_staff_invitations.test.sql ... 
+Dubious, test returned 3 (wstat 768, 0x300)
+Failed 45/45 subtests 
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/14_account_linking.test.sql:86: ERROR:  function public.get_booking_by_token(unknown) does not exist
+LINE 1: insert into r values ('t1', public.get_booking_by_token('tok...
+                                    ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/14_account_linking.test.sql ..... 
+# Failed test 1: "una cuenta con email verificado ve las reservas de invitado con ese email en cualquier empresa (sin distinguir mayúsculas)"
+#         have: 0
+#         want: 2
+# Failed test 2: "y sus fichas de invitado"
+#         have: 0
+#         want: 2
+# Failed test 7: "la cuenta con email verificado cancela su reserva de invitado"
+#         have: false
+#         want: true
+# Failed test 8: "y queda cancelada"
+#         have: confirmed
+#         want: cancelled
+Dubious, test returned 3 (wstat 768, 0x300)
+Failed 20/29 subtests 
+
+Test Summary Report
+-------------------
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/12_company_onboarding.test.sql (Wstat: 768 (exited 3) Tests: 0 Failed: 0)
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 30 tests but ran 0.
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/13_staff_invitations.test.sql (Wstat: 768 (exited 3) Tests: 0 Failed: 0)
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 45 tests but ran 0.
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/14_account_linking.test.sql   (Wstat: 768 (exited 3) Tests: 13 Failed: 4)
+  Failed tests:  1-2, 7-8
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 29 tests but ran 13.
+Files=15, Tests=484,  3 wallclock secs ( 0.12 usr  0.06 sys +  0.19 cusr  0.16 csys =  0.53 CPU)
+Result: FAIL
+error running container: exit 1
+Try rerunning the command with --debug to troubleshoot the error.
