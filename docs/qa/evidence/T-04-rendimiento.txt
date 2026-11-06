@@ -1,0 +1,18 @@
+Time: 0.375 ms
+Time: 1.669 ms
+Time: 1.547 ms
+Time: 2.488 ms
+Time: 1.876 ms
+Time: 14.031 ms
+Time: 12.344 ms
+Time: 117.389 ms
+990 reservas de prueba
+Time: 0.940 ms
+Time: 2.581 ms
+available_days, 62 dias, cualquier empleado: 61 dias
+Time: 983.277 ms
+available_days, 62 dias, un empleado: 61 dias
+Time: 175.087 ms
+available_slots, un dia, cualquier empleado: 32 huecos
+Time: 17.897 ms
+Time: 0.343 ms
