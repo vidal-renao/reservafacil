@@ -52,3 +52,40 @@ pgTAP: pasa
 
 ### B17: no se descarta el servicio desactivado
 pgTAP: pasa
+
+(continuacion: B18 en adelante; B18 a B21 se repiten tras hacer las pruebas con rol a prueba de caidas del servidor)
+
+### B18: available_slots sin SECURITY DEFINER
+pgTAP: FALLA -> las dos funciones públicas son SECURITY DEFINER con search_path vacío
+
+### B19: available_days sin search_path vacío
+pgTAP: FALLA -> las dos funciones públicas son SECURITY DEFINER con search_path vacío
+
+### B20: private.free_slots ejecutable por anon
+pgTAP: FALLA -> nadie ejecuta private.free_slots desde la API
+
+### B21: available_slots no ejecutable por anon
+pgTAP: FALLA -> anon consulta los huecos sin acceso a las tablas; anon, authenticated y service_role pueden consultar la disponibilidad
+
+## Resumen
+DETECTADA     B1: se ignoran las reservas confirmadas
+DETECTADA     B2: las reservas canceladas y modificadas también bloquean
+DETECTADA     B3: no se aplica la regla de hueco
+DETECTADA     B4: la primera aparición de la hora repetida no se genera
+DETECTADA     B5: los pasos son de 30 minutos en lugar de 15
+DETECTADA     B6: el solape con reservas dura siempre 30 minutos
+DETECTADA     B7: los huecos pueden repetirse (sin DISTINCT)
+SOBREVIVE     B8: los huecos salen sin ordenar
+DETECTADA     B9: available_days admite 63 días
+DETECTADA     B10: available_days solo admite 61 días
+DETECTADA     B11: available_days no valida las fechas infinitas
+SOBREVIVE     B12: available_slots no valida la fecha (sin where a.ok)
+DETECTADA     B13: free_slots sin descartar la hora local inexistente
+DETECTADA     B14: available_days sin parada anticipada (calcula todos los huecos de cada día)
+DETECTADA     B15: free_slots usa solo el primer tramo de cada día
+SOBREVIVE     B16: se ofrecen días fuera del horizonte
+SOBREVIVE     B17: no se descarta el servicio desactivado
+DETECTADA     B18: available_slots sin SECURITY DEFINER
+DETECTADA     B19: available_days sin search_path vacío
+DETECTADA     B20: private.free_slots ejecutable por anon
+DETECTADA     B21: available_slots no ejecutable por anon

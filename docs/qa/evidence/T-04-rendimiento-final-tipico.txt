@@ -1,0 +1,8 @@
+953 reservas de prueba
+Time: 0.913 ms
+available_days, 62 dias, cualquier empleado: 60 dias
+Time: 31.318 ms
+available_days, 62 dias, un empleado: 60 dias
+Time: 22.316 ms
+available_slots, un dia, cualquier empleado: 32 huecos
+Time: 17.275 ms
