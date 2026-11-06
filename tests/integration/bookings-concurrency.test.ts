@@ -47,10 +47,10 @@ function unique(): string {
 }
 
 async function asServiceRole<T>(fn: (tx: postgres.TransactionSql) => Promise<T>): Promise<T> {
-  return (await sql.begin(async (tx) => {
+  return sql.begin(async (tx) => {
     await tx`set local role service_role`;
     return fn(tx);
-  })) as T;
+  });
 }
 
 async function book(params: {
@@ -95,7 +95,14 @@ async function rescheduleById(user: string, bookingId: string, start: string): P
 }
 
 const count = (results: BookingResult[], code: string | null) => results.filter((r) => r.code === code).length;
-const codes = (results: BookingResult[]) => JSON.stringify(Object.entries(Object.groupBy(results, (r) => r.code ?? 'ok')).map(([k, v]) => [k, v?.length ?? 0]));
+function codes(results: BookingResult[]): string {
+  const tally: Record<string, number> = {};
+  for (const r of results) {
+    const key = r.code ?? 'ok';
+    tally[key] = (tally[key] ?? 0) + 1;
+  }
+  return JSON.stringify(tally);
+}
 
 beforeAll(async () => {
   await sql`insert into auth.users (id, email) values (${accountUser}, ${'conc-' + run.slice(0, 8) + '@test.local'})`;
