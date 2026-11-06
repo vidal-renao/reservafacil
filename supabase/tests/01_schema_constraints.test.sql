@@ -1,6 +1,6 @@
 -- T-02: restricciones del esquema base (REQ-001, 002, 006, 007, 008, 030). Se ejecuta como postgres.
 begin;
-select plan(30);
+select plan(33);
 
 create function pg_temp.u(n text) returns uuid language sql immutable as $$ select md5(n)::uuid $$;
 
@@ -18,6 +18,9 @@ insert into public.employees (id, company_id, display_name) values
 insert into public.services (id, company_id, name, duration_min) values
   (pg_temp.u('sA'), pg_temp.u('cA'), 'Corte', 30),
   (pg_temp.u('sB'), pg_temp.u('cB'), 'Corte', 30);
+
+insert into public.companies (id, slug, name) values (pg_temp.u('cC'), 'cascade-co', 'Cascada');
+insert into public.memberships (company_id, user_id, role) values (pg_temp.u('cC'), pg_temp.u('o2'), 'owner');
 
 -- companies
 select throws_ok($$insert into public.companies (slug, name) values ('Salon A', 'x')$$, '23514', null, 'slug con mayúsculas se rechaza');
@@ -60,6 +63,11 @@ select throws_ok($$insert into private.company_invitations (token_hash, expires_
 select throws_ok(format($$delete from public.memberships where company_id = %L and user_id = %L$$, pg_temp.u('cA'), pg_temp.u('o1')), 'P0001', null, 'no se puede borrar al único owner');
 select throws_ok(format($$update public.memberships set active = false where company_id = %L and user_id = %L$$, pg_temp.u('cA'), pg_temp.u('o1')), 'P0001', null, 'no se puede desactivar al único owner');
 select throws_ok(format($$update public.memberships set role = 'employee' where company_id = %L and user_id = %L$$, pg_temp.u('cA'), pg_temp.u('o1')), 'P0001', null, 'no se puede degradar al único owner');
+
+-- revisión S-05 y S-06
+select lives_ok(format($$delete from public.companies where id = %L$$, pg_temp.u('cC')), 'borrar una empresa con su único owner funciona (cascada)');
+select throws_ok(format($$update public.memberships set company_id = %L where company_id = %L and user_id = %L$$, pg_temp.u('cB'), pg_temp.u('cA'), pg_temp.u('e1')), 'P0001', null, 'una membresía no cambia de empresa');
+select throws_ok(format($$update public.memberships set user_id = %L where company_id = %L and user_id = %L$$, pg_temp.u('o2'), pg_temp.u('cA'), pg_temp.u('e1')), 'P0001', null, 'una membresía no cambia de usuario');
 
 select * from finish();
 rollback;

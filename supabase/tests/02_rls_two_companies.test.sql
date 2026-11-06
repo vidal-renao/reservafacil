@@ -6,7 +6,7 @@
 -- tap_h.w  ejecuta una escritura y devuelve las filas afectadas (0 = la RLS la filtró; -1 permiso/RLS; -2 otro error).
 -- Un 0 en una escritura prueba que la RLS no dejó tocar nada: la fila no cambia. Al final se relee como postgres.
 begin;
-select plan(83);
+select plan(102);
 
 create schema tap_h;
 grant usage on schema tap_h to anon, authenticated;
@@ -47,6 +47,16 @@ begin
 exception
   when sqlstate '42501' then return -1;
   when others then return -2;
+end $$;
+
+create function tap_h.ws(q text) returns text language plpgsql as $$
+declare c int;
+begin
+  execute q;
+  get diagnostics c = row_count;
+  return c::text;
+exception
+  when others then return sqlstate;
 end $$;
 
 create function tap_h.snap() returns text language sql as $$
@@ -175,7 +185,7 @@ select is(tap_h.w(format($$insert into public.employees (company_id, display_nam
 select is(tap_h.w(format($$insert into public.weekly_schedules (company_id, employee_id, weekday, start_min, end_min) values (%L, %L, 5, 540, 600)$$, tap_h.u('cA'), tap_h.u('eA1'))), -1, 'owner B no crea horarios en A');
 select is(tap_h.w(format($$delete from public.weekly_schedules where employee_id = %L$$, tap_h.u('eA1'))), 0, 'owner B no borra horarios de A');
 select is(tap_h.w(format($$update public.services set name = 'h' where id = %L$$, tap_h.u('sA'))), 0, 'owner B no edita servicios de A');
-select is(tap_h.w(format($$insert into public.employee_services (company_id, employee_id, service_id) values (%L, %L, %L)$$, tap_h.u('cB'), tap_h.u('eB1'), tap_h.u('sA'))), -2, 'owner B no asigna un servicio de A a su empleado (FK compuesta)');
+select is(tap_h.ws(format($$insert into public.employee_services (company_id, employee_id, service_id) values (%L, %L, %L)$$, tap_h.u('cB'), tap_h.u('eB1'), tap_h.u('sA'))), '23503', 'owner B no asigna un servicio de A a su empleado (FK compuesta)');
 
 -- Escrituras de owner A
 select tap_h.act('ownerA');
@@ -185,26 +195,26 @@ select is(tap_h.w(format($$update public.companies set slug = 'nuevo-slug' where
 select is(tap_h.w(format($$update public.companies set booking_horizon_days = 90 where id = %L$$, tap_h.u('cA'))), 1, 'owner A cambia el horizonte de reserva');
 select is(tap_h.w($$insert into public.companies (slug, name) values ('nueva-co', 'x')$$), -1, 'owner A no crea empresas');
 select is(tap_h.w(format($$delete from public.companies where id = %L$$, tap_h.u('cA'))), -1, 'owner A no borra su empresa');
-select is(tap_h.w(format($$update public.memberships set role = 'employee' where company_id = %L and user_id = %L$$, tap_h.u('cA'), tap_h.u('ownerA'))), -2, 'owner A no se degrada si es el último owner');
+select is(tap_h.ws(format($$update public.memberships set role = 'employee' where company_id = %L and user_id = %L$$, tap_h.u('cA'), tap_h.u('ownerA'))), 'P0001', 'owner A no se degrada si es el último owner');
 select is(tap_h.w(format($$insert into public.memberships (company_id, user_id, role) values (%L, %L, 'employee')$$, tap_h.u('cA'), tap_h.u('nobody'))), -1, 'owner A no crea membresías directamente');
 select is(tap_h.w(format($$delete from public.memberships where company_id = %L and user_id = %L$$, tap_h.u('cA'), tap_h.u('empAx'))), -1, 'owner A no borra membresías');
 select is(tap_h.w(format($$update public.memberships set active = false where company_id = %L and user_id = %L$$, tap_h.u('cB'), tap_h.u('ownerB'))), 0, 'owner A no toca membresías de B');
 select is(tap_h.w(format($$insert into public.employees (company_id, display_name) values (%L, 'Nueva')$$, tap_h.u('cA'))), 1, 'owner A crea un empleado');
 select is(tap_h.w(format($$insert into public.employees (company_id, display_name) values (%L, 'x')$$, tap_h.u('cB'))), -1, 'owner A no crea empleados en B');
-select is(tap_h.w(format($$insert into public.employees (company_id, user_id, display_name) values (%L, %L, 'x')$$, tap_h.u('cA'), tap_h.u('ownerB'))), -2, 'owner A no vincula a un usuario de B (FK compuesta)');
+select is(tap_h.ws(format($$insert into public.employees (company_id, user_id, display_name) values (%L, %L, 'x')$$, tap_h.u('cA'), tap_h.u('ownerB'))), '23503', 'owner A no vincula a un usuario de B (FK compuesta)');
 select is(tap_h.w(format($$update public.employees set display_name = 'h' where id = %L$$, tap_h.u('eB1'))), 0, 'owner A no edita empleados de B');
 select is(tap_h.w(format($$delete from public.employees where id = %L$$, tap_h.u('eA3'))), -1, 'owner A no borra empleados (se dan de baja)');
 select is(tap_h.w(format($$insert into public.services (company_id, name, duration_min) values (%L, 'Tinte', 60)$$, tap_h.u('cA'))), 1, 'owner A crea un servicio');
 select is(tap_h.w(format($$insert into public.services (company_id, name, duration_min) values (%L, 'x', 30)$$, tap_h.u('cB'))), -1, 'owner A no crea servicios en B');
 select is(tap_h.w(format($$update public.services set name = 'h' where id = %L$$, tap_h.u('sB'))), 0, 'owner A no edita servicios de B');
-select is(tap_h.w(format($$insert into public.services (company_id, name, duration_min) values (%L, 'Mal', 20)$$, tap_h.u('cA'))), -2, 'owner A no crea un servicio con duración inválida');
+select is(tap_h.ws(format($$insert into public.services (company_id, name, duration_min) values (%L, 'Mal', 20)$$, tap_h.u('cA'))), '23514', 'owner A no crea un servicio con duración inválida');
 select is(tap_h.w(format($$insert into public.employee_services (company_id, employee_id, service_id) values (%L, %L, %L)$$, tap_h.u('cA'), tap_h.u('eA3'), tap_h.u('sA'))), 1, 'owner A asigna un servicio a un empleado');
-select is(tap_h.w(format($$insert into public.employee_services (company_id, employee_id, service_id) values (%L, %L, %L)$$, tap_h.u('cA'), tap_h.u('eA1'), tap_h.u('sB'))), -2, 'owner A no asigna un servicio de B (FK compuesta)');
+select is(tap_h.ws(format($$insert into public.employee_services (company_id, employee_id, service_id) values (%L, %L, %L)$$, tap_h.u('cA'), tap_h.u('eA1'), tap_h.u('sB'))), '23503', 'owner A no asigna un servicio de B (FK compuesta)');
 select is(tap_h.w(format($$delete from public.employee_services where company_id = %L and employee_id = %L$$, tap_h.u('cA'), tap_h.u('eA3'))), 1, 'owner A quita una asignación');
 select is(tap_h.w(format($$delete from public.employee_services where company_id = %L$$, tap_h.u('cB'))), 0, 'owner A no quita asignaciones de B');
 select is(tap_h.w(format($$insert into public.weekly_schedules (company_id, employee_id, weekday, start_min, end_min) values (%L, %L, 2, 540, 600)$$, tap_h.u('cA'), tap_h.u('eA1'))), 1, 'owner A crea un horario');
 select is(tap_h.w(format($$insert into public.weekly_schedules (company_id, employee_id, weekday, start_min, end_min) values (%L, %L, 2, 540, 600)$$, tap_h.u('cB'), tap_h.u('eB1'))), -1, 'owner A no crea horarios en B');
-select is(tap_h.w(format($$insert into public.weekly_schedules (company_id, employee_id, weekday, start_min, end_min) values (%L, %L, 1, 600, 700)$$, tap_h.u('cA'), tap_h.u('eA1'))), -2, 'owner A no crea un horario solapado');
+select is(tap_h.ws(format($$insert into public.weekly_schedules (company_id, employee_id, weekday, start_min, end_min) values (%L, %L, 1, 600, 700)$$, tap_h.u('cA'), tap_h.u('eA1'))), '23P01', 'owner A no crea un horario solapado');
 select is(tap_h.w(format($$update public.weekly_schedules set end_min = 1000 where employee_id = %L and weekday = 1$$, tap_h.u('eA1'))), 1, 'owner A edita un horario');
 select is(tap_h.w(format($$delete from public.weekly_schedules where employee_id = %L$$, tap_h.u('eB1'))), 0, 'owner A no borra horarios de B');
 select is(tap_h.w(format($$insert into public.absences (company_id, employee_id, period) values (%L, %L, tstzrange('2027-03-01', '2027-03-02'))$$, tap_h.u('cA'), tap_h.u('eA1'))), 1, 'owner A registra una ausencia');
@@ -216,11 +226,45 @@ select is(tap_h.w(format($$delete from public.customers where company_id = %L$$,
 select is(tap_h.w(format($$insert into public.staff_invitations (company_id, email, token_hash, expires_at) values (%L, 'z@test.local', sha256('z'::bytea), now() + interval '1 day')$$, tap_h.u('cA'))), -1, 'las invitaciones se crean solo desde el servidor');
 select is(tap_h.w(format($$delete from public.staff_invitations where company_id = %L$$, tap_h.u('cA'))), -1, 'owner A no borra invitaciones directamente');
 
+-- Cobertura añadida tras la revisión independiente (S-03)
+select tap_h.act('empA');
+select is(tap_h.w(format($$update public.employees set display_name = 'h' where id = %L$$, tap_h.u('eA1'))), 0, 'employee no edita empleados');
+select is(tap_h.w(format($$update public.employees set active = false where id = %L$$, tap_h.u('eA3'))), 0, 'employee no desactiva empleados');
+select is(tap_h.w(format($$update public.absences set period = tstzrange('2027-05-01', '2027-05-02') where employee_id = %L$$, tap_h.u('eA1'))), 0, 'employee no edita la ausencia de otro');
+select is(tap_h.w(format($$update public.absences set period = tstzrange('2027-05-01', '2027-05-02') where employee_id = %L$$, tap_h.u('eA2'))), 2, 'employee edita sus propias ausencias');
+select is(tap_h.w(format($$delete from public.employee_services where company_id = %L$$, tap_h.u('cA'))), 0, 'employee no quita asignaciones de servicios');
+
+select tap_h.act('ownerA');
+select is(tap_h.w(format($$update public.memberships set user_id = %L where company_id = %L and user_id = %L$$, tap_h.u('nobody'), tap_h.u('cA'), tap_h.u('empAx'))), -1, 'owner A no cambia el user_id de una membresía');
+select is(tap_h.w(format($$update public.memberships set company_id = %L where company_id = %L and user_id = %L$$, tap_h.u('cB'), tap_h.u('cA'), tap_h.u('empAx'))), -1, 'owner A no mueve una membresía a otra empresa');
+select is(tap_h.w(format($$update public.employees set company_id = %L where id = %L$$, tap_h.u('cB'), tap_h.u('eA3'))), -1, 'owner A no mueve un empleado a B');
+select is(tap_h.w(format($$update public.employees set user_id = %L where id = %L$$, tap_h.u('nobody'), tap_h.u('eA3'))), -1, 'owner A no cambia el user_id de un empleado');
+select is(tap_h.w(format($$update public.services set company_id = %L where id = %L$$, tap_h.u('cB'), tap_h.u('sA'))), -1, 'owner A no mueve un servicio a B');
+select is(tap_h.w(format($$update public.weekly_schedules set company_id = %L where employee_id = %L$$, tap_h.u('cB'), tap_h.u('eA1'))), -1, 'owner A no mueve un horario a B');
+select is(tap_h.w(format($$update public.weekly_schedules set employee_id = %L where employee_id = %L and weekday = 2$$, tap_h.u('eA2'), tap_h.u('eA1'))), -1, 'owner A no reasigna un horario a otro empleado');
+
+select tap_h.act('ownerB');
+select is(tap_h.w(format($$insert into public.absences (company_id, employee_id, period) values (%L, %L, tstzrange('2027-06-01', '2027-06-02'))$$, tap_h.u('cA'), tap_h.u('eA1'))), -1, 'owner B no registra ausencias en A');
+select is(tap_h.w(format($$insert into public.services (company_id, name, duration_min) values (%L, 'x', 30)$$, tap_h.u('cA'))), -1, 'owner B no crea servicios en A');
+select is(tap_h.w(format($$insert into public.employee_services (company_id, employee_id, service_id) values (%L, %L, %L)$$, tap_h.u('cA'), tap_h.u('eA1'), tap_h.u('sA'))), -1, 'owner B no asigna servicios en A');
+select is(tap_h.w(format($$update public.absences set period = tstzrange('2027-05-01', '2027-05-02') where employee_id = %L$$, tap_h.u('eA1'))), 0, 'owner B no edita ausencias de A');
+
 -- Nada de B ha cambiado
 select tap_h.act('postgres');
 select is((select name from public.companies where id = tap_h.u('cB')), 'Salon B', 'la empresa B no cambió');
 select is((select count(*)::int from public.employees where company_id = tap_h.u('cB')), 1, 'los empleados de B no cambiaron');
 select is((select name from public.services where id = tap_h.u('sA')), 'Corte', 'el servicio de A no fue editado por quien no debía');
+
+-- S-02: la baja es memberships.active. Con employees.active = false y la membresía activa se conserva la lectura
+-- de la empresa, pero se pierde el acceso a horarios y ausencias. T-05/T-06 fijarán ambas banderas a la vez.
+insert into auth.users (id, email) values (tap_h.u('empAy'), 'empAy@test.local');
+insert into public.memberships (company_id, user_id, role, active) values (tap_h.u('cA'), tap_h.u('empAy'), 'employee', true);
+insert into public.employees (company_id, user_id, display_name, active) values (tap_h.u('cA'), tap_h.u('empAy'), 'Emp Ay', false);
+select tap_h.act('empAy');
+select is(tap_h.n('select 1 from public.companies'), 1, 'employee con empleado inactivo y membresía activa sigue leyendo su empresa');
+select is(tap_h.n('select 1 from public.weekly_schedules'), 0, 'employee con empleado inactivo no ve horarios');
+select is(tap_h.n('select 1 from public.absences'), 0, 'employee con empleado inactivo no ve ausencias');
+select tap_h.act('postgres');
 
 -- REQ-030: la baja corta el acceso en la siguiente consulta
 select tap_h.act('ownerA');

@@ -1,0 +1,8 @@
+sesion2: BEGIN
+sesion2: UPDATE 1
+sesion2: COMMIT
+sesion1: BEGIN
+sesion1: UPDATE 1
+sesion1: 
+sesion1: COMMIT
+owners activos al final: 0

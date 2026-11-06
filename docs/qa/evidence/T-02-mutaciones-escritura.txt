@@ -1,0 +1,19 @@
+Mutaciones de escritura aplicadas una a una sobre la BD local y revertidas despues (revision S-03).
+### M1: UPDATE de user_id y company_id en memberships
+# Failed test 84: "owner A no cambia el user_id de una membresía"
+# Failed test 85: "owner A no mueve una membresía a otra empresa"
+Result: FAIL
+### M2: UPDATE de company_id en employees
+Result: PASS
+### M4: employees_update permitido a cualquier miembro
+# Failed test 79: "employee no edita empleados"
+# Failed test 80: "employee no desactiva empleados"
+Result: FAIL
+### M5: absences_update con using (true)
+Result: PASS
+### M6: employee_services_delete permitido a cualquier miembro
+# Failed test 83: "employee no quita asignaciones de servicios"
+Result: FAIL
+### Restaurado
+Files=3, Tests=142,  1 wallclock secs ( 0.05 usr  0.02 sys +  0.05 cusr  0.04 csys =  0.16 CPU)
+Result: PASS

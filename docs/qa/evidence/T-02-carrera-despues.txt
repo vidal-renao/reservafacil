@@ -1,0 +1,8 @@
+sesion1: BEGIN
+sesion1: UPDATE 1
+sesion1: 
+sesion1: COMMIT
+sesion2: BEGIN
+sesion2: ERROR:  una empresa no puede quedarse sin owner activo
+sesion2: CONTEXT:  PL/pgSQL function private.protect_last_owner() line 17 at RAISE
+owners activos al final: 1

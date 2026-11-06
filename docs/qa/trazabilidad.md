@@ -32,7 +32,7 @@ Creada en T-01. Cada tarea rellena sus filas con la prueba y el enlace a su evid
 | REQ-032 | Perfil público | T-06, T-07 | | |
 | REQ-033 | Modificar fecha | T-03, T-07 | | |
 | REQ-034 | Calendario de días libres | T-04, T-07 | | |
-| REQ-024 | Aislamiento | T-02, T-03, T-10 | PARCIAL (T-02): RLS forzada en las tablas de T-02, probada con dos empresas y seis actores, y mutaciones detectadas. Faltan las tablas de T-03 en adelante. `00_`, `02_` | [T-02](T-02.md) |
+| REQ-024 | Aislamiento | T-02, T-03, T-10 | PARCIAL (T-02): RLS forzada en las tablas de T-02, probada con dos empresas y seis actores, y mutaciones de lectura y escritura detectadas (dos equivalentes, ver T-02.md). Faltan las tablas de T-03 en adelante. `00_`, `02_` | [T-02](T-02.md) |
 | REQ-025 | Permisos por rol | T-10 | | |
 | REQ-026 | Validación | T-03, T-05 | | |
 | REQ-027 | Auditoría | T-03 | | |
