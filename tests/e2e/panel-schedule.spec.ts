@@ -68,6 +68,7 @@ test('REQ-008: el owner añade y borra un tramo del horario semanal de un emplea
   expect(rows).toEqual([{ weekday: 1, start_min: 540, end_min: 720 }]);
   await expect(page.getByRole('list', { name: 'Wochenplan' }).getByText('Montag 09:00–12:00').first()).toBeVisible();
 
+  await page.goto(`/de/dashboard/schedule?employee=${staff.employeeId}`); // sin el aviso de la acción anterior
   await page.getByRole('list', { name: 'Wochenplan' }).getByRole('button', { name: 'Löschen' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Gespeichert' })).toBeVisible();
   rows = await sql<{ weekday: number; start_min: number; end_min: number }[]>`

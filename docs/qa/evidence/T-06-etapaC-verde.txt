@@ -1,3 +1,4 @@
-  1 failed
-    [chromium] › tests\e2e\panel-schedule.spec.ts:54:1 › REQ-008: el owner añade y borra un tramo del horario semanal de un empleado 
-  7 passed (1.1m)
+  ok 7 [chromium] › tests\e2e\panel-schedule.spec.ts:202:1 › REQ-008: borrar una ausencia; el owner de otra empresa no puede borrar la de esta (5.5s)
+  ok 8 [chromium] › tests\e2e\panel-schedule.spec.ts:227:1 › la pantalla de horarios cumple axe y cabe en 375 px (2.7s)
+
+  8 passed (1.1m)
