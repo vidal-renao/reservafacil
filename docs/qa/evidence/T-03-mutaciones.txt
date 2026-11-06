@@ -1,0 +1,63 @@
+Mutaciones sobre las rutas de escritura de T-03: se aplica una, se ejecutan pgTAP y la integración, y se restaura la original.
+
+### M1: cancelar con <= 12 h en lugar de < (frontera)
+pgTAP: FALLA -> con exactamente 12 h se permite
+vitest: pasa
+
+### M2: el token caducado sigue siendo válido
+pgTAP: FALLA -> el enlace de una cita ya terminada ha caducado
+vitest: pasa
+
+### M3: cancelar sin comprobar el límite de 12 h
+pgTAP: FALLA -> con 11 h 59 min se rechaza; y la reserva sigue confirmada; una cita ya empezada no se cancela online
+vitest: pasa
+
+### M4: modificar sin bloquear la reserva antigua (sin FOR UPDATE)
+pgTAP: pasa
+vitest: FALLA -> REQ-033: 20 modificaciones simultáneas de la MISMA reserva (por id) crean exactamente una reserva nueva; REQ-033: con el mismo enlace, las modificaciones simultáneas forman una cadena y solo queda una reserva confirmada
+
+### M5: reserva pública sin registrar la marca de IP
+pgTAP: FALLA -> undécima reserva desde la misma IP en una hora se rechaza; otra IP no está limitada; solo se guarda el hash de la IP y el intento rechazado no suma; un intento fallido deja su marca (no se deshace con el error)
+vitest: FALLA -> REQ-028: 25 peticiones simultáneas desde la misma IP crean como mucho 10 reservas (varias rondas)
+
+### M6: límite por IP sin bloqueo asesor
+pgTAP: pasa
+vitest: FALLA -> REQ-028: 25 peticiones simultáneas desde la misma IP crean como mucho 10 reservas (varias rondas)
+
+### M7: límite por contacto sin bloqueo asesor
+pgTAP: pasa
+vitest: FALLA -> REQ-028: 10 peticiones simultáneas del mismo email (IP distintas) crean como mucho 3 reservas activas
+
+### M8: la regla de hueco ignora las ausencias
+pgTAP: FALLA -> hueco dentro de una ausencia; hueco que solapa con una ausencia
+vitest: pasa
+
+### M9: reserva interna sin comprobar el empleado propio
+pgTAP: FALLA -> un employee no registra reservas para otro empleado; un miembro sin ficha de empleado no registra reservas para otro; ni para ningún otro empleado; no queda ninguna reserva del intruso
+vitest: pasa
+
+### M10: el cliente invitado existente se sobrescribe
+pgTAP: FALLA -> los datos y el consentimiento del invitado existente no se sobrescriben
+vitest: pasa
+
+### M11: restricción EXCLUDE eliminada
+pgTAP: FALLA -> misma reserva idéntica se rechaza; reserva solapada se rechaza; reserva solapada por delante se rechaza; reserva que contiene a otra se rechaza
+vitest: FALLA -> REQ-012: 20 peticiones simultáneas al mismo empleado y hueco crean exactamente una reserva (varias rondas); REQ-012: con «cualquier empleado» se crean tantas reservas como empleados libres, cada una con uno distinto (varias rondas); REQ-033: modificar a un hueco que otro reserva a la vez deja un único ganador y la antigua intacta si pierde (varias rondas)
+
+### M12: la modificación no repunta el token a la reserva nueva
+pgTAP: FALLA -> el mismo enlace pasa a la reserva nueva y caduca al terminar la nueva cita; el enlace modificado cancela la reserva nueva; y es la reserva nueva la que queda cancelada
+vitest: pasa
+
+## Resumen
+DETECTADA    M1: cancelar con <= 12 h en lugar de < (frontera)
+DETECTADA    M2: el token caducado sigue siendo válido
+DETECTADA    M3: cancelar sin comprobar el límite de 12 h
+DETECTADA    M4: modificar sin bloquear la reserva antigua (sin FOR UPDATE)
+DETECTADA    M5: reserva pública sin registrar la marca de IP
+DETECTADA    M6: límite por IP sin bloqueo asesor
+DETECTADA    M7: límite por contacto sin bloqueo asesor
+DETECTADA    M8: la regla de hueco ignora las ausencias
+DETECTADA    M9: reserva interna sin comprobar el empleado propio
+DETECTADA    M10: el cliente invitado existente se sobrescribe
+DETECTADA    M11: restricción EXCLUDE eliminada
+DETECTADA    M12: la modificación no repunta el token a la reserva nueva

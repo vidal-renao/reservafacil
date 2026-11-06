@@ -2,7 +2,7 @@
 -- comprueban en 07. Los huecos se calculan desde now() (constante dentro de la transacción) a 3 días vista a las 12:00 UTC,
 -- lejos de cualquier cambio de hora.
 begin;
-select plan(46);
+select plan(68);
 
 create schema tap_h;
 create sequence tap_h.seq;
@@ -115,9 +115,14 @@ select is(tap_h.bp(tap_h.slot(202), p_email => 'tres@test.local')->>'ok', 'true'
 select is(tap_h.bp(tap_h.slot(203), p_email => 'tres@test.local')->>'code', 'too_many_active', 'cuarta reserva activa del mismo email se rechaza');
 select is(tap_h.bp(tap_h.slot(203), p_email => 'TRES@test.local')->>'code', 'too_many_active', 'el límite no distingue mayúsculas');
 select is(tap_h.bp(tap_h.slot(203), p_email => 'tres@test.local', p_company => tap_h.u('cB'), p_svc => tap_h.u('sB'), p_emp => tap_h.u('eB1'))->>'ok', 'true', 'el límite es por empresa');
-update public.bookings set period = tstzrange(now() - interval '3 hours', now() - interval '2 hours')
-  where customer_id = (select id from public.customers where company_id = tap_h.u('cA') and email = 'tres@test.local') and lower(period) = tap_h.slot(200);
-select is(tap_h.bp(tap_h.slot(203), p_email => 'tres@test.local')->>'ok', 'true', 'una cita ya pasada no cuenta como activa');
+insert into public.customers (id, company_id, name, email) values
+  (tap_h.u('cuPast'), tap_h.u('cA'), 'Pasado', 'pasado@test.local'), (tap_h.u('cuCanc'), tap_h.u('cA'), 'Canceladas', 'canceladas@test.local');
+insert into public.bookings (company_id, customer_id, employee_id, service_id, period, status, cancelled_at)
+select tap_h.u('cA'), c, tap_h.u('eA2'), tap_h.u('sA'), tstzrange(t, t + interval '30 minutes'), s, case when s = 'cancelled' then now() end
+from (values (tap_h.u('cuPast'), now() - interval '10 days', 'confirmed'), (tap_h.u('cuPast'), now() - interval '9 days', 'confirmed'), (tap_h.u('cuPast'), now() - interval '8 days', 'confirmed'),
+             (tap_h.u('cuCanc'), now() + interval '10 days', 'cancelled'), (tap_h.u('cuCanc'), now() + interval '11 days', 'cancelled'), (tap_h.u('cuCanc'), now() + interval '12 days', 'cancelled')) v (c, t, s);
+select is(tap_h.bp(tap_h.slot(214), p_email => 'pasado@test.local')->>'ok', 'true', 'tres citas ya pasadas no cuentan como activas');
+select is(tap_h.bp(tap_h.slot(216), p_email => 'canceladas@test.local')->>'ok', 'true', 'tres reservas canceladas no cuentan como activas');
 select is(tap_h.bp(tap_h.slot(210), p_phone => '+41791111111')->>'ok', 'true', 'primera reserva del teléfono');
 select tap_h.bp(tap_h.slot(211), p_phone => '+41791111111');
 select tap_h.bp(tap_h.slot(212), p_phone => '+41791111111');
@@ -130,15 +135,18 @@ select is(
   (select v->>'ok' from r where k = 'g2'), 'true', 'un segundo uso del email reserva con la ficha existente');
 select is(
   (select count(*)::int from public.customers where company_id = tap_h.u('cA') and email = 'invitado@test.local' and name = 'Original' and phone = '+41792222222' and sms_consent),
-  1, 'los datos y el consentimiento del invitado existente no se sobrescriben');
+  1, 'la ficha de la primera reserva no se altera');
+select is(
+  (select count(*)::int from public.customers where company_id = tap_h.u('cA') and email = 'invitado@test.local' and name = 'Suplantador' and phone = '+41793333333' and not sms_consent),
+  1, 'cada reserva de invitado guarda sus propios datos y su propio consentimiento: nadie hereda el teléfono de otro (T-01, T-12)');
 select is(
   (select count(distinct customer_id)::int from public.bookings where id in (select (v->>'booking_id')::uuid from r where k in ('g1', 'g2'))),
-  1, 'las dos reservas apuntan a la misma ficha');
+  2, 'las dos reservas apuntan a fichas distintas');
 
 insert into r values ('acc1', tap_h.bp(tap_h.slot(310), p_email => 'invitado@test.local', p_user => tap_h.u('uC'), p_name => 'Cuenta'));
 select is(
-  (select count(*)::int from public.customers where company_id = tap_h.u('cA') and email = 'invitado@test.local'), 2,
-  'una reserva con cuenta crea su propia ficha: no se enlaza al invitado por el email');
+  (select count(*)::int from public.customers where company_id = tap_h.u('cA') and email = 'invitado@test.local' and user_id is not null), 1,
+  'una reserva con cuenta crea su propia ficha: no se enlaza a las de invitado por el email');
 select is(
   (select count(*)::int from public.customers where company_id = tap_h.u('cA') and user_id = tap_h.u('uC') and name = 'Cuenta'), 1,
   'la ficha con cuenta queda vinculada al usuario');
@@ -152,6 +160,39 @@ select tap_h.bp(tap_h.slot(320), p_email => 'sinfono@test.local', p_consent => t
 select is(
   (select sms_consent from public.customers where company_id = tap_h.u('cA') and email = 'sinfono@test.local'), false,
   'sin teléfono no se registra consentimiento de SMS');
+
+-- T-05: el límite de reservas activas también cuenta por cuenta de usuario, con emails distintos
+insert into auth.users (id, email) values (tap_h.u('uD'), 'd@test.local');
+select is(tap_h.bp(tap_h.slot(960), p_user => tap_h.u('uD'))->>'ok', 'true', 'cuenta: primera reserva');
+select is(tap_h.bp(tap_h.slot(961), p_user => tap_h.u('uD'))->>'ok', 'true', 'cuenta: segunda reserva con otro email');
+select is(tap_h.bp(tap_h.slot(962), p_user => tap_h.u('uD'))->>'ok', 'true', 'cuenta: tercera reserva con otro email');
+select is(tap_h.bp(tap_h.slot(963), p_user => tap_h.u('uD'))->>'code', 'too_many_active', 'cuenta: la cuarta se rechaza aunque el email sea distinto');
+
+-- T-03: el teléfono se canoniza a E.164 (por defecto +41) antes de aplicar el límite
+select is(tap_h.bp(tap_h.slot(340), p_phone => '+41 78 987 65 43')->>'ok', 'true', 'teléfono internacional');
+select is(tap_h.bp(tap_h.slot(341), p_phone => '078 987 65 43')->>'ok', 'true', 'teléfono nacional con 0');
+select is(tap_h.bp(tap_h.slot(342), p_phone => '0041 78 987 65 43')->>'ok', 'true', 'teléfono con prefijo 00');
+select is(tap_h.bp(tap_h.slot(343), p_phone => '(078) 987-65-43')->>'code', 'too_many_active', 'la cuarta, con otro formato del mismo teléfono, se rechaza');
+select is((select count(distinct phone)::int from public.customers where phone like '%789876543'), 1, 'todos los formatos se guardan igual');
+
+-- T-03: la IP se normaliza (espacios, IPv4 mapeada en IPv6, /64 de IPv6) antes de aplicar el límite
+update private.settings set int_value = 3 where key = 'rate.bookings_per_ip_per_hour';
+select is(tap_h.bp(tap_h.slot(400), p_ip => '9.9.9.9')->>'ok', 'true', 'IP: primera');
+select is(tap_h.bp(tap_h.slot(401), p_ip => ' 9.9.9.9 ')->>'ok', 'true', 'IP: con espacios cuenta como la misma');
+select is(tap_h.bp(tap_h.slot(402), p_ip => '::ffff:9.9.9.9')->>'ok', 'true', 'IP: IPv4 mapeada en IPv6 cuenta como la misma');
+select is(tap_h.bp(tap_h.slot(403), p_ip => '9.9.9.9')->>'code', 'rate_limited', 'IP: la cuarta variante se rechaza');
+select is(tap_h.bp(tap_h.slot(404), p_ip => '2001:db8:0:1::1')->>'ok', 'true', 'IPv6: primera');
+select is(tap_h.bp(tap_h.slot(405), p_ip => '2001:db8:0:1:ffff::2')->>'ok', 'true', 'IPv6: otra dirección del mismo /64');
+select is(tap_h.bp(tap_h.slot(406), p_ip => '2001:db8:0:1::3')->>'ok', 'true', 'IPv6: tercera del mismo /64');
+select is(tap_h.bp(tap_h.slot(407), p_ip => '2001:db8:0:1::4')->>'code', 'rate_limited', 'IPv6: el /64 se limita como una sola IP');
+select is(tap_h.bp(tap_h.slot(408), p_ip => '2001:db8:0:2::1')->>'ok', 'true', 'IPv6: otro /64 no está limitado');
+
+-- T-07: sin la configuración del límite, la reserva falla cerrada
+delete from private.settings where key = 'rate.bookings_per_ip_per_hour';
+select is(tap_h.bp(tap_h.slot(410))->>'code', 'rate_limited', 'sin configuración del límite por IP no se reserva');
+
+-- T-08: un usuario inexistente devuelve un código estable, no un error de clave foránea
+select is(tap_h.bp(tap_h.slot(420), p_user => gen_random_uuid())->>'code', 'invalid_input', 'usuario inexistente: invalid_input');
 
 select * from finish();
 rollback;

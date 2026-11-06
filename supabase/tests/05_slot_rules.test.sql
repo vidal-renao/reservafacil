@@ -1,7 +1,7 @@
 -- T-03 etapa 2: regla de hueco private.slot_rule_violation (REQ-009, REQ-011). T-04 la reutilizará para la disponibilidad.
 -- Devuelve null si el hueco es válido o un código estable. Recibe el reloj (p_now) para poder fijarlo en las pruebas.
 begin;
-select plan(34);
+select plan(36);
 
 create function pg_temp.u(n text) returns uuid language sql immutable as $$ select md5(n)::uuid $$;
 create function pg_temp.v(p_start text, p_now text default '2026-01-05 08:00:00+00', p_emp text default 'eA', p_svc text default 'sA', p_co text default 'cA')
@@ -33,6 +33,8 @@ insert into public.weekly_schedules (company_id, employee_id, weekday, start_min
   (pg_temp.u('cA'), pg_temp.u('eA'), 1, 540, 720),
   (pg_temp.u('cA'), pg_temp.u('eA'), 1, 850, 1080),
   (pg_temp.u('cA'), pg_temp.u('eA'), 7, 0, 1440),
+  (pg_temp.u('cA'), pg_temp.u('eA'), 5, 540, 720),
+  (pg_temp.u('cA'), pg_temp.u('eA'), 6, 540, 720),
   (pg_temp.u('cA'), pg_temp.u('eX'), 1, 540, 720),
   (pg_temp.u('cA'), pg_temp.u('eM'), 1, 540, 720);
 -- ausencia el lunes 2026-01-19 de 09:00 a 10:00 hora local (08:00Z a 09:00Z)
@@ -56,6 +58,8 @@ select is(pg_temp.v('2026-01-05 07:00:00+00', '2026-01-05 08:00:00+00'), 'in_pas
 select is(pg_temp.v('2026-01-05 08:00:00+00', '2026-01-05 08:00:00+00'), 'in_past', 'justo ahora se rechaza');
 select is(pg_temp.v('2026-03-02 08:00:00+00'), null, 'lunes 2 de marzo está dentro del horizonte');
 select is(pg_temp.v('2026-03-09 08:00:00+00'), 'beyond_horizon', 'lunes 9 de marzo está fuera del horizonte');
+select is(pg_temp.v('2026-03-06 08:00:00+00'), null, 'el último día del horizonte (viernes 6 de marzo) es válido');
+select is(pg_temp.v('2026-03-07 08:00:00+00'), 'beyond_horizon', 'el día siguiente al último del horizonte se rechaza');
 
 -- Servicio y empleado
 select is(pg_temp.v('2026-01-12 08:00:00+00', p_svc => 'sOff'), 'service_unavailable', 'servicio desactivado');

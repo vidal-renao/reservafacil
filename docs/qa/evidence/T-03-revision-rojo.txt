@@ -1,0 +1,117 @@
+Connecting to local database...
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql ......... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/01_schema_constraints.test.sql .. ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/02_rls_two_companies.test.sql ... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/03_bookings_schema.test.sql ..... 
+# Failed test 27: "dos fichas de invitado con el mismo email se admiten: cada reserva lleva sus propios datos (T-01)"
+#     died: 23505: duplicate key value violates unique constraint "customers_guest_email_unique"
+#         DETAIL:     Key (company_id, email)=(bc25f226-60d4-4d39-280b-52f95501dc38, A@TEST.LOCAL) already exists.
+#         SCHEMA:     public
+#         TABLE:      customers
+#         CONSTRAINT: customers_guest_email_unique
+#         CONTEXT:
+#             SQL statement "insert into public.customers (company_id, name, email) values ('bc25f226-60d4-4d39-280b-52f95501dc38', 'Otro', 'A@TEST.LOCAL')"
+#             PL/pgSQL function lives_ok(text,text) line 14 at EXECUTE
+# Looks like you failed 1 test of 28
+Failed 1/28 subtests 
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/04_audit_log.test.sql ........... 
+# Failed test 12: "REQ-027: el cambio de rol queda registrado con una referencia opaca"
+#         have: 0
+#         want: 1
+# Failed test 13: "el identificador real del usuario no se guarda en la auditoría (T-04)"
+#         have: 1
+#         want: 0
+# Looks like you failed 2 tests of 18
+Failed 2/18 subtests 
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/05_slot_rules.test.sql .......... ok
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/06_booking_public.test.sql:194: ERROR:  insert or update on table "customers" violates foreign key constraint "customers_user_id_fkey"
+DETAIL:  Key (user_id)=(a633821f-2098-48e8-947f-bff9cc40295f) is not present in table "users".
+CONTEXT:  SQL statement "insert into public.customers (company_id, user_id, name, email, phone, locale, sms_consent, sms_consent_at, sms_consent_source)
+      values (p_company, p_user, v_name, v_email, v_phone, v_locale, v_consent,
+              case when v_consent then now() end, case when v_consent then 'customer' end)
+      on conflict (company_id, user_id) do nothing
+      returning id"
+PL/pgSQL function public.book_public(uuid,uuid,uuid,timestamp with time zone,text,text,text,text,boolean,uuid,text) line 55 at SQL statement
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/06_booking_public.test.sql ...... 
+# Failed test 42: "cada reserva de invitado guarda sus propios datos y su propio consentimiento: nadie hereda el teléfono de otro (T-01, T-12)"
+#         have: 0
+#         want: 1
+# Failed test 43: "las dos reservas apuntan a fichas distintas"
+#         have: 1
+#         want: 2
+# Failed test 50: "cuenta: segunda reserva con otro email"
+#         have: false
+#         want: true
+# Failed test 51: "cuenta: tercera reserva con otro email"
+#         have: false
+#         want: true
+# Failed test 56: "la cuarta, con otro formato del mismo teléfono, se rechaza"
+#         have: NULL
+#         want: too_many_active
+# Failed test 57: "todos los formatos se guardan igual"
+#         have: 3
+#         want: 1
+# Failed test 61: "IP: la cuarta variante se rechaza"
+#         have: NULL
+#         want: rate_limited
+# Failed test 65: "IPv6: el /64 se limita como una sola IP"
+#         have: NULL
+#         want: rate_limited
+# Failed test 67: "sin configuración del límite por IP no se reserva"
+#         have: NULL
+#         want: rate_limited
+Dubious, test returned 3 (wstat 768, 0x300)
+Failed 10/68 subtests 
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/07_booking_changes.test.sql ..... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/08_bookings_rls.test.sql ........ ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/09_booking_guards.test.sql ...... 
+# Failed test 1: "no se puede cambiar el periodo de una reserva"
+#       caught: no exception
+#       wanted: P0001
+# Failed test 2: "no se puede cambiar el empleado"
+#       caught: no exception
+#       wanted: P0001
+# Failed test 3: "no se puede cambiar la reserva de origen"
+#       caught: no exception
+#       wanted: P0001
+# Failed test 7: "una reserva cancelada no se reabre"
+#       caught: no exception
+#       wanted: P0001
+# Failed test 8: "una reserva modificada no se reabre"
+#       caught: no exception
+#       wanted: P0001
+# Failed test 10: "service_role no tiene INSERT, UPDATE, DELETE ni TRUNCATE sobre bookings"
+#         have: 4
+#         want: 0
+# Failed test 12: "service_role no toca la secuencia de la auditoría"
+#         have: 2
+#         want: 0
+# Looks like you failed 7 tests of 13
+Failed 7/13 subtests 
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/10_normalization.test.sql:5: ERROR:  function private.normalize_ip(unknown) does not exist
+LINE 1: select is(private.normalize_ip('1.2.3.4'), '1.2.3.4', 'IPv4 ...
+                  ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/10_normalization.test.sql ....... 
+Dubious, test returned 3 (wstat 768, 0x300)
+Failed 18/18 subtests 
+
+Test Summary Report
+-------------------
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/03_bookings_schema.test.sql   (Wstat: 0 Tests: 28 Failed: 1)
+  Failed test:  27
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/04_audit_log.test.sql         (Wstat: 0 Tests: 18 Failed: 2)
+  Failed tests:  12-13
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/06_booking_public.test.sql    (Wstat: 768 (exited 3) Tests: 67 Failed: 9)
+  Failed tests:  42-43, 50-51, 56-57, 61, 65, 67
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 68 tests but ran 67.
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/09_booking_guards.test.sql    (Wstat: 0 Tests: 13 Failed: 7)
+  Failed tests:  1-3, 7-8, 10, 12
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/10_normalization.test.sql     (Wstat: 768 (exited 3) Tests: 0 Failed: 0)
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 18 tests but ran 0.
+Files=11, Tests=391,  1 wallclock secs ( 0.12 usr  0.02 sys +  0.15 cusr  0.08 csys =  0.37 CPU)
+Result: FAIL
+error running container: exit 1
+Try rerunning the command with --debug to troubleshoot the error.

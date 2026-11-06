@@ -1,6 +1,6 @@
 -- T-03 etapa 1: registro de auditoría de solo inserción (REQ-027) y referencias opacas de actor (REQ-029).
 begin;
-select plan(17);
+select plan(18);
 
 create function pg_temp.u(n text) returns uuid language sql immutable as $$ select md5(n)::uuid $$;
 
@@ -33,7 +33,8 @@ reset role;
 
 -- un cambio de rol queda auditado
 update public.memberships set role = 'owner' where company_id = pg_temp.u('cA') and user_id = pg_temp.u('uEmp');
-select is((select count(*)::int from public.audit_log where action = 'membership.updated' and entity_id = pg_temp.u('uEmp')), 1, 'REQ-027: el cambio de rol queda registrado');
+select is((select count(*)::int from public.audit_log where action = 'membership.updated' and entity_id = private.actor_ref_for_user(pg_temp.u('uEmp'))), 1, 'REQ-027: el cambio de rol queda registrado con una referencia opaca');
+select is((select count(*)::int from public.audit_log where entity_id in (pg_temp.u('uEmp'), pg_temp.u('uOwner'))), 0, 'el identificador real del usuario no se guarda en la auditoría (T-04)');
 select is((select count(*)::int from public.audit_log where action = 'membership.updated' and company_id = pg_temp.u('cA')), 1, 'solo se registra el cambio hecho');
 
 -- sin datos personales y sobrevive a la empresa

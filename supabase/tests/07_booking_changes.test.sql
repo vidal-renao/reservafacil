@@ -1,7 +1,7 @@
 -- T-03 etapa 3: cancelar, modificar fecha, reservas y cancelaciones del personal, y permisos de ejecución
 -- (REQ-013, 014, 015, 016, 027, 033). Las reservas de partida se insertan directamente para fijar los instantes exactos.
 begin;
-select plan(69);
+select plan(71);
 
 create schema tap_h;
 grant usage on schema tap_h to anon, authenticated, service_role;
@@ -128,6 +128,8 @@ select is((select count(*)::int from public.bookings), (select (v#>>'{}')::int f
 select is((select count(*)::int from private.booking_tokens where booking_id = (select (v#>>'{}')::uuid from r where k = 'm2')), 1, 'el token sigue en la reserva antigua');
 
 -- Reglas
+insert into r values ('mu', to_jsonb(tap_h.mk(now() + interval '12 hours', now() + interval '12 hours 30 minutes', 'eA2', 'tokMU')));
+select is(tap_h.resched(tap_h.slot(190), 'tokMU')->>'ok', 'true', 'con exactamente 12 h también se permite modificar');
 insert into r values ('m3', to_jsonb(tap_h.mk(now() + interval '11 hours', now() + interval '11 hours 30 minutes', p_tok => 'tokTarde')));
 select is(tap_h.resched(tap_h.slot(70), 'tokTarde')->>'code', 'too_late', 'con menos de 12 h no se modifica');
 select is(tap_h.status((select (v#>>'{}')::uuid from r where k = 'm3')), 'confirmed', 'y la antigua queda intacta');
@@ -184,6 +186,7 @@ insert into r values ('s1c', public.cancel_as_staff((select (v#>>'{}')::uuid fro
 select tap_h.act('postgres');
 select is((select v->>'ok' from r where k = 's1c'), 'true', 'el empleado asignado cancela sin límite de tiempo');
 select is((select count(*)::int from public.bookings where id = (select (v#>>'{}')::uuid from r where k = 's1') and status = 'cancelled' and cancelled_by_ref is not null), 1, 'queda registrado quién canceló');
+select is((select count(*)::int from public.audit_log a join public.bookings b on b.id = a.entity_id where a.action = 'booking.cancelled' and a.entity_id = (select (v#>>'{}')::uuid from r where k = 's1') and a.actor_ref = b.cancelled_by_ref), 1, 'REQ-027: la cancelación del salón queda auditada con su actor');
 insert into r values ('s2', to_jsonb(tap_h.mk(now() + interval '2 hours', now() + interval '2 hours 30 minutes', 'eA1')));
 select tap_h.act('uE');
 insert into r values ('s2c', public.cancel_as_staff((select (v#>>'{}')::uuid from r where k = 's2')));

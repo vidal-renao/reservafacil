@@ -238,4 +238,58 @@ describe('concurrencia de reservas', () => {
       }
     }
   });
+
+  it('REQ-033: dos modificaciones cruzadas (intercambio de huecos entre empleados) no dejan errores crudos ni reservas duplicadas (varias rondas)', async () => {
+    for (let round = 0; round < ROUNDS; round += 1) {
+      const t1 = slot(28800 + round * 180);
+      const t2 = slot(28860 + round * 180);
+      const b1 = await book({ employee: employees[0] ?? null, start: t1 });
+      const b2 = await book({ employee: employees[1] ?? null, start: t2 });
+      if (!b1.token || !b2.token || !b1.booking_id || !b2.booking_id) throw new Error('las reservas de partida no se crearon: ' + JSON.stringify([b1.code, b2.code]));
+      const customers = await sql<{ customer_id: string }[]>`select customer_id from public.bookings where id in (${b1.booking_id}, ${b2.booking_id})`;
+
+      // B1 pasa al hueco de B2 con el empleado de B2, y B2 al de B1 con el empleado de B1.
+      const [r1, r2] = await Promise.all([
+        asServiceRole(async (tx) => {
+          const rows = await tx<{ r: BookingResult }[]>`select public.reschedule_as_customer(${t2}::timestamptz, ${b1.token ?? ''}, null, null, ${employees[1] ?? ''}::uuid) as r`;
+          return rows[0]?.r;
+        }),
+        asServiceRole(async (tx) => {
+          const rows = await tx<{ r: BookingResult }[]>`select public.reschedule_as_customer(${t1}::timestamptz, ${b2.token ?? ''}, null, null, ${employees[0] ?? ''}::uuid) as r`;
+          return rows[0]?.r;
+        }),
+      ]);
+
+      // En serie, el primero choca con la reserva que el otro aún no ha movido: ninguno puede ganar.
+      expect([r1?.code, r2?.code], `ronda ${String(round)}`).toEqual(['slot_taken', 'slot_taken']);
+      const confirmed = await sql<{ n: number }[]>`
+        select count(*)::int as n from public.bookings where customer_id in ${sql(customers.map((c) => c.customer_id))} and status = 'confirmed'`;
+      expect(confirmed[0]?.n).toBe(2);
+    }
+  });
+
+  it('REQ-014/033: cancelar y modificar a la vez con el mismo enlace dejan como mucho una reserva confirmada y ningún error crudo (varias rondas)', async () => {
+    for (let round = 0; round < ROUNDS; round += 1) {
+      const original = await book({ employee: employees[2] ?? null, start: slot(30240 + round * 180) });
+      const token = original.token;
+      if (!token || !original.booking_id) throw new Error('la reserva original no se creó');
+      const customer = await sql<{ customer_id: string }[]>`select customer_id from public.bookings where id = ${original.booking_id}`;
+      const customerId = customer[0]?.customer_id ?? '';
+
+      const [cancelled, moved] = await Promise.all([
+        asServiceRole(async (tx) => {
+          const rows = await tx<{ r: BookingResult }[]>`select public.cancel_as_customer(${token}, null, null) as r`;
+          return rows[0]?.r;
+        }),
+        rescheduleByToken(token, slot(30300 + round * 180)),
+      ]);
+
+      expect(['not_modifiable', 'not_found', null]).toContain(cancelled?.code);
+      expect(['not_modifiable', null]).toContain(moved.code);
+      const rows = await sql<{ status: string; n: number }[]>`
+        select status, count(*)::int as n from public.bookings where customer_id = ${customerId} group by status`;
+      const byStatus = Object.fromEntries(rows.map((r) => [r.status, r.n]));
+      expect(byStatus.confirmed ?? 0, `ronda ${String(round)}: ${JSON.stringify(byStatus)}`).toBeLessThanOrEqual(1);
+    }
+  });
 });

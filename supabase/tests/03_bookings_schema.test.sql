@@ -67,7 +67,7 @@ select throws_ok(format($$insert into private.booking_tokens (token_hash, bookin
 select lives_ok(format($$insert into private.booking_tokens (token_hash, booking_id, expires_at) select sha256('t1'::bytea), id, now() + interval '1 day' from public.bookings where status = 'confirmed' limit 1$$), 'token válido');
 
 -- clientes sin cuenta: un único registro por email y empresa
-select throws_ok(format($$insert into public.customers (company_id, name, email) values (%L, 'Otro', 'A@TEST.LOCAL')$$, pg_temp.u('cA')), '23505', null, 'email de invitado duplicado en la misma empresa (sin distinguir mayúsculas)');
+select lives_ok(format($$insert into public.customers (company_id, name, email) values (%L, 'Otro', 'A@TEST.LOCAL')$$, pg_temp.u('cA')), 'dos fichas de invitado con el mismo email se admiten: cada reserva lleva sus propios datos (T-01)');
 
 -- borrar la empresa borra sus reservas
 select lives_ok(format($$delete from public.companies where id = %L$$, pg_temp.u('cA')), 'borrar la empresa borra sus reservas en cascada');
