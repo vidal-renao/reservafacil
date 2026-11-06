@@ -1,0 +1,16 @@
+      Tests  12 passed (12)
+--- ejecucion 1
+      Tests  12 passed (12)
+--- ejecucion 2
+      Tests  12 passed (12)
+--- ejecucion 3
+      Tests  12 passed (12)
+--- ejecucion 4
+      Tests  12 passed (12)
+--- ejecucion 5
+      Tests  12 passed (12)
+--- ejecucion 6
+      Tests  12 passed (12)
+--- ejecucion 7
+      Tests  12 passed (12)
+--- ejecucion 8

@@ -1,0 +1,24 @@
+     × REQ-012: con «cualquier empleado» se crean tantas reservas como empleados libres, cada una con uno distinto (varias rondas) 1324ms
+     × REQ-028: 25 peticiones simultáneas desde la misma IP crean como mucho 10 reservas (varias rondas) 211ms
+PostgresError: deadlock detected
+AssertionError: ronda 1: expected [ Array(9) ] to have a length of 10 but got 9
+      Tests  2 failed | 5 passed | 5 skipped (12)
+--- ejecucion 1
+     × REQ-012: con «cualquier empleado» se crean tantas reservas como empleados libres, cada una con uno distinto (varias rondas) 1028ms
+     × REQ-028: 25 peticiones simultáneas desde la misma IP crean como mucho 10 reservas (varias rondas) 148ms
+PostgresError: deadlock detected
+AssertionError: ronda 1: expected [ Array(9) ] to have a length of 10 but got 9
+      Tests  2 failed | 5 passed | 5 skipped (12)
+--- ejecucion 2
+     × REQ-012: con «cualquier empleado» se crean tantas reservas como empleados libres, cada una con uno distinto (varias rondas) 1038ms
+     × REQ-028: 25 peticiones simultáneas desde la misma IP crean como mucho 10 reservas (varias rondas) 208ms
+PostgresError: deadlock detected
+AssertionError: ronda 1: expected [ Array(9) ] to have a length of 10 but got 9
+      Tests  2 failed | 5 passed | 5 skipped (12)
+--- ejecucion 3
+     × REQ-012: con «cualquier empleado» se crean tantas reservas como empleados libres, cada una con uno distinto (varias rondas) 1166ms
+     × REQ-028: 25 peticiones simultáneas desde la misma IP crean como mucho 10 reservas (varias rondas) 205ms
+PostgresError: deadlock detected
+AssertionError: ronda 1: expected [ Array(9) ] to have a length of 10 but got 9
+      Tests  2 failed | 5 passed | 5 skipped (12)
+--- ejecucion 4
