@@ -1,0 +1,126 @@
+{
+  "common": {
+    "appName": "ReservaFácil",
+    "skipToContent": "Saltar al contenido",
+    "language": "Idioma",
+    "login": "Iniciar sesión",
+    "signup": "Crear cuenta",
+    "logout": "Cerrar sesión",
+    "dashboard": "Zona del salón",
+    "account": "Mi cuenta",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "genericError": "No ha funcionado. Inténtalo de nuevo."
+  },
+  "home": {
+    "title": "ReservaFácil",
+    "intro": "Reservas online para peluquerías. Esta versión incluye inicio de sesión y cuentas; las reservas llegarán después."
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "submit": "Iniciar sesión",
+    "error": "El correo o la contraseña no son correctos.",
+    "forgot": "¿Has olvidado la contraseña?",
+    "noAccount": "¿Aún no tienes cuenta?",
+    "linkError": "El enlace no es válido o ha caducado. Solicita uno nuevo."
+  },
+  "signup": {
+    "title": "Crear cuenta",
+    "name": "Nombre",
+    "passwordHint": "Al menos 10 caracteres.",
+    "submit": "Crear cuenta",
+    "checkEmail": "Si los datos son correctos, te hemos enviado un correo para confirmar tu dirección. Abre el enlace que contiene.",
+    "invalid": "Revisa los datos: un correo válido y una contraseña de al menos 10 caracteres."
+  },
+  "forgot": {
+    "title": "Restablecer contraseña",
+    "submit": "Enviar enlace",
+    "sent": "Si existe una cuenta con este correo, te hemos enviado un enlace para restablecer la contraseña."
+  },
+  "reset": {
+    "title": "Establecer una contraseña nueva",
+    "newPassword": "Contraseña nueva",
+    "submit": "Guardar contraseña",
+    "done": "Tu contraseña se ha cambiado.",
+    "invalid": "La contraseña debe tener al menos 10 caracteres.",
+    "needLink": "Abre primero el enlace del correo de restablecimiento."
+  },
+  "dashboard": {
+    "title": "Zona del salón",
+    "noCompany": "Tu cuenta no pertenece a ningún salón. Aquí no se muestra ningún dato de salón.",
+    "company": "Salón",
+    "role": "Rol",
+    "roleOwner": "Propietario",
+    "roleEmployee": "Empleado",
+    "team": "Equipo",
+    "active": "activo",
+    "inactive": "dado de baja",
+    "deactivate": "Dar de baja",
+    "deactivated": "Empleado dado de baja. Reservas futuras pendientes: {count}.",
+    "lastOwner": "No se puede dar de baja al último propietario.",
+    "invite": "Invitar a un empleado",
+    "inviteEmail": "Correo del empleado",
+    "inviteSubmit": "Enviar invitación",
+    "inviteSent": "Invitación enviada.",
+    "inviteError": "No se ha podido enviar la invitación. Revisa el correo.",
+    "pendingInvitations": "Invitaciones pendientes",
+    "noPending": "No hay invitaciones pendientes.",
+    "expires": "válida hasta {date}"
+  },
+  "account": {
+    "title": "Mi cuenta",
+    "greeting": "Sesión iniciada como {email}",
+    "bookings": "Mis reservas",
+    "noBookings": "Todavía no tienes reservas.",
+    "unverified": "Tu correo aún no está confirmado. Solo verás tus reservas cuando lo confirmes."
+  },
+  "onboarding": {
+    "title": "Configura tu salón",
+    "intro": "Te han invitado a configurar un salón en ReservaFácil.",
+    "needAccount": "Primero crea una cuenta o inicia sesión. Después vuelve aquí con el enlace del correo.",
+    "needVerify": "Primero confirma tu correo con el enlace que te hemos enviado.",
+    "companyName": "Nombre del salón",
+    "slug": "Dirección del salón",
+    "slugHint": "Solo minúsculas, números y guiones, de 3 a 40 caracteres.",
+    "submit": "Crear salón",
+    "invalidInvitation": "Esta invitación no es válida, ha caducado o ya se ha usado.",
+    "invalidSlug": "La dirección no es válida.",
+    "slugTaken": "Esa dirección ya está en uso. Elige otra.",
+    "invalidInput": "Revisa el nombre del salón."
+  },
+  "staffInvite": {
+    "title": "Invitación como empleado",
+    "intro": "Te han invitado a unirte a un salón como empleado.",
+    "needAccount": "Inicia sesión con el correo invitado o crea una cuenta con él.",
+    "needVerify": "Primero confirma tu correo con el enlace que te hemos enviado.",
+    "displayName": "Tu nombre visible",
+    "submit": "Aceptar invitación",
+    "invalid": "Esta invitación no es válida, ha caducado o es para otro correo."
+  },
+  "booking": {
+    "title": "Tu reserva",
+    "notFound": "Este enlace no es válido o ha caducado.",
+    "service": "Servicio",
+    "employee": "Empleado",
+    "when": "Hora",
+    "salon": "Salón",
+    "statusLabel": "Estado",
+    "phone": "Teléfono",
+    "status": {
+      "confirmed": "Confirmada",
+      "cancelled": "Cancelada",
+      "rescheduled": "Modificada"
+    }
+  },
+  "email": {
+    "cta": "Abrir enlace",
+    "staffInvite": {
+      "subject": "Invitación a {company}",
+      "body": "Te han invitado a trabajar en {company}. El enlace es válido 7 días y solo funciona con este correo."
+    },
+    "bookingLink": {
+      "subject": "Tu reserva en {company}",
+      "body": "Tu reserva en {company} está confirmada. Con este enlace personal puedes verla y gestionarla más adelante. No lo compartas."
+    }
+  }
+}

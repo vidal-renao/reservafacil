@@ -1,8 +1,13 @@
-export default function HomePage() {
+import { getTranslations } from 'next-intl/server';
+import { pageLocale } from '@/lib/page';
+
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const locale = await pageLocale(params);
+  const t = await getTranslations({ locale, namespace: 'home' });
   return (
-    <main style={{ padding: '1rem', maxWidth: '40rem', margin: '0 auto' }}>
-      <h1>ReservaFácil</h1>
-      <p>Harness T-01: la aplicación aún no tiene funciones de reserva.</p>
-    </main>
+    <>
+      <h1>{t('title')}</h1>
+      <p>{t('intro')}</p>
+    </>
   );
 }

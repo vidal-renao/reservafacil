@@ -1,4 +1,7 @@
 import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
+
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 const config: NextConfig = {
   reactStrictMode: true,
@@ -6,6 +9,20 @@ const config: NextConfig = {
   redirects() {
     return Promise.resolve([{ source: '/', destination: '/de', permanent: false }]);
   },
+  headers() {
+    // Las páginas con un token en la ruta no deben filtrarlo por la cabecera Referer ni guardarse en cachés.
+    const tokenPages = ['/:locale/onboarding/:token', '/:locale/staff-invite/:token', '/:locale/booking/:token'];
+    return Promise.resolve(
+      tokenPages.map((source) => ({
+        source,
+        headers: [
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'Cache-Control', value: 'no-store' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
+      })),
+    );
+  },
 };
 
-export default config;
+export default withNextIntl(config);

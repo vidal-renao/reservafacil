@@ -1,0 +1,126 @@
+{
+  "common": {
+    "appName": "ReservaFácil",
+    "skipToContent": "Zum Inhalt springen",
+    "language": "Sprache",
+    "login": "Anmelden",
+    "signup": "Konto erstellen",
+    "logout": "Abmelden",
+    "dashboard": "Salon-Bereich",
+    "account": "Mein Konto",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "genericError": "Das hat nicht geklappt. Bitte versuchen Sie es erneut."
+  },
+  "home": {
+    "title": "ReservaFácil",
+    "intro": "Online-Reservierungen für Friseursalons. Diese Version enthält Anmeldung und Konten; die Terminbuchung folgt."
+  },
+  "login": {
+    "title": "Anmelden",
+    "submit": "Anmelden",
+    "error": "E-Mail oder Passwort sind nicht korrekt.",
+    "forgot": "Passwort vergessen?",
+    "noAccount": "Noch kein Konto?",
+    "linkError": "Der Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an."
+  },
+  "signup": {
+    "title": "Konto erstellen",
+    "name": "Name",
+    "passwordHint": "Mindestens 10 Zeichen.",
+    "submit": "Konto erstellen",
+    "checkEmail": "Wenn die Angaben stimmen, haben wir Ihnen eine E-Mail zur Bestätigung geschickt. Bitte öffnen Sie den Link darin.",
+    "invalid": "Bitte prüfen Sie Ihre Angaben: gültige E-Mail und ein Passwort mit mindestens 10 Zeichen."
+  },
+  "forgot": {
+    "title": "Passwort zurücksetzen",
+    "submit": "Link senden",
+    "sent": "Wenn ein Konto zu dieser E-Mail existiert, haben wir einen Link zum Zurücksetzen geschickt."
+  },
+  "reset": {
+    "title": "Neues Passwort festlegen",
+    "newPassword": "Neues Passwort",
+    "submit": "Passwort speichern",
+    "done": "Ihr Passwort wurde geändert.",
+    "invalid": "Das Passwort muss mindestens 10 Zeichen lang sein.",
+    "needLink": "Bitte öffnen Sie zuerst den Link aus der E-Mail zum Zurücksetzen."
+  },
+  "dashboard": {
+    "title": "Salon-Bereich",
+    "noCompany": "Ihr Konto gehört zu keinem Salon. Hier sind keine Salondaten sichtbar.",
+    "company": "Salon",
+    "role": "Rolle",
+    "roleOwner": "Inhaber",
+    "roleEmployee": "Mitarbeiter",
+    "team": "Team",
+    "active": "aktiv",
+    "inactive": "deaktiviert",
+    "deactivate": "Deaktivieren",
+    "deactivated": "Mitarbeiter deaktiviert. Offene künftige Termine: {count}.",
+    "lastOwner": "Der letzte Inhaber kann nicht deaktiviert werden.",
+    "invite": "Mitarbeiter einladen",
+    "inviteEmail": "E-Mail des Mitarbeiters",
+    "inviteSubmit": "Einladung senden",
+    "inviteSent": "Einladung gesendet.",
+    "inviteError": "Die Einladung konnte nicht gesendet werden. Prüfen Sie die E-Mail-Adresse.",
+    "pendingInvitations": "Offene Einladungen",
+    "noPending": "Keine offenen Einladungen.",
+    "expires": "gültig bis {date}"
+  },
+  "account": {
+    "title": "Mein Konto",
+    "greeting": "Angemeldet als {email}",
+    "bookings": "Meine Reservierungen",
+    "noBookings": "Sie haben noch keine Reservierungen.",
+    "unverified": "Ihre E-Mail-Adresse ist noch nicht bestätigt. Erst danach sehen Sie Ihre Reservierungen."
+  },
+  "onboarding": {
+    "title": "Salon einrichten",
+    "intro": "Sie wurden eingeladen, einen Salon auf ReservaFácil einzurichten.",
+    "needAccount": "Erstellen Sie zuerst ein Konto oder melden Sie sich an. Danach kehren Sie über den Link in der E-Mail hierher zurück.",
+    "needVerify": "Bestätigen Sie zuerst Ihre E-Mail-Adresse über den Link in der E-Mail.",
+    "companyName": "Name des Salons",
+    "slug": "Adresse des Salons",
+    "slugHint": "Nur Kleinbuchstaben, Zahlen und Bindestriche, 3 bis 40 Zeichen.",
+    "submit": "Salon erstellen",
+    "invalidInvitation": "Diese Einladung ist ungültig, abgelaufen oder wurde bereits verwendet.",
+    "invalidSlug": "Die Adresse ist nicht gültig.",
+    "slugTaken": "Diese Adresse ist bereits vergeben. Bitte wählen Sie eine andere.",
+    "invalidInput": "Bitte prüfen Sie den Namen des Salons."
+  },
+  "staffInvite": {
+    "title": "Einladung als Mitarbeiter",
+    "intro": "Sie wurden eingeladen, einem Salon als Mitarbeiter beizutreten.",
+    "needAccount": "Melden Sie sich mit der eingeladenen E-Mail-Adresse an oder erstellen Sie ein Konto damit.",
+    "needVerify": "Bestätigen Sie zuerst Ihre E-Mail-Adresse über den Link in der E-Mail.",
+    "displayName": "Ihr Anzeigename",
+    "submit": "Einladung annehmen",
+    "invalid": "Diese Einladung ist ungültig, abgelaufen oder gilt für eine andere E-Mail-Adresse."
+  },
+  "booking": {
+    "title": "Ihre Reservierung",
+    "notFound": "Dieser Link ist ungültig oder abgelaufen.",
+    "service": "Leistung",
+    "employee": "Mitarbeiter",
+    "when": "Zeit",
+    "salon": "Salon",
+    "statusLabel": "Status",
+    "phone": "Telefon",
+    "status": {
+      "confirmed": "Bestätigt",
+      "cancelled": "Storniert",
+      "rescheduled": "Verschoben"
+    }
+  },
+  "email": {
+    "cta": "Link öffnen",
+    "staffInvite": {
+      "subject": "Einladung zu {company}",
+      "body": "Sie wurden eingeladen, bei {company} mitzuarbeiten. Der Link ist 7 Tage gültig und funktioniert nur mit dieser E-Mail-Adresse."
+    },
+    "bookingLink": {
+      "subject": "Ihre Reservierung bei {company}",
+      "body": "Ihre Reservierung bei {company} ist bestätigt. Über diesen persönlichen Link sehen Sie sie ein und können sie später verwalten. Teilen Sie den Link nicht."
+    }
+  }
+}

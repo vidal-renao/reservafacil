@@ -31,7 +31,11 @@ const lines = [
   `NEXT_PUBLIC_SUPABASE_ANON_KEY=${anon}`,
   `SUPABASE_SERVICE_ROLE_KEY=${service}`,
   `SUPABASE_DB_URL=${db}`,
-  'NEXT_PUBLIC_APP_URL=http://localhost:3000',
+  'APP_URL=http://localhost:3000',
+  'EMAIL_PROVIDER=local-smtp',
+  'EMAIL_REAL_ENABLED=false',
+  'SMTP_HOST=127.0.0.1',
+  'SMTP_PORT=54325',
   'SMS_PROVIDER=simulated',
   'SMS_REAL_ENABLED=false',
 ];

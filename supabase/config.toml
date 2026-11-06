@@ -197,9 +197,9 @@ anonymous_users = 30
 # Number of sessions that can be refreshed in a 5 minute interval per IP address.
 token_refresh = 150
 # Number of sign up and sign-in requests that can be made in a 5 minute interval per IP address (excludes anonymous users).
-sign_in_sign_ups = 30
+sign_in_sign_ups = 1000
 # Number of OTP / Magic link verifications that can be made in a 5 minute interval per IP address.
-token_verifications = 30
+token_verifications = 1000
 # Number of Web3 logins that can be made in a 5 minute interval per IP address.
 web3 = 30
 
@@ -236,6 +236,16 @@ otp_expiry = 3600
 # pass = "env(SENDGRID_API_KEY)"
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
+
+# Plantillas propias: el enlace apunta a /auth/confirm de la aplicación con token_hash y type, de modo que funciona
+# desde cualquier dispositivo. Son trilingües (DE/EN/ES) porque GoTrue no elige idioma por usuario de forma fiable.
+[auth.email.template.confirmation]
+subject = "ReservaFácil: E-Mail bestätigen / Confirm email / Confirmar correo"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "ReservaFácil: Passwort zurücksetzen / Reset password / Restablecer contraseña"
+content_path = "./supabase/templates/recovery.html"
 
 # Uncomment to customize email template
 # [auth.email.template.invite]

@@ -1,0 +1,126 @@
+{
+  "common": {
+    "appName": "ReservaFácil",
+    "skipToContent": "Skip to content",
+    "language": "Language",
+    "login": "Log in",
+    "signup": "Create account",
+    "logout": "Log out",
+    "dashboard": "Salon area",
+    "account": "My account",
+    "email": "Email",
+    "password": "Password",
+    "genericError": "That did not work. Please try again."
+  },
+  "home": {
+    "title": "ReservaFácil",
+    "intro": "Online bookings for hair salons. This version includes sign-in and accounts; booking comes next."
+  },
+  "login": {
+    "title": "Log in",
+    "submit": "Log in",
+    "error": "The email or password is not correct.",
+    "forgot": "Forgot your password?",
+    "noAccount": "No account yet?",
+    "linkError": "The link is invalid or has expired. Please request a new one."
+  },
+  "signup": {
+    "title": "Create account",
+    "name": "Name",
+    "passwordHint": "At least 10 characters.",
+    "submit": "Create account",
+    "checkEmail": "If the details are correct, we have sent you an email to confirm your address. Please open the link in it.",
+    "invalid": "Please check your details: a valid email and a password of at least 10 characters."
+  },
+  "forgot": {
+    "title": "Reset password",
+    "submit": "Send link",
+    "sent": "If an account exists for this email, we have sent a link to reset the password."
+  },
+  "reset": {
+    "title": "Set a new password",
+    "newPassword": "New password",
+    "submit": "Save password",
+    "done": "Your password has been changed.",
+    "invalid": "The password must be at least 10 characters long.",
+    "needLink": "Please open the link from the reset email first."
+  },
+  "dashboard": {
+    "title": "Salon area",
+    "noCompany": "Your account does not belong to any salon. No salon data is visible here.",
+    "company": "Salon",
+    "role": "Role",
+    "roleOwner": "Owner",
+    "roleEmployee": "Employee",
+    "team": "Team",
+    "active": "active",
+    "inactive": "deactivated",
+    "deactivate": "Deactivate",
+    "deactivated": "Employee deactivated. Upcoming bookings still open: {count}.",
+    "lastOwner": "The last owner cannot be deactivated.",
+    "invite": "Invite an employee",
+    "inviteEmail": "Employee's email",
+    "inviteSubmit": "Send invitation",
+    "inviteSent": "Invitation sent.",
+    "inviteError": "The invitation could not be sent. Check the email address.",
+    "pendingInvitations": "Pending invitations",
+    "noPending": "No pending invitations.",
+    "expires": "valid until {date}"
+  },
+  "account": {
+    "title": "My account",
+    "greeting": "Signed in as {email}",
+    "bookings": "My bookings",
+    "noBookings": "You have no bookings yet.",
+    "unverified": "Your email address is not confirmed yet. You will see your bookings only after confirming it."
+  },
+  "onboarding": {
+    "title": "Set up your salon",
+    "intro": "You have been invited to set up a salon on ReservaFácil.",
+    "needAccount": "First create an account or log in. Then come back here using the link in the email.",
+    "needVerify": "First confirm your email address using the link in the email.",
+    "companyName": "Salon name",
+    "slug": "Salon address",
+    "slugHint": "Lowercase letters, numbers and hyphens only, 3 to 40 characters.",
+    "submit": "Create salon",
+    "invalidInvitation": "This invitation is invalid, expired or has already been used.",
+    "invalidSlug": "The address is not valid.",
+    "slugTaken": "This address is already taken. Please choose another.",
+    "invalidInput": "Please check the salon name."
+  },
+  "staffInvite": {
+    "title": "Invitation to join as staff",
+    "intro": "You have been invited to join a salon as an employee.",
+    "needAccount": "Log in with the invited email address or create an account with it.",
+    "needVerify": "First confirm your email address using the link in the email.",
+    "displayName": "Your display name",
+    "submit": "Accept invitation",
+    "invalid": "This invitation is invalid, expired or is meant for a different email address."
+  },
+  "booking": {
+    "title": "Your booking",
+    "notFound": "This link is invalid or has expired.",
+    "service": "Service",
+    "employee": "Employee",
+    "when": "Time",
+    "salon": "Salon",
+    "statusLabel": "Status",
+    "phone": "Phone",
+    "status": {
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled",
+      "rescheduled": "Rescheduled"
+    }
+  },
+  "email": {
+    "cta": "Open link",
+    "staffInvite": {
+      "subject": "Invitation to {company}",
+      "body": "You have been invited to work at {company}. The link is valid for 7 days and only works with this email address."
+    },
+    "bookingLink": {
+      "subject": "Your booking at {company}",
+      "body": "Your booking at {company} is confirmed. Use this personal link to view it and manage it later. Do not share the link."
+    }
+  }
+}

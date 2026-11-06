@@ -1,0 +1,27 @@
+import 'server-only';
+import { z } from 'zod';
+
+// Variables de entorno del servidor, validadas una vez. Los valores reales viven en .env.local (ignorado por Git) o en el
+// entorno de despliegue; aquí nunca hay secretos (constitución 5).
+const schema = z.object({
+  NEXT_PUBLIC_SUPABASE_URL: z.url(),
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(20),
+  SUPABASE_SERVICE_ROLE_KEY: z.string().min(20),
+  // Dirección pública de la aplicación. Los enlaces de los correos se construyen SIEMPRE desde aquí, nunca desde la
+  // cabecera Host de la petición.
+  APP_URL: z.url(),
+  EMAIL_PROVIDER: z.enum(['local-smtp']).default('local-smtp'),
+  EMAIL_REAL_ENABLED: z.enum(['true', 'false']).default('false'),
+  SMTP_HOST: z.string().min(1).default('127.0.0.1'),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(54325),
+  EMAIL_FROM: z.string().min(3).default('ReservaFácil <no-reply@reservafacil.local>'),
+});
+
+export type ServerEnv = z.infer<typeof schema>;
+
+let cached: ServerEnv | undefined;
+
+export function getEnv(): ServerEnv {
+  cached ??= schema.parse(process.env);
+  return cached;
+}

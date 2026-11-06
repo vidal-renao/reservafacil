@@ -1,0 +1,4 @@
+ FAIL  |unit| tests/unit/access-lib.test.ts [ tests/unit/access-lib.test.ts ]
+Error: Cannot find module '../../src/lib/email/guard' imported from C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/tests/unit/access-lib.test.ts
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 passed (5)

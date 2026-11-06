@@ -1,0 +1,24 @@
+import { NextResponse, type NextRequest } from 'next/server';
+import { getEnv } from '@/lib/env';
+import { safeNextPath } from '@/lib/safe-redirect';
+import { confirmParamsSchema } from '@/lib/schemas';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
+
+// Destino de los enlaces de los correos de Auth (confirmación de cuenta y recuperación de contraseña). Las plantillas
+// (supabase/templates) apuntan aquí con token_hash y type; así el enlace funciona desde cualquier dispositivo, no solo
+// desde el navegador en el que se pidió. Las redirecciones se construyen sobre APP_URL, nunca sobre la cabecera Host.
+export async function GET(request: NextRequest) {
+  const { APP_URL } = getEnv();
+  const params = request.nextUrl.searchParams;
+  const next = safeNextPath(params.get('next'), '/de/login');
+  const locale = next.split('/')[1] ?? 'de';
+  const failure = NextResponse.redirect(new URL(`/${locale}/login?linkError=1`, APP_URL));
+
+  const parsed = confirmParamsSchema.safeParse({ token_hash: params.get('token_hash'), type: params.get('type') });
+  if (!parsed.success) return failure;
+
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.verifyOtp({ type: parsed.data.type, token_hash: parsed.data.token_hash });
+  if (error) return failure;
+  return NextResponse.redirect(new URL(next, APP_URL));
+}

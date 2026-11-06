@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { NextIntlClientProvider } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { LOCALES, isLocale } from '@/lib/locales';
+import { SiteHeader } from '@/components/site-header';
+import { LOCALES } from '@/lib/locales';
+import { pageLocale } from '@/lib/page';
+import '../globals.css';
 
 export const metadata: Metadata = {
   title: 'ReservaFácil',
@@ -19,13 +23,19 @@ export default async function LocaleLayout({
   children: ReactNode;
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  const locale = await pageLocale(params);
+  const t = await getTranslations({ locale, namespace: 'common' });
 
   return (
     <html lang={locale}>
-      <body style={{ margin: 0, fontFamily: 'system-ui, sans-serif', color: '#111', background: '#fff' }}>
-        {children}
+      <body>
+        <NextIntlClientProvider>
+          <a className="skip-link" href="#main">
+            {t('skipToContent')}
+          </a>
+          <SiteHeader locale={locale} />
+          <main id="main">{children}</main>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
