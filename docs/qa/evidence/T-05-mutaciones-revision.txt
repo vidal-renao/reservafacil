@@ -1,0 +1,35 @@
+Mutaciones de T-05 (funciones de acceso y cuentas): se aplica una, se ejecuta pgTAP (y la concurrencia cuando importa) y se restaura la original.
+
+### D1: aceptar personal con un email nulo vuelve a pasar (is distinct from -> <>)
+pgTAP: FALLA
+
+### D2: se quita el límite de invitaciones pendientes
+pgTAP: FALLA -> A-11: con 20 invitaciones pendientes no se crean más
+
+### D3: se admiten slugs reservados
+pgTAP: FALLA -> A-08: un slug reservado (dashboard) se rechaza; A-08: un slug reservado (login) se rechaza; A-08: el nombre de la plataforma está reservado; un slug duplicado pide otro
+
+### D4: my_bookings devuelve todas las reservas visibles (sin filtro propio)
+pgTAP: FALLA -> pero «mis reservas» (my_bookings) no incluye las de los clientes del salón; una cuenta ve en my_bookings sus reservas vinculadas por email verificado; y una cuenta sin verificar no ve ninguna
+
+### D5: my_bookings ignora el email verificado
+pgTAP: FALLA -> pero «mis reservas» (my_bookings) no incluye las de los clientes del salón; una cuenta ve en my_bookings sus reservas vinculadas por email verificado; y una cuenta sin verificar no ve ninguna
+
+### D6: la baja interpreta cualquier P0001 como último owner
+pgTAP: pasa
+
+### D7: authenticated puede ejecutar my_bookings de otro modo (service_role la ejecuta)
+pgTAP: FALLA -> my_bookings no la ejecutan anon ni service_role
+
+### D8: anon ejecuta my_bookings
+pgTAP: FALLA -> my_bookings no la ejecutan anon ni service_role
+
+## Resumen
+DETECTADA     D1: aceptar personal con un email nulo vuelve a pasar (is distinct from -> <>)
+DETECTADA     D2: se quita el límite de invitaciones pendientes
+DETECTADA     D3: se admiten slugs reservados
+DETECTADA     D4: my_bookings devuelve todas las reservas visibles (sin filtro propio)
+DETECTADA     D5: my_bookings ignora el email verificado
+SOBREVIVE     D6: la baja interpreta cualquier P0001 como último owner
+DETECTADA     D7: authenticated puede ejecutar my_bookings de otro modo (service_role la ejecuta)
+DETECTADA     D8: anon ejecuta my_bookings

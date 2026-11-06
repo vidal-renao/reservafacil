@@ -256,6 +256,10 @@ No bloquea la construcción local, pero sí el despliegue:
 - Elegir proveedor real de SMS y email, con su coste y país.
 - Decidir región y proyecto de Supabase y la región de Vercel. El estándar pide consentimiento explícito si los datos salen de Suiza.
 - Revisión legal de textos de privacidad y consentimiento. Esta especificación no certifica el cumplimiento de la nDSG.
+- Repetir y verificar en el proyecto real de Supabase la configuración de Auth que en local está en `supabase/config.toml` (ADR-0004): confirmación de email activada, longitud mínima de contraseña de 10, límites de correos y de registros **a valores de producción** (los de local están subidos para las pruebas), URLs de redirección permitidas solo para el dominio real, plantillas de correo de `supabase/templates` y proveedor SMTP.
+- Comprobar en el servicio real si la API pública de Auth distingue cuentas existentes (registro, OTP y tiempo de recuperación) y si ejecutar una función sin permiso tumba el servidor, como ocurre por SQL directo en la imagen local.
+- Decidir si la confirmación de cuenta y la recuperación pasan a una página intermedia con botón (los escáneres de enlaces pueden agotar el token), y añadir una CSP completa con nonces.
+- Fijar `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` si hay varias instancias.
 
 ## 9. Fase posterior
 

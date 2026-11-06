@@ -9,7 +9,8 @@ afterAll(() => {
   rmSync(root, { recursive: true, force: true });
 });
 
-const SECRET = 'sb_secret_ABCDEFGHIJKLMNOPQRSTUVWXYZ012345';
+// Se construye en tiempo de ejecución para que el código fuente no contenga nada con forma de clave (lo vigila verify.ps1).
+const SECRET = ['sb', 'secret', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ012345'].join('_');
 
 describe('comprobación de secretos en el build (constitución 5)', () => {
   it('no encuentra nada en un build limpio', () => {

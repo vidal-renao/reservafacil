@@ -1,6 +1,6 @@
 # ADR-0004: Acceso y cuentas
 
-**Estado:** propuesto el 2026-11-06 en T-05, pendiente de confirmación del propietario en las partes marcadas.
+**Estado:** propuesto el 2026-11-06 en T-05, pendiente de confirmación del propietario. Ver la sección «Limitaciones conocidas».
 
 ## Contexto
 
@@ -35,6 +35,12 @@ experiencia y que conviene dejar escritas.
 10. **Correo por SMTP desde el servidor** hasta que T-08 lo pase a una cola. Un servidor que no sea local exige
     `EMAIL_REAL_ENABLED=true`, que solo se configura con autorización del propietario (constitución 9).
 11. **Contraseña de al menos 10 caracteres** (la configuración por defecto era 6).
+12. **Sesión en cookie `httpOnly` y `SameSite=Lax`** (`Secure` cuando `APP_URL` es https). La aplicación no tiene cliente de
+    navegador. Cabeceras de seguridad globales: `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `nosniff`.
+13. **`/auth/confirm` rechaza parámetros duplicados** y solo admite `signup` y `recovery`: sin eso, un atacante que fije el
+    `redirect_to` de la petición a Auth hace llegar a la víctima un correo legítimo con el `token_hash` del atacante primero
+    (fijación de sesión; reproducido y corregido).
+14. **La clave anónima y la URL de Supabase no llegan al navegador**, y `verify.ps1` lo comprueba.
 
 ## Alternativas descartadas
 
@@ -55,3 +61,13 @@ de la especificación.
 
 La interfaz de T-06 y T-07 reutiliza este envoltorio y estas rutas. Cualquier función nueva que llame la aplicación pasa por
 `src/lib/rpc.ts`.
+
+## Limitaciones conocidas
+
+- **La API pública de Auth permite distinguir cuentas existentes** (registro, OTP y tiempo de recuperación). La aplicación no
+  lo expone, y no entrega al navegador la clave anónima ni la URL para consultarla, pero no puede impedir que quien tenga ambas
+  las use. Falta comprobar el servicio real.
+- **Las respuestas de registro y recuperación no son indistinguibles en tiempo** (el camino con cuenta envía un correo). Solo se
+  compara el texto y la URL.
+- **La confirmación de cuenta es un `GET` que consume el token**, vulnerable a los escáneres de enlaces del correo.
+- El proxy no pasa la cookie refrescada a la petición en curso.
