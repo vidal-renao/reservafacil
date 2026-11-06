@@ -99,8 +99,12 @@ if ($hasDbTests) {
 # Integracion: falla (no se omite) si Supabase local no responde.
 if (Test-NpmScript 'test:integration' 'test:integration') { Invoke-Stage 'test:integration' 'npm' @('run', 'test:integration', '--silent') }
 
-if ($Fast) { Add-Result 'test:e2e' 'SKIP' '-Fast' }
-elseif (Test-NpmScript 'test:e2e' 'test:e2e') { Invoke-Stage 'test:e2e' 'npm' @('run', 'test:e2e', '--silent') }
+if ($Fast) { Add-Result 'test:e2e' 'SKIP' '-Fast'; Add-Result 'build-secrets' 'SKIP' '-Fast' }
+elseif (Test-NpmScript 'test:e2e' 'test:e2e') {
+    Invoke-Stage 'test:e2e' 'npm' @('run', 'test:e2e', '--silent')
+    # Constitucion 5: ningun secreto de .env.local en el codigo que llega al navegador (el build lo hacen los E2E).
+    Invoke-Stage 'build-secrets' 'node' @('scripts/check-build-secrets.ts')
+}
 
 # --- resumen ---------------------------------------------------------------
 Write-Host "`n== Resumen" -ForegroundColor Cyan
