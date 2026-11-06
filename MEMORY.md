@@ -12,6 +12,8 @@
 - **Verified (T-01):** `scripts/verify.ps1 -CI` completo en verde, exit 0, ocho etapas PASS. Evidencia en `docs/qa/T-01.md`.
 - **Implemented:** harness en la rama `task/T-01-harness`. Ramas apiladas, ninguna fusionada con `main`: main → spec/001-aprobacion → plan/001-fase2 → task/T-01-harness.
 - **Implemented (T-02):** esquema base y RLS en la rama `task/T-02-esquema-rls`, 142 pruebas pgTAP. Revisión independiente hecha (otro agente de la misma sesión): S-01, S-02, S-03, S-05 y S-06 resueltos. Evidencia en `docs/qa/T-02.md`.
+- **Implemented (T-03):** núcleo de reservas en la rama `task/T-03-nucleo-reservas`: 410 pruebas pgTAP, 14 de integración (12 de concurrencia real), 24 mutaciones detectadas, revisión independiente aplicada. Detalle y decisiones por confirmar en `docs/qa/T-03.md`.
+- **Unknown (importante antes de la puerta 3):** el PostgreSQL local se cae con un segfault al ejecutar una función sin EXECUTE; hay que comprobar si ocurre también en la nube.
 - **Decisión:** la baja de un empleado es `memberships.active`; T-05/T-06 cambiarán también `employees.active` en la misma función.
 - **Decisión (ADR-0003):** Next.js 16.4.5 aceptado por el propietario. Sin verificar: posible cambio de middleware/proxy en T-05 y T-09.
 - **Verified:** revisión independiente de T-01 (otro agente de la misma sesión); R-01, R-02, R-04 y R-05 corregidos. R-06 y R-08 aplazados.
