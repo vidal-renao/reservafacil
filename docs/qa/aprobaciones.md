@@ -43,6 +43,16 @@ Reglas: una sola sesión commitea a la vez; cada commit lleva solo los archivos 
 4. **Cada tarea siguiente** repite el ciclo: rama, TDD, verify limpio, revisión independiente, `docs/qa/T-XX.md`, aprobación.
 5. **Merge a `main`:** no se hace hasta la puerta 3 y con tu orden expresa. Si se hace, será en el orden de la pila: spec, plan, T-01 a T-10.
 
+## T-07: aprobación condicionada (2026-11-07)
+
+El propietario escribe «aprobado» sobre T-07 cuando la tarea todavía no estaba cerrada: sin `docs/qa/T-07.md` y con `verify.ps1 -CI` aún en ejecución. Se registra como **aprobación condicionada**: T-07 pasa a aprobada solo cuando se cumplan las tres condiciones siguientes, sin nueva petición:
+
+1. `verify.ps1 -CI` completo desde estado limpio, con todas las etapas PASS y salida 0.
+2. `docs/qa/T-07.md` escrito, con los hallazgos de la revisión independiente y lo que queda Pending.
+3. Commit final de T-07 hecho por la sesión que lo implementa.
+
+Mientras tanto **no se abre T-08**. Si alguna condición falla, T-07 vuelve a estar sin aprobar y se informa.
+
 ## Sin aprobar todavía
 
 - T-07 está en curso y no ha tenido revisión independiente.
