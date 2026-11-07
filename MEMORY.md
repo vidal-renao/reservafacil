@@ -1,6 +1,6 @@
 # MEMORY.md — ReservaFácil
 
-**Puerta actual:** 3 aún no alcanzada. Puerta 2 aprobada el 2026-11-06; construcción en curso (actualizado el 2026-11-07). T-01 a T-06 implementadas y con revisión independiente; **T-07 en curso**. T-01 a T-06 **aprobadas por el propietario el 2026-11-07**, con condiciones: ver `docs/qa/aprobaciones.md`.
+**Puerta actual:** 3 aún no alcanzada. Puerta 2 aprobada el 2026-11-06; construcción en curso (actualizado el 2026-11-07). T-01 a T-07 implementadas y con revisión independiente; **T-07 implementada, pendiente de aprobación**. T-01 a T-06 **aprobadas por el propietario el 2026-11-07**, con condiciones: ver `docs/qa/aprobaciones.md`.
 
 ## Estado
 
