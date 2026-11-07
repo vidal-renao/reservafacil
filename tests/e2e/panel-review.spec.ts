@@ -60,7 +60,8 @@ test('REQ-016: un empleado cancela con éxito su propia reserva', async ({ brows
   const staffPage = await (await browser.newContext()).newPage();
   await login(staffPage, staff.email, PASSWORD);
   await staffPage.goto('/de/dashboard/calendar?view=upcoming');
-  await list(staffPage).getByRole('button', { name: 'Stornieren' }).click();
+  await list(staffPage).getByRole('link', { name: 'Stornieren' }).click();
+  await staffPage.getByRole('button', { name: 'Ja, stornieren' }).click();
   await expect(staffPage.locator('main').getByRole('status')).toContainText('Clienta de Berta');
   const rows = await sql<{ status: string; cancelled_by_ref: string | null }[]>`select status, cancelled_by_ref from public.bookings where id = ${bookingId}`;
   expect(rows[0]?.status).toBe('cancelled');
@@ -80,9 +81,11 @@ test('A-08: una reserva ya empezada no ofrece reasignar, y cancelar una ya cance
   await expect(page.getByRole('button', { name: 'Neu zuweisen' })).toHaveCount(0);
 
   // Otra pestaña cancela mientras esta sigue mostrando la reserva: el segundo intento ya no es una cancelación nueva.
-  const cancelButton = list(page).getByRole('button', { name: 'Stornieren' });
+  await list(page).getByRole('link', { name: 'Stornieren' }).click();
+  const confirm = page.getByRole('button', { name: 'Ja, stornieren' });
+  await expect(confirm).toBeVisible();
   await sql`update public.bookings set status = 'rescheduled' where id = ${bookingId}`;
-  await cancelButton.click();
+  await confirm.click();
   await expect(page.locator('main').getByRole('alert')).toContainText('kann nicht mehr geändert werden');
 });
 

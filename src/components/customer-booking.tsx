@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
-import { cancelCustomerAction, changeCustomerAction, type CustomerCtx } from '@/app/[locale]/public-actions';
+import { cancelCustomerAction, changeCustomerAction, withdrawSmsConsentAction, type CustomerCtx } from '@/app/[locale]/public-actions';
 import { SlotPicker } from '@/components/slot-picker';
 import { SubmitButton } from '@/components/submit-button';
 import { Link, redirect } from '@/i18n/navigation';
@@ -32,14 +32,14 @@ async function load(locale: Locale, ctx: CustomerCtx) {
     bookingId = parsed.success ? parsed.data : null;
   }
   const result = await serviceRpc().getCustomerBooking(token, userId, bookingId);
-  return { token, userId, bookingId, booking: result.ok ? (result.booking ?? null) : null };
+  return { token, userId, bookingId, booking: result.ok ? (result.booking ?? null) : null, sms: result.ok ? (result.sms ?? null) : null };
 }
 
 const basePath = (ctx: CustomerCtx): string => (ctx.kind === 'token' ? `/booking/${ctx.token}` : `/account/${ctx.bookingId}`);
 
 export async function CustomerBookingView({ locale, ctx, query }: { locale: Locale; ctx: CustomerCtx; query: Awaited<SearchParams> }) {
   const t = await getTranslations({ locale, namespace: 'booking' });
-  const { booking } = await load(locale, ctx);
+  const { booking, sms } = await load(locale, ctx);
   if (!booking) {
     return (
       <>
@@ -76,6 +76,11 @@ export async function CustomerBookingView({ locale, ctx, query }: { locale: Loca
       {first(query.unchanged) && booking.status === 'confirmed' ? (
         <p role="status" className="notice ok">
           {t('unchanged')}
+        </p>
+      ) : null}
+      {first(query.smsWithdrawn) ? (
+        <p role="status" className="notice ok">
+          {t('smsWithdrawn')}
         </p>
       ) : null}
       {first(query.cancelled) && booking.status === 'cancelled' ? (
@@ -119,6 +124,17 @@ export async function CustomerBookingView({ locale, ctx, query }: { locale: Loca
       </dl>
 
       {booking.status === 'cancelled' ? <p>{t('cancelledNote')}</p> : null}
+
+      {sms?.has_phone && booking.status === 'confirmed' ? (
+        sms.consent ? (
+          <form action={withdrawSmsConsentAction.bind(null, locale, ctx)}>
+            <p>{t('smsOn')}</p>
+            <SubmitButton>{t('smsWithdraw')}</SubmitButton>
+          </form>
+        ) : (
+          <p>{t('smsOff')}</p>
+        )
+      ) : null}
 
       {active && !changeable && error !== 'tooLate' ? <p className="notice">{phone ? t('tooLate', { phone }) : t('tooLateNoPhone')}</p> : null}
 

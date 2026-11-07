@@ -238,7 +238,6 @@
       "inactive": "(deaktiviert)",
       "customer": "Kunde",
       "noEmployee": "Für Ihr Konto gibt es keine Mitarbeiterkarte.",
-      "cancelled": "Reservierung von {name} storniert. Eine automatische Benachrichtigung folgt in einer späteren Version: Bitte informieren Sie den Kunden selbst.",
       "contact": "Kontakt: {contact}",
       "noContact": "Keine Kontaktdaten vorhanden.",
       "booked": "Reservierung angelegt.",
@@ -248,7 +247,16 @@
       "cannotReassign": "Der Mitarbeiter kann diese Reservierung nicht übernehmen.",
       "viewBookings": "Reservierungen ansehen",
       "truncated": "Es gibt mehr als {count} Reservierungen in diesem Zeitraum; angezeigt werden die ersten {count}. Bitte Zeitraum oder Mitarbeiter eingrenzen.",
-      "notModifiable": "Diese Reservierung kann nicht mehr geändert werden (bereits storniert, verschoben oder begonnen)."
+      "notModifiable": "Diese Reservierung kann nicht mehr geändert werden (bereits storniert, verschoben oder begonnen).",
+      "cancelledNotified": "Reservierung von {name} storniert. Der Kunde wird benachrichtigt: {channels}.",
+      "cancelledNobody": "Reservierung von {name} storniert. Der Kunde hat weder E-Mail noch SMS-Zustimmung: Bitte informieren Sie ihn persönlich.",
+      "confirmCancel": "Reservierung von {name} ({when}) wirklich stornieren? Das lässt sich nicht rückgängig machen; der Kunde wird benachrichtigt.",
+      "confirmYes": "Ja, stornieren",
+      "confirmNo": "Nein, zurück",
+      "confirmReassign": "Reservierung von {name} ({when}) an {employee} übergeben? Der Kunde wird über die Änderung informiert.",
+      "confirmReassignYes": "Ja, neu zuweisen",
+      "channelEmail": "E-Mail",
+      "channelSms": "SMS"
     },
     "newBooking": {
       "title": "Neue Reservierung",

@@ -149,7 +149,7 @@ test('REQ-010: la vista semanal respeta los días de Zúrich, también en la sem
   await expect(list(page).getByText('Lunes madrugada')).toHaveCount(0);
 });
 
-test('REQ-016: el owner cancela una reserva sin límite de tiempo, queda registrado quién y se avisa de informar al cliente', async ({ browser }) => {
+test('REQ-016: el owner cancela una reserva con confirmación y sin límite de tiempo, queda registrado quién y se avisa al cliente por sus canales', async ({ browser }) => {
   const { page, company, ownerEmployeeId, serviceId } = await salon(browser);
   const customerId = await addCustomer(company.id, 'Clienta Cancelada', 'cancelada@test.local');
   const soon = new Date(Date.now() + 60 * 60_000); // dentro de una hora: el límite de 12 h es del cliente, no del salón
@@ -157,9 +157,14 @@ test('REQ-016: el owner cancela una reserva sin límite de tiempo, queda registr
   const bookingId = await addBooking(company.id, { customerId, employeeId: ownerEmployeeId, serviceId, start, end: new Date(new Date(start).getTime() + 30 * 60_000).toISOString() });
 
   await page.goto('/de/dashboard/calendar?view=upcoming');
-  await list(page).getByRole('button', { name: 'Stornieren' }).click();
+  await list(page).getByRole('link', { name: 'Stornieren' }).click();
+  // Paso de confirmación: nada se cancela hasta confirmar.
+  await expect(page.locator('main').getByRole('alert')).toContainText('wirklich stornieren');
+  expect((await sql<{ status: string }[]>`select status from public.bookings where id = ${bookingId}`)[0]?.status).toBe('confirmed');
+  await page.getByRole('button', { name: 'Ja, stornieren' }).click();
   await expect(page.locator('main').getByRole('status')).toContainText('Clienta Cancelada');
-  await expect(page.locator('main').getByRole('status')).toContainText('informieren');
+  await expect(page.locator('main').getByRole('status')).toContainText('benachrichtigt');
+  await expect(page.locator('main').getByRole('status')).toContainText('E-Mail');
   const rows = await sql<{ status: string; cancelled_by_ref: string | null; cancelled_at: string | null }[]>`
     select status, cancelled_by_ref, cancelled_at from public.bookings where id = ${bookingId}`;
   expect(rows[0]?.status).toBe('cancelled');
@@ -181,12 +186,17 @@ test('REQ-016: un empleado no cancela la reserva de otro aunque fuerce el identi
   const staffPage = await (await browser.newContext()).newPage();
   await login(staffPage, staff.email, PASSWORD);
   await staffPage.goto('/de/dashboard/calendar?view=upcoming');
-  const form = list(staffPage).locator('form', { has: staffPage.getByRole('button', { name: 'Stornieren' }) });
+  // Pedir la confirmación de una reserva ajena no abre nada.
+  await staffPage.goto(`/de/dashboard/calendar?view=upcoming&confirmCancel=${foreign}`);
+  await expect(staffPage.getByRole('button', { name: 'Ja, stornieren' })).toHaveCount(0);
+  // Con la confirmación de una propia, forzar el identificador de la ajena en el formulario: no cambia nada.
+  await staffPage.getByRole('link', { name: 'Stornieren' }).click();
+  const form = staffPage.locator('main form', { has: staffPage.getByRole('button', { name: 'Ja, stornieren' }) });
   await form.evaluate((el, id) => {
     const input = el.querySelector('input[name="bookingId"]');
     if (input instanceof HTMLInputElement) input.value = id;
   }, foreign);
-  await form.getByRole('button', { name: 'Stornieren' }).click();
+  await form.getByRole('button', { name: 'Ja, stornieren' }).click();
   await expect(staffPage.locator('main').getByRole('alert')).toContainText('Nicht gefunden');
   const rows = await sql<{ id: string; status: string }[]>`select id, status from public.bookings where id in (${foreign}, ${ownBooking})`;
   expect(rows.every((r) => r.status === 'confirmed')).toBe(true);
@@ -336,6 +346,9 @@ test('REQ-030: las reservas futuras de un empleado dado de baja se reasignan o s
   // Reasignar la libre a la dueña.
   await item('Clienta Libre').getByLabel('Neuer Mitarbeiter').selectOption({ label: 'Owner' });
   await item('Clienta Libre').getByRole('button', { name: 'Neu zuweisen' }).click();
+  await expect(page.locator('main').getByRole('alert')).toContainText('übergeben');
+  expect((await sql<{ status: string }[]>`select status from public.bookings where id = ${free}`)[0]?.status).toBe('confirmed'); // aún sin confirmar
+  await page.getByRole('button', { name: 'Ja, neu zuweisen' }).click();
   await expect(page.locator('main').getByRole('status')).toContainText('Neu zugewiesen');
   const moved = await sql<{ employee_id: string; status: string }[]>`select employee_id, status from public.bookings where rescheduled_from_id = ${free}`;
   expect(moved).toEqual([{ employee_id: ownerEmployeeId, status: 'confirmed' }]);
@@ -345,12 +358,14 @@ test('REQ-030: las reservas futuras de un empleado dado de baja se reasignan o s
   await page.goto(`/de/dashboard/calendar?view=upcoming&employee=${gone.employeeId}`);
   await item('Clienta Ocupada').getByLabel('Neuer Mitarbeiter').selectOption({ label: 'Owner' });
   await item('Clienta Ocupada').getByRole('button', { name: 'Neu zuweisen' }).click();
+  await page.getByRole('button', { name: 'Ja, neu zuweisen' }).click();
   await expect(page.locator('main').getByRole('alert')).toContainText('schon eine Reservierung');
   expect((await sql<{ employee_id: string }[]>`select employee_id from public.bookings where id = ${busy}`)[0]?.employee_id).toBe(gone.employeeId);
 
   // Cancelar las demás.
   await page.goto(`/de/dashboard/calendar?view=upcoming&employee=${gone.employeeId}`);
-  await item('Clienta Cancelar').getByRole('button', { name: 'Stornieren' }).click();
+  await item('Clienta Cancelar').getByRole('link', { name: 'Stornieren' }).click();
+  await page.getByRole('button', { name: 'Ja, stornieren' }).click();
   await expect(page.locator('main').getByRole('status')).toContainText('Clienta Cancelar');
   expect((await sql<{ status: string }[]>`select status from public.bookings where id = ${cancel}`)[0]?.status).toBe('cancelled');
 });

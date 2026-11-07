@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
 import { cancelBookingAction, reassignBookingAction } from '@/app/[locale]/dashboard/actions';
 import { Flash } from '@/components/flash';
+import { SubmitButton } from '@/components/submit-button';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/lib/locales';
 import { requireMembership } from '@/lib/membership';
@@ -18,7 +19,7 @@ const bookingRow = z.object({
 });
 const employeeRow = z.object({ id: z.uuid(), display_name: z.string(), active: z.boolean() });
 const serviceRow = z.object({ id: z.uuid(), name: z.string() });
-const customerRow = z.object({ id: z.uuid(), name: z.string(), email: z.string().nullable(), phone: z.string().nullable() });
+const customerRow = z.object({ id: z.uuid(), name: z.string(), email: z.string().nullable(), phone: z.string().nullable(), sms_consent: z.boolean() });
 const assignmentRow = z.object({ employee_id: z.uuid(), service_id: z.uuid() });
 
 type View = 'day' | 'week' | 'upcoming';
@@ -123,7 +124,7 @@ export default async function CalendarPage({ params, searchParams }: { params: P
   let customersFailed = false;
   // En trozos: la lista de identificadores va en la dirección de la petición y una lista larga la superaría.
   for (let i = 0; i < customerIds.length; i += 100) {
-    const { data, error } = await m.supabase.from('customers').select('id, name, email, phone').in('id', customerIds.slice(i, i + 100));
+    const { data, error } = await m.supabase.from('customers').select('id, name, email, phone, sms_consent').in('id', customerIds.slice(i, i + 100));
     if (error) customersFailed = true;
     for (const customer of z.array(customerRow).catch([]).parse(data)) customers.set(customer.id, customer);
   }
@@ -142,17 +143,19 @@ export default async function CalendarPage({ params, searchParams }: { params: P
   }
 
   // Aviso tras cancelar: el nombre y el contacto se leen de la base de datos, no de la dirección.
-  let cancelledNotice: { name: string; contact: string } | null = null;
+  let cancelledNotice: { name: string; contact: string; channels: string[] } | null = null;
   const cancelledId = z.uuid().safeParse(first(query.cancelled));
   if (cancelledId.success) {
     const { data: cancelled } = await m.supabase.from('bookings').select('customer_id').eq('id', cancelledId.data).eq('status', 'cancelled').maybeSingle();
     const parsed = z.object({ customer_id: z.uuid() }).safeParse(cancelled);
     if (parsed.success) {
-      const { data } = await m.supabase.from('customers').select('id, name, email, phone').eq('id', parsed.data.customer_id).maybeSingle();
+      const { data } = await m.supabase.from('customers').select('id, name, email, phone, sms_consent').eq('id', parsed.data.customer_id).maybeSingle();
       const customer = customerRow.safeParse(data);
       if (customer.success) {
         const contact = [customer.data.phone, customer.data.email].filter(Boolean).join(' · ');
-        cancelledNotice = { name: customer.data.name, contact };
+        // Los mismos canales que usa la cola de avisos: email si lo hay; SMS solo con teléfono Y consentimiento (REQ-016).
+        const channels = [...(customer.data.email ? [t('calendar.channelEmail')] : []), ...(customer.data.phone && customer.data.sms_consent ? [t('calendar.channelSms')] : [])];
+        cancelledNotice = { name: customer.data.name, contact, channels };
       }
     }
   }
@@ -178,6 +181,18 @@ export default async function CalendarPage({ params, searchParams }: { params: P
   );
 
   const reassign = first(query.reassign);
+
+  // Pasos de confirmación (cancelar y reasignar no se deshacen y avisan al cliente): se piden por GET y solo para reservas que
+  // esta pantalla muestra; un identificador ajeno o manipulado no abre nada.
+  const confirmCancelId = z.uuid().safeParse(first(query.confirmCancel));
+  const confirmCancel = confirmCancelId.success ? bookings.find((b) => b.id === confirmCancelId.data) : undefined;
+  const confirmReassignId = z.uuid().safeParse(first(query.confirmReassign));
+  const confirmReassignTo = z.uuid().safeParse(first(query.to));
+  const confirmReassign = m.isOwner && confirmReassignId.success && confirmReassignTo.success ? bookings.find((b) => b.id === confirmReassignId.data) : undefined;
+  const reassignTarget =
+    confirmReassign && confirmReassignTo.success
+      ? employees.find((e) => e.active && e.id === confirmReassignTo.data && e.id !== confirmReassign.employee_id && canServe.get(confirmReassign.service_id)?.has(e.id))
+      : undefined;
   const rangeLabel = view === 'week' ? `${dayHeading(mondayOf(date), locale)} – ${dayHeading(addDays(mondayOf(date), 6), locale)}` : view === 'day' ? dayHeading(date, locale) : '';
 
   return (
@@ -216,9 +231,39 @@ export default async function CalendarPage({ params, searchParams }: { params: P
       ) : null}
       {cancelledNotice ? (
         <p role="status" className="notice ok">
-          {t('calendar.cancelled', { name: cancelledNotice.name })}{' '}
-          {cancelledNotice.contact ? t('calendar.contact', { contact: cancelledNotice.contact }) : t('calendar.noContact')}
+          {cancelledNotice.channels.length > 0
+            ? t('calendar.cancelledNotified', { name: cancelledNotice.name, channels: cancelledNotice.channels.join(' + ') })
+            : t('calendar.cancelledNobody', { name: cancelledNotice.name })}{' '}
+          {cancelledNotice.channels.length === 0 ? (cancelledNotice.contact ? t('calendar.contact', { contact: cancelledNotice.contact }) : t('calendar.noContact')) : null}
         </p>
+      ) : null}
+
+      {confirmCancel ? (
+        <form action={cancelBookingAction.bind(null, locale)}>
+          <input type="hidden" name="bookingId" value={confirmCancel.id} />
+          {hidden}
+          <p role="alert" className="notice error">
+            {t('calendar.confirmCancel', { name: customers.get(confirmCancel.customer_id)?.name ?? t('calendar.customer'), when: `${clock(confirmCancel.range.start)}–${clock(confirmCancel.range.end)}` })}
+          </p>
+          <SubmitButton>{t('calendar.confirmYes')}</SubmitButton>
+          <Link href={link({})}>{t('calendar.confirmNo')}</Link>
+        </form>
+      ) : null}
+      {confirmReassign && reassignTarget ? (
+        <form action={reassignBookingAction.bind(null, locale)}>
+          <input type="hidden" name="bookingId" value={confirmReassign.id} />
+          <input type="hidden" name="newEmployeeId" value={reassignTarget.id} />
+          {hidden}
+          <p role="alert" className="notice error">
+            {t('calendar.confirmReassign', {
+              name: customers.get(confirmReassign.customer_id)?.name ?? t('calendar.customer'),
+              when: `${clock(confirmReassign.range.start)}–${clock(confirmReassign.range.end)}`,
+              employee: reassignTarget.display_name,
+            })}
+          </p>
+          <SubmitButton>{t('calendar.confirmReassignYes')}</SubmitButton>
+          <Link href={link({})}>{t('calendar.confirmNo')}</Link>
+        </form>
       ) : null}
 
       <nav aria-label={t('calendar.views')} className="subnav">
@@ -279,20 +324,18 @@ export default async function CalendarPage({ params, searchParams }: { params: P
                   <strong>{label}</strong> · {services.get(booking.service_id) ?? ''} · {employeeName.get(booking.employee_id) ?? ''} · {customer?.name ?? t('calendar.customer')}
                 </p>
                 {customer && (customer.phone || customer.email) ? <p className="hint">{[customer.phone, customer.email].filter(Boolean).join(' · ')}</p> : null}
-                <form action={cancelBookingAction.bind(null, locale)}>
-                  <input type="hidden" name="bookingId" value={booking.id} />
-                  {hidden}
-                  <button type="submit" className="secondary" aria-label={`${t('calendar.cancel')} ${label}`}>
+                <p>
+                  <Link href={link({ confirmCancel: booking.id })} className="button secondary" aria-label={`${t('calendar.cancel')} ${label}`}>
                     {t('calendar.cancel')}
-                  </button>
-                </form>
+                  </Link>
+                </p>
                 {m.isOwner && others.length > 0 && booking.range.start.getTime() > Date.now() ? (
-                  <form action={reassignBookingAction.bind(null, locale)}>
-                    <input type="hidden" name="bookingId" value={booking.id} />
+                  <form method="get" action={`/${locale}/dashboard/calendar`}>
+                    <input type="hidden" name="confirmReassign" value={booking.id} />
                     {hidden}
                     <label>
                       {t('calendar.reassignTo')}
-                      <select name="newEmployeeId">
+                      <select name="to">
                         {others.map((employee) => (
                           <option key={employee.id} value={employee.id}>
                             {employee.display_name}

@@ -238,7 +238,6 @@
       "inactive": "(deactivated)",
       "customer": "Customer",
       "noEmployee": "There is no staff record for your account.",
-      "cancelled": "Booking of {name} cancelled. Automatic notification comes in a later version: please inform the customer yourself.",
       "contact": "Contact: {contact}",
       "noContact": "No contact details on file.",
       "booked": "Booking created.",
@@ -248,7 +247,16 @@
       "cannotReassign": "The staff member cannot take over this booking.",
       "viewBookings": "View bookings",
       "truncated": "There are more than {count} bookings in this period; the first {count} are shown. Please narrow the period or staff member.",
-      "notModifiable": "This booking can no longer be changed (already cancelled, moved or started)."
+      "notModifiable": "This booking can no longer be changed (already cancelled, moved or started).",
+      "cancelledNotified": "Booking of {name} cancelled. The customer is being notified: {channels}.",
+      "cancelledNobody": "Booking of {name} cancelled. The customer has neither an email nor SMS consent: please inform them in person.",
+      "confirmCancel": "Really cancel the booking of {name} ({when})? This cannot be undone; the customer is notified.",
+      "confirmYes": "Yes, cancel",
+      "confirmNo": "No, go back",
+      "confirmReassign": "Hand the booking of {name} ({when}) over to {employee}? The customer is informed of the change.",
+      "confirmReassignYes": "Yes, reassign",
+      "channelEmail": "email",
+      "channelSms": "SMS"
     },
     "newBooking": {
       "title": "New booking",

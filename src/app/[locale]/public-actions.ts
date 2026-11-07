@@ -106,6 +106,17 @@ export async function cancelCustomerAction(locale: Locale, ctx: CustomerCtx): Pr
   return go(base, { error: 'notFound' });
 }
 
+// --- Retirar el consentimiento de SMS (REQ-021) ----------------------------------------------------------------------------
+
+export async function withdrawSmsConsentAction(locale: Locale, ctx: CustomerCtx): Promise<void> {
+  const go = goer(locale);
+  const base = basePath(ctx);
+  const who = await identity(locale, ctx, go);
+  const result = await serviceRpc().withdrawSmsConsent(who.token, who.userId, who.bookingId);
+  if (!result.ok) return go(base, { error: 'notFound' });
+  return go(base, { smsWithdrawn: '1' });
+}
+
 // --- Modificar la fecha (REQ-033) ----------------------------------------------------------------------------------------
 
 export async function changeCustomerAction(locale: Locale, ctx: CustomerCtx, form: FormData): Promise<void> {

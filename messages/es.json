@@ -238,7 +238,6 @@
       "inactive": "(de baja)",
       "customer": "Cliente",
       "noEmployee": "Tu cuenta no tiene ficha de empleado.",
-      "cancelled": "Reserva de {name} cancelada. El aviso automático llegará en una versión posterior: informa tú al cliente.",
       "contact": "Contacto: {contact}",
       "noContact": "Sin datos de contacto.",
       "booked": "Reserva creada.",
@@ -248,7 +247,16 @@
       "cannotReassign": "El empleado no puede asumir esta reserva.",
       "viewBookings": "Ver reservas",
       "truncated": "Hay más de {count} reservas en este periodo; se muestran las primeras {count}. Acota el periodo o el empleado.",
-      "notModifiable": "Esta reserva ya no se puede cambiar (cancelada, movida o ya empezada)."
+      "notModifiable": "Esta reserva ya no se puede cambiar (cancelada, movida o ya empezada).",
+      "cancelledNotified": "Reserva de {name} cancelada. Se avisa al cliente: {channels}.",
+      "cancelledNobody": "Reserva de {name} cancelada. El cliente no tiene email ni consentimiento de SMS: avísale en persona.",
+      "confirmCancel": "¿Cancelar de verdad la reserva de {name} ({when})? No se puede deshacer; se avisa al cliente.",
+      "confirmYes": "Sí, cancelar",
+      "confirmNo": "No, volver",
+      "confirmReassign": "¿Pasar la reserva de {name} ({when}) a {employee}? Se informa al cliente del cambio.",
+      "confirmReassignYes": "Sí, reasignar",
+      "channelEmail": "correo",
+      "channelSms": "SMS"
     },
     "newBooking": {
       "title": "Nueva reserva",
