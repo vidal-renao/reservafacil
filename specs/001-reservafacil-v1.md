@@ -260,6 +260,8 @@ No bloquea la construcción local, pero sí el despliegue:
 - Comprobar en el servicio real si la API pública de Auth distingue cuentas existentes (registro, OTP y tiempo de recuperación) y si ejecutar una función sin permiso tumba el servidor, como ocurre por SQL directo en la imagen local.
 - Decidir si la confirmación de cuenta y la recuperación pasan a una página intermedia con botón (los escáneres de enlaces pueden agotar el token), y añadir una CSP completa con nonces.
 - Fijar `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` si hay varias instancias.
+- Elegir el despliegue y su proxy de confianza y fijar `TRUSTED_PROXY_HOPS`: sin eso el límite por IP (REQ-028) no protege y todas las peticiones sin cabecera comparten un cupo (ADR-0006).
+- Enviar el enlace de la reserva por email (REQ-005, REQ-020) llega con T-08; hasta entonces un invitado que pierde la página de confirmación debe llamar al salón.
 - Ampliar la lista de slugs reservados con las rutas nuevas (por ejemplo `offline`, `manifest`) antes de publicar la PWA (T-09).
 - Decidir si cancelar y reasignar piden confirmación (hoy son un clic) y comprobar con datos reales el recorte a 500 reservas del calendario.
 

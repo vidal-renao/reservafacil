@@ -1,0 +1,223 @@
+
+== hygiene
+[PASS] hygiene 
+
+== lint
+[PASS] lint 
+
+== typecheck
+[PASS] typecheck 
+
+== test:unit
+
+ RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+
+
+ Test Files  9 passed (9)
+      Tests  179 passed (179)
+   Start at  10:19:14
+   Duration  1.61s (import 38%, transform 32%, tests 27%, worker 3%)
+
+[PASS] test:unit 
+
+== db migrate
+Connecting to local database...
+Local database is up to date.
+A new version of Supabase CLI is available: v3.0.0 (currently installed v2.95.4)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+[PASS] db migrate 
+
+== db lint
+Connecting to local database...
+Linting schema: extensions
+Linting schema: private
+Linting schema: public
+
+No schema errors found
+A new version of Supabase CLI is available: v3.0.0 (currently installed v2.95.4)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+[PASS] db lint 
+
+== db test (pgTAP)
+Connecting to local database...
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql ......... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/01_schema_constraints.test.sql .. ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/02_rls_two_companies.test.sql ... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/03_bookings_schema.test.sql ..... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/04_audit_log.test.sql ........... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/05_slot_rules.test.sql .......... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/06_booking_public.test.sql ...... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/07_booking_changes.test.sql ..... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/08_bookings_rls.test.sql ........ ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/09_booking_guards.test.sql ...... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/10_normalization.test.sql ....... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/11_availability.test.sql ........ ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/12_company_onboarding.test.sql .. ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/13_staff_invitations.test.sql ... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/14_account_linking.test.sql ..... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/15_panel_salon.test.sql ......... ok
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/16_public_flow.test.sql ......... ok
+All tests successful.
+Files=17, Tests=686,  4 wallclock secs ( 0.20 usr  0.08 sys +  0.33 cusr  0.23 csys =  0.84 CPU)
+Result: PASS
+A new version of Supabase CLI is available: v3.0.0 (currently installed v2.95.4)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+[PASS] db test (pgTAP) 
+
+== test:integration
+
+ RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+
+
+ Test Files  7 passed (7)
+      Tests  31 passed (31)
+   Start at  10:19:28
+   Duration  16.00s (tests 93%, import 5%, transform 1%, worker 1%, setup 1%)
+
+[PASS] test:integration 
+
+== test:e2e
+
+Running 114 tests using 1 worker
+
+  ok   1 [chromium] › tests\e2e\access.spec.ts:12:1 › un cliente con cuenta inicia sesión y ve su cuenta (1.8s)
+  ok   2 [chromium] › tests\e2e\access.spec.ts:21:1 › REQ-003: contraseña incorrecta y email inexistente dan exactamente el mismo error (1.3s)
+  ok   3 [chromium] › tests\e2e\access.spec.ts:37:1 › REQ-003: un usuario sin empresa ve un aviso y ningún dato en el panel del salón (2.6s)
+  ok   4 [chromium] › tests\e2e\access.spec.ts:46:1 › REQ-003: el panel del salón exige sesión y devuelve al panel tras iniciarla (2.1s)
+  ok   5 [chromium] › tests\e2e\access.spec.ts:59:1 › el parámetro next no permite redirigir fuera de la aplicación (1.8s)
+  ok   6 [chromium] › tests\e2e\access.spec.ts:69:1 › REQ-031: registro, verificación por email, inicio de sesión y cierre de sesión (3.3s)
+  ok   7 [chromium] › tests\e2e\access.spec.ts:98:1 › REQ-031: registrar un email que ya existe da la misma respuesta y no revela la cuenta (1.5s)
+  ok   8 [chromium] › tests\e2e\access.spec.ts:114:1 › el registro rechaza una contraseña corta con un aviso, sin crear la cuenta (621ms)
+  ok   9 [chromium] › tests\e2e\access.spec.ts:128:1 › REQ-031: recuperar la contraseña (misma respuesta exista o no la cuenta) y entrar con la nueva (4.4s)
+  ok  10 [chromium] › tests\e2e\access.spec.ts:159:1 › no se envía ningún correo al pedir recuperar una cuenta que no existe (2.2s)
+  ok  11 [chromium] › tests\e2e\access.spec.ts:170:1 › un enlace de confirmación manipulado o caducado lleva al login con un aviso (616ms)
+  ok  12 [chromium] › tests\e2e\access.spec.ts:176:1 › la ruta de confirmación no redirige fuera de la aplicación (727ms)
+  ok  13 [chromium] › tests\e2e\access.spec.ts:181:1 › el proxy único añade su cabecera y enruta por idioma (135ms)
+  ok  14 [chromium] › tests\e2e\access.spec.ts:189:3 › accesibilidad y 375 px: /de/login (1.5s)
+  ok  15 [chromium] › tests\e2e\access.spec.ts:189:3 › accesibilidad y 375 px: /de/signup (1.4s)
+  ok  16 [chromium] › tests\e2e\access.spec.ts:189:3 › accesibilidad y 375 px: /de/forgot-password (1.3s)
+  ok  17 [chromium] › tests\e2e\access.spec.ts:189:3 › accesibilidad y 375 px: /en/login (1.4s)
+  ok  18 [chromium] › tests\e2e\access.spec.ts:189:3 › accesibilidad y 375 px: /es/signup (1.3s)
+  ok  19 [chromium] › tests\e2e\access.spec.ts:197:1 › idioma: los textos cambian con la ruta y la página declara su lang (671ms)
+  ok  20 [chromium] › tests\e2e\booking-link.spec.ts:10:1 › el enlace muestra la reserva del salón sin datos personales del cliente (937ms)
+  ok  21 [chromium] › tests\e2e\booking-link.spec.ts:26:1 › un enlace caducado, uno manipulado y uno inexistente dan exactamente el mismo mensaje (1.2s)
+  ok  22 [chromium] › tests\e2e\booking-link.spec.ts:41:1 › el enlace sirve en los tres idiomas (650ms)
+  ok  23 [chromium] › tests\e2e\booking-link.spec.ts:52:1 › accesibilidad y 375 px de la página de la reserva (1.8s)
+  ok  24 [chromium] › tests\e2e\customer-change.spec.ts:83:1 › REQ-014: el cliente cancela con su enlace tras confirmarlo; el hueco queda libre y repetirlo no cambia nada (1.3s)
+  ok  25 [chromium] › tests\e2e\customer-change.spec.ts:114:1 › REQ-015: pasadas las 12 h el servidor rechaza cancelar aunque la página siguiera mostrando el botón, y enseña el contacto (11.1s)
+  ok  26 [chromium] › tests\e2e\customer-change.spec.ts:135:1 › REQ-033: modificar la fecha con el enlace: el mismo enlace pasa a la reserva nueva y la antigua queda reprogramada (1.6s)
+  ok  27 [chromium] › tests\e2e\customer-change.spec.ts:168:1 › REQ-033: elegir el mismo hueco no cambia nada; el hueco propio y los que solapan con la propia reserva se pueden elegir (2.0s)
+  ok  28 [chromium] › tests\e2e\customer-change.spec.ts:197:1 › REQ-033: si el hueco nuevo se ocupa antes de confirmar se avisa y la reserva antigua queda exactamente como estaba (974ms)
+  ok  29 [chromium] › tests\e2e\customer-change.spec.ts:216:1 › REQ-015/033: pasadas las 12 h el servidor rechaza modificar aunque la página siguiera mostrando el formulario (23.9s)
+  ok  30 [chromium] › tests\e2e\customer-change.spec.ts:237:1 › los avisos de la dirección no inventan un estado: «cancelada» solo sobre una reserva cancelada (518ms)
+  ok  31 [chromium] › tests\e2e\customer-change.spec.ts:248:1 › REQ-015/033: a menos de 12 h no se ofrece modificar, y un hueco nuevo a menos de 12 h lleva su aviso (671ms)
+  ok  32 [chromium] › tests\e2e\customer-change.spec.ts:259:1 › REQ-004: una cuenta con el email verificado ve, modifica y cancela su reserva de invitado; otra cuenta no ve nada (8.9s)
+  ok  33 [chromium] › tests\e2e\customer-change.spec.ts:312:1 › sin sesión, el detalle y el cambio de una reserva de la cuenta piden iniciar sesión y no muestran nada (la cuenta sin verificar la cubre pgTAP 16) (726ms)
+  ok  34 [chromium] › tests\e2e\customer-change.spec.ts:325:1 › un enlace caducado, manipulado o de otra reserva da la misma respuesta y los pasos de cambio llevan las cabeceras del enlace (1.3s)
+  ok  35 [chromium] › tests\e2e\customer-change.spec.ts:350:1 › NFR-001/002: la reserva, el cambio y el detalle de la cuenta cumplen axe y caben en 375 px (7.2s)
+  ok  36 [chromium] › tests\e2e\home.spec.ts:4:1 › la página inicial en alemán carga con lang="de" (318ms)
+  ok  37 [chromium] › tests\e2e\home.spec.ts:10:1 › la página inicial no tiene violaciones de accesibilidad detectables por axe (1.3s)
+  ok  38 [chromium] › tests\e2e\home.spec.ts:16:1 › no hay scroll horizontal a 375 px (NFR-002) (434ms)
+  ok  39 [chromium] › tests\e2e\onboarding.spec.ts:20:1 › una invitación válida crea la empresa y deja a quien acepta como owner (3.7s)
+  ok  40 [chromium] › tests\e2e\onboarding.spec.ts:37:1 › una invitación ya usada se rechaza y no crea una segunda empresa (3.0s)
+  ok  41 [chromium] › tests\e2e\onboarding.spec.ts:52:1 › una invitación caducada y una manipulada dan exactamente el mismo mensaje y no crean nada (4.9s)
+  ok  42 [chromium] › tests\e2e\onboarding.spec.ts:74:1 › un slug repetido pide otro sin consumir la invitación (5.1s)
+  ok  43 [chromium] › tests\e2e\onboarding.spec.ts:98:1 › sin sesión se pide crear una cuenta y los enlaces vuelven a la invitación (501ms)
+  ok  44 [chromium] › tests\e2e\onboarding.spec.ts:106:1 › una cuenta con el email sin verificar no puede dar de alta el salón (1.2s)
+  ok  45 [chromium] › tests\e2e\onboarding.spec.ts:115:1 › las páginas con token envían Referrer-Policy: no-referrer y no se cachean (303ms)
+  ok  46 [chromium] › tests\e2e\onboarding.spec.ts:124:1 › accesibilidad y 375 px del formulario de alta (3.2s)
+  ok  47 [chromium] › tests\e2e\panel-calendar.spec.ts:68:1 › REQ-003: tras iniciar sesión el personal llega al calendario (3.6s)
+  ok  48 [chromium] › tests\e2e\panel-calendar.spec.ts:80:1 › REQ-010: el owner ve el calendario de todos y el empleado solo el suyo (aunque también sea cliente de otra reserva) (6.1s)
+  ok  49 [chromium] › tests\e2e\panel-calendar.spec.ts:124:1 › REQ-010: la vista semanal respeta los días de Zúrich, también en la semana del cambio de hora (3.9s)
+  ok  50 [chromium] › tests\e2e\panel-calendar.spec.ts:152:1 › REQ-016: el owner cancela una reserva sin límite de tiempo, queda registrado quién y se avisa de informar al cliente (3.2s)
+  ok  51 [chromium] › tests\e2e\panel-calendar.spec.ts:173:1 › REQ-016: un empleado no cancela la reserva de otro aunque fuerce el identificador (4.7s)
+  ok  52 [chromium] › tests\e2e\panel-calendar.spec.ts:195:1 › REQ-013: el owner crea una reserva interna eligiendo un hueco libre; se registra el consentimiento declarado (4.3s)
+  ok  53 [chromium] › tests\e2e\panel-calendar.spec.ts:235:1 › REQ-013: sin email ni teléfono basta el nombre; el consentimiento sin teléfono no se registra; nombre vacío se rechaza (4.9s)
+  ok  54 [chromium] › tests\e2e\panel-calendar.spec.ts:262:1 › REQ-012/013: si el hueco se ocupa entre la consulta y la confirmación se avisa y no se crea una segunda reserva (3.1s)
+  ok  55 [chromium] › tests\e2e\panel-calendar.spec.ts:280:1 › REQ-013: un empleado solo reserva para sí mismo; forzar a otro empleado se rechaza (6.2s)
+  ok  56 [chromium] › tests\e2e\panel-calendar.spec.ts:309:1 › REQ-030: las reservas futuras de un empleado dado de baja se reasignan o se cancelan desde el calendario (7.6s)
+  ok  57 [chromium] › tests\e2e\panel-calendar.spec.ts:358:1 › REQ-030: un empleado no ve la opción de reasignar (la barrera real, forbidden, la prueba pgTAP 15) (4.0s)
+  ok  58 [chromium] › tests\e2e\panel-calendar.spec.ts:373:1 › el calendario y la reserva interna cumplen axe y caben en 375 px (9.0s)
+  ok  59 [chromium] › tests\e2e\panel-review.spec.ts:24:1 › A-01: el perfil público no se queda en caché: se ve lo editado y un slug creado después de un 404 (4.0s)
+  ok  60 [chromium] › tests\e2e\panel-review.spec.ts:52:1 › REQ-016: un empleado cancela con éxito su propia reserva (4.6s)
+  ok  61 [chromium] › tests\e2e\panel-review.spec.ts:70:1 › A-08: una reserva ya empezada no ofrece reasignar, y cancelar una ya cancelada da un mensaje propio (2.7s)
+  ok  62 [chromium] › tests\e2e\panel-review.spec.ts:89:1 › A-09: guardar la asignación no borra las de un empleado dado de baja (3.1s)
+  ok  63 [chromium] › tests\e2e\panel-review.spec.ts:105:1 › A-04/A-05: más de 500 reservas se recortan por orden con un aviso y todos los nombres de cliente se resuelven (3.8s)
+  ok  64 [chromium] › tests\e2e\panel-schedule.spec.ts:54:1 › REQ-008: el owner añade y borra un tramo del horario semanal de un empleado (4.8s)
+  ok  65 [chromium] › tests\e2e\panel-schedule.spec.ts:79:1 › REQ-008: se rechazan los tramos solapados con un mensaje claro y los tramos contiguos se permiten (4.4s)
+  ok  66 [chromium] › tests\e2e\panel-schedule.spec.ts:96:1 › REQ-008: un tramo con el final antes del inicio o con horas inválidas se rechaza en el servidor (11.1s)
+  ok  67 [chromium] › tests\e2e\panel-schedule.spec.ts:108:1 › REQ-008: un empleado gestiona solo lo suyo y no puede tocar el horario de otro (8.6s)
+  ok  68 [chromium] › tests\e2e\panel-schedule.spec.ts:139:1 › REQ-008: una ausencia se guarda en hora de Zúrich y avisa de las reservas afectadas sin cancelarlas (3.4s)
+  ok  69 [chromium] › tests\e2e\panel-schedule.spec.ts:167:1 › REQ-008: una ausencia sin reservas afectadas se guarda sin aviso; hora inexistente y rangos inválidos se rechazan (9.6s)
+  ok  70 [chromium] › tests\e2e\panel-schedule.spec.ts:202:1 › REQ-008: borrar una ausencia; el owner de otra empresa no puede borrar la de esta (5.4s)
+  ok  71 [chromium] › tests\e2e\panel-schedule.spec.ts:227:1 › la pantalla de horarios cumple axe y cabe en 375 px (3.6s)
+  ok  72 [chromium] › tests\e2e\panel-services.spec.ts:45:1 › REQ-006: el owner crea un servicio y queda guardado con sus datos (2.6s)
+  ok  73 [chromium] › tests\e2e\panel-services.spec.ts:62:1 › REQ-006: se rechaza una duración no válida en el servidor y no se guarda nada (10.1s)
+  ok  74 [chromium] › tests\e2e\panel-services.spec.ts:80:1 › REQ-006: editar la duración no cambia las reservas existentes y desactivar las conserva (3.9s)
+  ok  75 [chromium] › tests\e2e\panel-services.spec.ts:111:1 › REQ-007: asignar empleados a un servicio; sin empleados aparece el aviso (4.8s)
+  ok  76 [chromium] › tests\e2e\panel-services.spec.ts:138:1 › REQ-006: un empleado (no owner) no gestiona servicios y un owner no toca los de otra empresa (8.2s)
+  ok  77 [chromium] › tests\e2e\panel-services.spec.ts:170:1 › REQ-032: el owner edita el perfil y la página pública lo muestra con los servicios activos asignados (4.2s)
+  ok  78 [chromium] › tests\e2e\panel-services.spec.ts:209:1 › REQ-032: un campo de horizonte añadido a mano no se guarda (D-4) y un empleado no edita el perfil (4.3s)
+  ok  79 [chromium] › tests\e2e\panel-services.spec.ts:231:1 › REQ-032: una dirección inexistente da 404 y los datos de contacto se escapan (2.5s)
+  ok  80 [chromium] › tests\e2e\panel-services.spec.ts:242:1 › las pantallas de servicios y perfil cumplen axe y caben en 375 px (5.6s)
+  ok  81 [chromium] › tests\e2e\public-booking.spec.ts:83:1 › REQ-011/034: un cliente reserva recorriendo la página pública y llega a su reserva con enlace (2.2s)
+  ok  82 [chromium] › tests\e2e\public-booking.spec.ts:125:1 › REQ-012: con «cualquier empleado» dos reservas al mismo hueco van a empleadas distintas y después el hueco desaparece (3.1s)
+  ok  83 [chromium] › tests\e2e\public-booking.spec.ts:145:1 › REQ-011: si el hueco se ocupa entre la consulta y la confirmación se avisa, se refresca y se puede elegir otro (1.4s)
+  ok  84 [chromium] › tests\e2e\public-booking.spec.ts:168:1 › REQ-015: una reserva a menos de 12 h se permite con un aviso previo y después no ofrece cancelar ni modificar (1.8s)
+  ok  85 [chromium] › tests\e2e\public-booking.spec.ts:192:1 › una petición forzada (hora pasada, servicio de otra empresa, empleado ajeno) se rechaza y no crea nada (3.3s)
+  ok  86 [chromium] › tests\e2e\public-booking.spec.ts:213:1 › un hueco manipulado en la dirección (que no está en la lista) no abre el formulario (1.7s)
+  ok  87 [chromium] › tests\e2e\public-booking.spec.ts:224:1 › NFR-004: datos inválidos dan un mensaje claro sin perder el sitio y no crean nada (1.7s)
+  ok  88 [chromium] › tests\e2e\public-booking.spec.ts:241:1 › REQ-028: el límite por IP rechaza con un mensaje y la salida de llamar al salón; otra IP tiene su propio cupo (4.9s)
+  ok  89 [chromium] › tests\e2e\public-booking.spec.ts:272:1 › REQ-028: más de tres reservas activas con el mismo email en un salón se rechazan con un mensaje (5.3s)
+  ok  90 [chromium] › tests\e2e\public-booking.spec.ts:288:1 › REQ-004: una cuenta con sesión reserva y la ve en «mis reservas» (5.0s)
+  ok  91 [chromium] › tests\e2e\public-booking.spec.ts:311:1 › un servicio inexistente o una empresa inexistente: 404 o vuelta a la lista de servicios, nunca un error (2.0s)
+  ok  92 [chromium] › tests\e2e\public-booking.spec.ts:322:1 › un mes sin días libres lo indica y deja pasar al siguiente; no se puede ir más allá del horizonte (1.4s)
+  ok  93 [chromium] › tests\e2e\public-booking.spec.ts:339:1 › NFR-001: se completa una reserva solo con el teclado y el foco es visible (3.1s)
+  ok  94 [chromium] › tests\e2e\public-booking.spec.ts:369:1 › NFR-001/002: cada paso del flujo público cumple axe y cabe en 375 px (6.8s)
+  ok  95 [chromium] › tests\e2e\security.spec.ts:13:1 › A-01: la cookie de sesión es httpOnly y SameSite=Lax (1.8s)
+  ok  96 [chromium] › tests\e2e\security.spec.ts:28:3 › A-03: cabeceras de seguridad en /de/login (279ms)
+  ok  97 [chromium] › tests\e2e\security.spec.ts:28:3 › A-03: cabeceras de seguridad en /en/signup (187ms)
+  ok  98 [chromium] › tests\e2e\security.spec.ts:28:3 › A-03: cabeceras de seguridad en /es/forgot-password (136ms)
+  ok  99 [chromium] › tests\e2e\security.spec.ts:38:3 › las páginas con token mantienen no-referrer y no-store en /de (225ms)
+  ok 100 [chromium] › tests\e2e\security.spec.ts:38:3 › las páginas con token mantienen no-referrer y no-store en /en (226ms)
+  ok 101 [chromium] › tests\e2e\security.spec.ts:38:3 › las páginas con token mantienen no-referrer y no-store en /es (207ms)
+  ok 102 [chromium] › tests\e2e\security.spec.ts:48:1 › A-02: un enlace con dos token_hash o dos type se rechaza (fijación de sesión) (1.1s)
+  ok 103 [chromium] › tests\e2e\security.spec.ts:58:1 › A-02: el ataque completo con un token_hash VÁLIDO del atacante no deja a la víctima con la sesión del atacante (1.8s)
+  ok 104 [chromium] › tests\e2e\security.spec.ts:92:1 › A-07: «mis reservas» de un owner no lista las reservas de los clientes del salón (2.8s)
+  ok 105 [chromium] › tests\e2e\security.spec.ts:103:1 › A-04: registrar dos veces seguidas el mismo email da la misma respuesta (el límite de frecuencia no delata la cuenta) (1.9s)
+  ok 106 [chromium] › tests\e2e\security.spec.ts:117:1 › A-12: un fallo del registro que no depende de la cuenta no dice «revisa tu correo» (823ms)
+  ok 107 [chromium] › tests\e2e\staff.spec.ts:31:1 › REQ-002: el owner invita por email, el invitado acepta con su cuenta y entra como empleado (6.9s)
+  ok 108 [chromium] › tests\e2e\staff.spec.ts:61:1 › REQ-002: un enlace reenviado a otra cuenta no da acceso ni consume la invitación (9.0s)
+  ok 109 [chromium] › tests\e2e\staff.spec.ts:89:1 › REQ-002: una invitación caducada o con una cuenta sin sesión se rechaza (7.2s)
+  ok 110 [chromium] › tests\e2e\staff.spec.ts:107:1 › REQ-002: un email inválido no envía ninguna invitación (4.1s)
+  ok 111 [chromium] › tests\e2e\staff.spec.ts:120:1 › REQ-030: al dar de baja a un empleado, su siguiente petición ya no ve nada del salón (8.7s)
+  ok 112 [chromium] › tests\e2e\staff.spec.ts:144:1 › REQ-030: no se puede dar de baja al último owner (3.5s)
+  ok 113 [chromium] › tests\e2e\staff.spec.ts:152:1 › no se envía correo a un destinatario cuando la invitación falla (3.3s)
+  ok 114 [chromium] › tests\e2e\staff.spec.ts:167:1 › accesibilidad y 375 px del panel del salón (4.4s)
+
+  114 passed (8.8m)
+[PASS] test:e2e 
+
+== build-secrets
+Sin fugas: SUPABASE_SERVICE_ROLE_KEY, SUPABASE_DB_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, NEXT_PUBLIC_SUPABASE_URL no aparecen en el código del navegador
+[PASS] build-secrets 
+
+== Resumen
+
+Stage            Status Detail
+-----            ------ ------
+hygiene          PASS         
+lint             PASS         
+typecheck        PASS         
+test:unit        PASS         
+db migrate       PASS         
+db lint          PASS         
+db test (pgTAP)  PASS         
+test:integration PASS         
+test:e2e         PASS         
+build-secrets    PASS         
+
+
+
+Verificacion completa en verde.
+EXIT 0
