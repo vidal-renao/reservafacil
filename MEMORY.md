@@ -42,7 +42,8 @@
 
 ## Aceptado el 2026-11-07
 
-- **SPEC-002 (reserva por WhatsApp) aprobada**, con D-W1, D-W2, D-W4 y D-W5 como recomendadas. Fases: F0 decisiones, F1 núcleo después de T-08, F2 gestión, F3 proveedor real (exige autorización expresa y revisión legal; nada de gasto ni despliegue hasta entonces). Pending: enlace `wa.me` del nivel A, junto a T-07.
+- **Alcance del MVP (2026-11-07): vía gratuita, sin pagos de terceros.** SMS simulados, email en Mailpit y WhatsApp solo con el enlace `wa.me`. Los niveles B y C de SPEC-002 y cualquier proveedor de pago quedan después del MVP. Orden de commits en `docs/qa/aprobaciones.md`.
+- **SPEC-002 (reserva por WhatsApp) aprobada, aplazada salvo el nivel A**, con D-W1, D-W2, D-W4 y D-W5 como recomendadas. Fases: F0 decisiones, F1 núcleo después de T-08, F2 gestión, F3 proveedor real (exige autorización expresa y revisión legal; nada de gasto ni despliegue hasta entonces). Pending: enlace `wa.me` del nivel A, junto a T-07.
 
 - Riesgo de agotar el límite de reservas por email sin verificarlo (T-03).
 - Pending: confirmación al cancelar y reasignar en el panel (ADR-0005), junto con T-08.

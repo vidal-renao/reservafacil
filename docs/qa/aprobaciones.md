@@ -20,6 +20,29 @@ Auditoría y aprobación de T-01 a T-06 ordenadas por el propietario en chat el 
 3. **Confirmación y recuperación por enlace (T-05, punto 1):** el propietario pide una solución intermedia **sin coste de proveedor**. Se interpreta como una página intermedia con botón, que no consume el token hasta que la persona pulsa. **Pending:** implementar; interpretación por confirmar.
 4. **Cancelar y reasignar en el panel (ADR-0005):** se **añade confirmación**. **Pending:** implementar, junto con T-08.
 
+## Decisión de alcance del MVP (2026-11-07): vía gratuita
+
+El propietario decide **no activar pagos de terceros todavía**. El MVP debe funcionar con servicios gratuitos o locales, y las funciones de pago se añaden después.
+
+| Función | En el MVP | Después del MVP |
+|---|---|---|
+| SMS | Simulados (REQ-019) | Proveedor real, con autorización expresa |
+| Email | Buzón local Mailpit | Proveedor real: **Unknown**, hay que decidir y comprobar su plan gratuito antes de producción, porque sin email real no hay confirmación de cuenta ni enlaces |
+| WhatsApp | Solo el enlace `wa.me` (nivel A), sin API | Niveles B y C de SPEC-002, con la API de pago de Meta |
+| Despliegue y base de datos en la nube | Todo local | Se decide en la puerta 3; la sección 8 de SPEC-001 sigue vigente |
+
+El plan T-08 a T-10 no cambia: usa proveedores simulados y no genera coste.
+
+## Orden de commits (sin romper nada)
+
+Reglas: una sola sesión commitea a la vez; cada commit lleva solo los archivos de su tarea (`git add` por ruta, nunca `-A`); ningún commit se hace con `verify.ps1` en rojo; sin merge a `main`; las ramas siguen apiladas.
+
+1. **T-07 primero.** La sesión que lo implementa termina sus cambios, pasa `verify.ps1 -CI` completo y hace su commit final con `T-07.md`.
+2. **Documentación de aprobaciones** en un commit propio, solo documentos: `docs/qa/aprobaciones.md`, `MEMORY.md` y `specs/002-reservas-whatsapp.md`. Se hace justo después del de T-07, para no mezclar código y documentos.
+3. **Aprobación de T-07** por el propietario, y solo entonces se abre T-08 en `task/T-08-notificaciones`, que parte del extremo de T-07.
+4. **Cada tarea siguiente** repite el ciclo: rama, TDD, verify limpio, revisión independiente, `docs/qa/T-XX.md`, aprobación.
+5. **Merge a `main`:** no se hace hasta la puerta 3 y con tu orden expresa. Si se hace, será en el orden de la pila: spec, plan, T-01 a T-10.
+
 ## Sin aprobar todavía
 
 - T-07 está en curso y no ha tenido revisión independiente.

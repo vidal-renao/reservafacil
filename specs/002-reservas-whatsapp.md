@@ -1,6 +1,7 @@
 # SPEC-002: Reservas por WhatsApp
 
 **Estado:** Approved por el propietario el 2026-11-07 («aprobado todo»), con las decisiones de la sección 4 tal como se recomendaron. No forma parte de SPEC-001 ni del plan de la fase 2: es un cambio de alcance con su propio calendario (sección 7).
+**Aplazada (2026-11-07):** el propietario decidió que el MVP va por la vía gratuita y no activa servicios de pago de terceros todavía. Los niveles B y C (WhatsApp Business API, que cobra por mensaje) y todas sus fases quedan **después del MVP**. En el MVP solo entra el nivel A, el enlace `wa.me`, que no usa la API ni cuesta nada.
 **Límite de la aprobación:** no autoriza el proveedor real, gastos ni despliegue. La fase 3 sigue exigiendo autorización expresa (constitución 9) y revisión legal.
 **Fecha:** 2026-11-07
 **Origen:** petición del propietario en chat el 2026-11-07: «implementamos por WhatsApp para hacer la reserva».
@@ -83,6 +84,8 @@ Resumen de una búsqueda web del 2026-11-07. Las cifras de terceros discrepan; h
 Pagos, lenguaje libre o modelos de lenguaje en el chat, mensajes de marketing, grupos, llamadas, envío de imágenes y un número propio por peluquería (D-W1).
 
 ## 7. Fases propuestas
+
+**Todas las fases quedan después del MVP** (decisión del 2026-11-07: sin pagos de terceros por ahora). Solo el nivel A entra en el MVP.
 
 | Fase | Contenido | Depende de |
 |---|---|---|
