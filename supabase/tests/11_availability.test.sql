@@ -236,7 +236,7 @@ select is(
   3, 'anon, authenticated y service_role pueden consultar la disponibilidad');
 select is(
   (select count(*)::int from unnest(array['anon', 'authenticated', 'service_role']) r
-    where has_function_privilege(r, 'private.free_slots(uuid,uuid,uuid,date,date,timestamptz,integer)', 'EXECUTE')),
+    where has_function_privilege(r, 'private.free_slots(uuid,uuid,uuid,date,date,timestamptz,integer,uuid)', 'EXECUTE')),
   0, 'nadie ejecuta private.free_slots desde la API');
 
 select * from finish();

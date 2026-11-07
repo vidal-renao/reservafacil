@@ -1,0 +1,4 @@
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/16_public_flow.test.sql:91: ERROR:  function "public.get_customer_booking(text,uuid,uuid)" does not exist
+Failed 47/47 subtests 
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/16_public_flow.test.sql (Wstat: 768 (exited 3) Tests: 0 Failed: 0)
+Result: FAIL
