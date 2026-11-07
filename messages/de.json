@@ -137,7 +137,11 @@
       "notModifiable": "Diese Reservierung kann nicht mehr geändert werden (bereits storniert oder verschoben).",
       "invalid": "Bitte Eingaben prüfen.",
       "unavailable": "Dieser Termin kann nicht gebucht werden. Ihre bisherige Reservierung bleibt unverändert."
-    }
+    },
+    "smsOn": "Sie erhalten SMS-Erinnerungen zu dieser Reservierung.",
+    "smsOff": "Sie erhalten keine SMS-Erinnerungen.",
+    "smsWithdraw": "SMS-Zustimmung widerrufen",
+    "smsWithdrawn": "Die Zustimmung zu SMS-Erinnerungen wurde widerrufen. Ihre Reservierung bleibt bestehen."
   },
   "email": {
     "cta": "Link öffnen",
@@ -305,6 +309,34 @@
       "tooManyActive": "Sie haben bereits die maximale Anzahl offener Reservierungen bei diesem Salon.",
       "invalid": "Bitte Eingaben prüfen.",
       "unavailable": "Dieser Termin kann nicht gebucht werden. Bitte wählen Sie eine andere Zeit."
+    }
+  },
+  "notify": {
+    "email": {
+      "ctaManage": "Reservierung ansehen, ändern oder stornieren",
+      "detailsService": "Leistung",
+      "detailsEmployee": "Mitarbeiter",
+      "detailsWhen": "Zeit",
+      "detailsPhone": "Telefon des Salons",
+      "confirmation": {
+        "subject": "Reservierung bestätigt: {company}",
+        "intro": "Ihre Reservierung bei {company} ist bestätigt."
+      },
+      "rescheduled": {
+        "subject": "Reservierung geändert: {company}",
+        "intro": "Ihre Reservierung bei {company} wurde geändert. Die neuen Angaben:"
+      },
+      "cancellation": {
+        "subject": "Reservierung storniert: {company}",
+        "intro": "Ihre Reservierung bei {company} wurde storniert. Die stornierte Reservierung:"
+      }
+    },
+    "sms": {
+      "confirmation": "{company}: Ihre Reservierung {service} am {when} ist bestätigt.",
+      "rescheduled": "{company}: Ihre Reservierung wurde geändert. Neu: {service} am {when}.",
+      "cancellation": "{company}: Ihre Reservierung {service} am {when} wurde storniert.",
+      "reminder": "Erinnerung {company}: {service} am {when}.",
+      "phone": "Tel.: {phone}"
     }
   }
 }

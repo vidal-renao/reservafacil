@@ -137,7 +137,11 @@
       "notModifiable": "This booking can no longer be changed (already cancelled or moved).",
       "invalid": "Please check your input.",
       "unavailable": "This slot cannot be booked. Your current booking is unchanged."
-    }
+    },
+    "smsOn": "You receive SMS reminders for this booking.",
+    "smsOff": "You do not receive SMS reminders.",
+    "smsWithdraw": "Withdraw SMS consent",
+    "smsWithdrawn": "Your consent to SMS reminders was withdrawn. Your booking stays as it is."
   },
   "email": {
     "cta": "Open link",
@@ -305,6 +309,34 @@
       "tooManyActive": "You already have the maximum number of open bookings at this salon.",
       "invalid": "Please check your input.",
       "unavailable": "This slot cannot be booked. Please choose another time."
+    }
+  },
+  "notify": {
+    "email": {
+      "ctaManage": "View, change or cancel your booking",
+      "detailsService": "Service",
+      "detailsEmployee": "Staff member",
+      "detailsWhen": "Time",
+      "detailsPhone": "Salon phone",
+      "confirmation": {
+        "subject": "Booking confirmed: {company}",
+        "intro": "Your booking at {company} is confirmed."
+      },
+      "rescheduled": {
+        "subject": "Booking changed: {company}",
+        "intro": "Your booking at {company} was changed. The new details:"
+      },
+      "cancellation": {
+        "subject": "Booking cancelled: {company}",
+        "intro": "Your booking at {company} was cancelled. The cancelled booking:"
+      }
+    },
+    "sms": {
+      "confirmation": "{company}: your booking {service} on {when} is confirmed.",
+      "rescheduled": "{company}: your booking was changed. New: {service} on {when}.",
+      "cancellation": "{company}: your booking {service} on {when} was cancelled.",
+      "reminder": "Reminder {company}: {service} on {when}.",
+      "phone": "Tel.: {phone}"
     }
   }
 }

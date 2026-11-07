@@ -15,6 +15,7 @@ import {
   serviceSchema,
 } from '@/lib/panel-schemas';
 import { rangeLiteral } from '@/lib/ranges';
+import { kickDispatcher } from '@/lib/notifications/kick';
 import { userRpc } from '@/lib/rpc';
 import { isValidDateString, localDateOf } from '@/lib/zurich';
 import { z } from 'zod';
@@ -275,7 +276,8 @@ export async function cancelBookingAction(locale: Locale, form: FormData): Promi
     if (result.code === 'not_modifiable') return go(CALENDAR, { ...back, error: 'notModifiable' });
     return go(CALENDAR, { ...back, error: result.code === 'invalid_input' ? 'invalid' : 'notfound' });
   }
-  // El aviso al cliente (REQ-016) llega con las notificaciones (T-08): hasta entonces la pantalla pide avisar en persona.
+  // El aviso al cliente (REQ-016) se encola con la cancelación y se envía enseguida; la pantalla dice por qué canales.
+  kickDispatcher();
   return go(CALENDAR, { ...back, cancelled: id.data.bookingId });
 }
 
@@ -287,7 +289,10 @@ export async function reassignBookingAction(locale: Locale, form: FormData): Pro
   const parsed = reassignSchema.safeParse({ bookingId: field(form, 'bookingId'), employeeId: field(form, 'newEmployeeId') });
   if (!parsed.success) return go(CALENDAR, { ...back, error: 'invalid' });
   const result = await userRpc(m.supabase).reassignBooking(parsed.data.bookingId, parsed.data.employeeId);
-  if (result.ok) return go(CALENDAR, { ...back, reassigned: '1' });
+  if (result.ok) {
+    kickDispatcher();
+    return go(CALENDAR, { ...back, reassigned: '1' });
+  }
   if (result.code === 'slot_taken') return go(CALENDAR, { ...back, reassign: 'slotTaken' });
   if (result.code === 'absent') return go(CALENDAR, { ...back, reassign: 'absent' });
   if (result.code === 'not_found' || result.code === 'forbidden') return go(CALENDAR, { ...back, error: 'notfound' });
@@ -321,7 +326,10 @@ export async function bookInternalAction(locale: Locale, form: FormData): Promis
 
   // La empresa es la de la sesión, nunca la del formulario. Un empleado solo reserva para sí mismo: lo exige la función.
   const result = await userRpc(m.supabase).bookInternal({ companyId: m.companyId, ...parsed.data });
-  if (result.ok) return go(CALENDAR, { view: 'day', date: localDateOf(new Date(parsed.data.start)), booked: '1' });
+  if (result.ok) {
+    kickDispatcher();
+    return go(CALENDAR, { view: 'day', date: localDateOf(new Date(parsed.data.start)), booked: '1' });
+  }
   if (result.code === 'slot_taken') return go(NEW, { ...context, error: 'slotTaken' });
   if (result.code === 'invalid_input') return go(NEW, { ...context, error: 'invalid' });
   if (result.code === 'forbidden' || result.code === 'not_found') return go(NEW, { ...context, error: 'notfound' });

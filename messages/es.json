@@ -137,7 +137,11 @@
       "notModifiable": "Esta reserva ya no se puede cambiar (cancelada o movida).",
       "invalid": "Revisa los datos.",
       "unavailable": "Este hueco no se puede reservar. Tu reserva actual no ha cambiado."
-    }
+    },
+    "smsOn": "Recibes recordatorios por SMS de esta reserva.",
+    "smsOff": "No recibes recordatorios por SMS.",
+    "smsWithdraw": "Retirar el consentimiento de SMS",
+    "smsWithdrawn": "Has retirado el consentimiento de los recordatorios por SMS. Tu reserva sigue igual."
   },
   "email": {
     "cta": "Abrir enlace",
@@ -305,6 +309,34 @@
       "tooManyActive": "Ya tienes el máximo de reservas abiertas en este salón.",
       "invalid": "Revisa los datos.",
       "unavailable": "Este hueco no se puede reservar. Elige otra hora."
+    }
+  },
+  "notify": {
+    "email": {
+      "ctaManage": "Ver, cambiar o cancelar tu reserva",
+      "detailsService": "Servicio",
+      "detailsEmployee": "Empleado",
+      "detailsWhen": "Hora",
+      "detailsPhone": "Teléfono del salón",
+      "confirmation": {
+        "subject": "Reserva confirmada: {company}",
+        "intro": "Tu reserva en {company} está confirmada."
+      },
+      "rescheduled": {
+        "subject": "Reserva modificada: {company}",
+        "intro": "Tu reserva en {company} se ha modificado. Los nuevos datos:"
+      },
+      "cancellation": {
+        "subject": "Reserva cancelada: {company}",
+        "intro": "Tu reserva en {company} se ha cancelado. La reserva cancelada:"
+      }
+    },
+    "sms": {
+      "confirmation": "{company}: tu reserva {service} el {when} está confirmada.",
+      "rescheduled": "{company}: tu reserva se ha modificado. Ahora: {service} el {when}.",
+      "cancellation": "{company}: tu reserva {service} el {when} se ha cancelado.",
+      "reminder": "Recordatorio {company}: {service} el {when}.",
+      "phone": "Tel.: {phone}"
     }
   }
 }

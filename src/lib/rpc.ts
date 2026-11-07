@@ -15,7 +15,10 @@ const acceptCompanyResult = result.extend({ company_id: z.uuid().nullish() });
 const acceptStaffResult = result.extend({ company_id: z.uuid().nullish() });
 const createInvitationResult = result.extend({ token: z.string().nullish(), expires_at: z.string().nullish() });
 const deactivateResult = result.extend({ future_bookings: z.number().int().nullish() });
+const claimedRow = z.object({ id: z.uuid(), channel: z.enum(['email', 'sms']), kind: z.enum(['confirmation', 'reminder', 'cancellation', 'rescheduled']), payload: z.unknown() });
+
 const bookingByTokenResult = result.extend({
+  sms: z.object({ consent: z.boolean(), has_phone: z.boolean() }).nullish(),
   booking: z
     .object({
       id: z.uuid(),
@@ -234,6 +237,27 @@ export function serviceRpc() {
       const response = await admin.rpc('get_customer_booking', { p_token: token, p_user: userId, p_booking: bookingId });
       if (response.error) throw new Error('get_customer_booking falló');
       return bookingByTokenResult.parse(response.data);
+    },
+    /** Despachador de avisos: reclama los pendientes (se vuelven a comprobar al reclamar), marca el resultado y guarda SMS simulados. */
+    async claimNotifications(limit: number) {
+      const response = await admin.rpc('claim_notifications', { p_limit: limit });
+      if (response.error) throw new Error('claim_notifications falló');
+      return z.array(claimedRow).parse(response.data);
+    },
+    async completeNotification(id: string, ok: boolean, error: string | null, retry: boolean) {
+      const response = await admin.rpc('complete_notification', { p_id: id, p_ok: ok, p_error: error, p_retry: retry });
+      if (response.error) throw new Error('complete_notification falló');
+      return z.boolean().parse(response.data);
+    },
+    async recordSimulatedSms(outboxId: string, to: string, body: string) {
+      const response = await admin.rpc('record_simulated_sms', { p_outbox: outboxId, p_to: to, p_body: body });
+      if (response.error) throw new Error('record_simulated_sms falló');
+      return z.boolean().parse(response.data);
+    },
+    async withdrawSmsConsent(token: string | null, userId: string | null, bookingId: string | null) {
+      const response = await admin.rpc('withdraw_sms_consent', { p_token: token, p_user: userId, p_booking: bookingId });
+      if (response.error) throw new Error('withdraw_sms_consent falló');
+      return bookingResult.parse(response.data);
     },
     async getPublicProfile(slug: string) {
       const response = await admin.rpc('get_public_profile', { p_slug: slug });

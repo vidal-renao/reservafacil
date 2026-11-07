@@ -1,6 +1,7 @@
 // Escribe .env.local solo con las claves del Supabase LOCAL (supabase status -o env).
 // Lo usan bootstrap.ps1 y la CI. Sin dependencias.
 import { execFileSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 
 const raw = execFileSync('supabase', ['status', '-o', 'env'], { encoding: 'utf8' });
@@ -38,6 +39,8 @@ const lines = [
   'SMTP_PORT=54325',
   'SMS_PROVIDER=simulated',
   'SMS_REAL_ENABLED=false',
+  // Secreto del despachador de avisos (/api/jobs/dispatch): aleatorio y solo local.
+  `JOBS_SECRET=${randomBytes(24).toString('hex')}`,
 ];
 writeFileSync('.env.local', `${lines.join('\n')}\n`, { encoding: 'utf8' });
 console.log('.env.local escrito con claves locales.');

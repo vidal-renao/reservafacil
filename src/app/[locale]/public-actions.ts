@@ -7,6 +7,7 @@ import { clientIp } from '@/lib/client-ip';
 import { goer } from '@/lib/go';
 import type { Locale } from '@/lib/locales';
 import { bookPublicSchema, changeBookingSchema } from '@/lib/public-schemas';
+import { kickDispatcher } from '@/lib/notifications/kick';
 import { serviceRpc } from '@/lib/rpc';
 import { isValidDateString, localDateOf } from '@/lib/zurich';
 
@@ -77,7 +78,10 @@ export async function bookPublicAction(locale: Locale, slug: string, form: FormD
     ip: clientIp(await headers()),
   });
 
-  if (result.ok && result.token) return go(`/booking/${result.token}`, { new: '1' });
+  if (result.ok && result.token) {
+    kickDispatcher();
+    return go(`/booking/${result.token}`, { new: '1' });
+  }
   if (result.code === 'slot_taken') return go(book, { ...again, error: 'slotTaken' });
   if (result.code === 'rate_limited') return go(book, { ...again, error: 'rateLimited' });
   if (result.code === 'too_many_active') return go(book, { ...again, error: 'tooManyActive' });
@@ -93,7 +97,10 @@ export async function cancelCustomerAction(locale: Locale, ctx: CustomerCtx): Pr
   const who = await identity(locale, ctx, go);
   const result = await serviceRpc().cancelAsCustomer(who.token, who.userId, who.bookingId);
   // El límite de 12 h lo aplica el servidor: aunque la página siguiera mostrando el botón, aquí se rechaza.
-  if (result.ok) return go(base, { cancelled: '1' });
+  if (result.ok) {
+    kickDispatcher();
+    return go(base, { cancelled: '1' });
+  }
   if (result.code === 'too_late') return go(base, { error: 'tooLate' });
   if (result.code === 'not_modifiable') return go(base, { error: 'notModifiable' });
   return go(base, { error: 'notFound' });
@@ -120,6 +127,7 @@ export async function changeCustomerAction(locale: Locale, ctx: CustomerCtx, for
   const result = await serviceRpc().rescheduleAsCustomer(parsed.data.start, who.token, who.userId, who.bookingId, parsed.data.employeeId);
   if (result.ok) {
     if (result.changed === false) return go(base, { unchanged: '1' });
+    kickDispatcher();
     // Tras modificar, el enlace pasa a la reserva nueva; con cuenta, el identificador cambia y se vuelve a la lista.
     return ctx.kind === 'token' ? go(base, { changed: '1' }) : go('/account', { changed: '1' });
   }

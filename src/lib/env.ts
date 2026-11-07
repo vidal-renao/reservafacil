@@ -15,6 +15,12 @@ const schema = z.object({
   SMTP_HOST: z.string().min(1).default('127.0.0.1'),
   SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(54325),
   EMAIL_FROM: z.string().min(3).default('ReservaFácil <no-reply@reservafacil.local>'),
+  // SMS (REQ-019): en la v1 solo existe el proveedor simulado. Uno real exige SMS_REAL_ENABLED=true, que solo se configura con
+  // autorización expresa de Vidal (constitución 9).
+  SMS_PROVIDER: z.enum(['simulated', 'real']).default('simulated'),
+  SMS_REAL_ENABLED: z.enum(['true', 'false']).default('false'),
+  // Secreto compartido del despachador de avisos (/api/jobs/dispatch). Sin él, el despachador por HTTP está desactivado.
+  JOBS_SECRET: z.string().min(32).optional(),
 });
 
 export type ServerEnv = z.infer<typeof schema>;
