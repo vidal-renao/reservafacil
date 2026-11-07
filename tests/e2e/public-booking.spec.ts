@@ -285,7 +285,10 @@ test('REQ-004: una cuenta con sesión reserva y la ve en «mis reservas»', asyn
   await page.goto(bookUrl(s, monday));
   await pickSlot(page, '11:00');
   await expect(page.getByLabel('E-Mail', { exact: true })).toHaveValue(email); // precargado con el de la cuenta
-  await fillAndBook(page, email, 'Clara Cuenta');
+  // Con sesión el email es el de la cuenta y no se edita.
+  await expect(page.getByLabel('E-Mail', { exact: true })).not.toBeEditable();
+  await page.getByLabel('Name', { exact: true }).fill('Clara Cuenta');
+  await page.getByRole('button', { name: 'Verbindlich buchen' }).click();
   await expect(page).toHaveURL(/\/booking\//);
   const rows = await sql<{ user_id: string | null }[]>`select c.user_id from public.bookings b join public.customers c on c.id = b.customer_id where b.company_id = ${s.company.id}`;
   expect(rows[0]?.user_id).not.toBeNull();

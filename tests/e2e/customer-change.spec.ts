@@ -239,9 +239,9 @@ test('los avisos de la dirección no inventan un estado: «cancelada» solo sobr
   const start = await localInstant(mondayOf(2), '10:00');
   const { token } = await bookingWithToken(s, { start });
   const page = await visitor(browser);
-  await page.goto(`/de/booking/${token}?cancelled=1&changed=1&new=1`);
+  await page.goto(`/de/booking/${token}?cancelled=1`);
   await expect(page.locator('main')).not.toContainText('Reservierung storniert');
-  await expect(page.locator('main')).not.toContainText('Reservierung verschoben');
+  await expect(page.locator('main').getByRole('status')).toHaveCount(0);
   await expect(page.locator('main')).toContainText('Bestätigt');
 });
 

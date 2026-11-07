@@ -37,7 +37,7 @@
 
 ## Decisiones abiertas
 
-- Reserva por WhatsApp: pedida por el propietario el 2026-11-07, sin especificar. Requiere especificación y aprobación antes de planificar.
+- Reserva por WhatsApp: borrador `specs/002-reservas-whatsapp.md` (Proposed, 2026-11-07), pendiente de tu aprobación. No se planifica antes.
 - Interpretación por confirmar: página intermedia con botón en los enlaces de confirmación (T-05), sin coste de proveedor.
 
 ## Aceptado el 2026-11-07
