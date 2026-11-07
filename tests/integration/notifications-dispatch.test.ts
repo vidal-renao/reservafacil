@@ -24,14 +24,15 @@ interface Mail {
   ID: string;
 }
 
-async function mailsTo(to: string, wait = true): Promise<Mail[]> {
-  for (let i = 0; i < (wait ? 40 : 1); i += 1) {
+async function mailsTo(to: string, minimum = 1): Promise<Mail[]> {
+  let last: Mail[] = [];
+  for (let i = 0; i < 40; i += 1) {
     const response = await fetch(`${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:"${to}"`)}`);
-    const body = (await response.json()) as { messages: Mail[] };
-    if (body.messages.length > 0 || !wait) return body.messages;
+    last = ((await response.json()) as { messages: Mail[] }).messages;
+    if (last.length >= minimum) return last;
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
-  return [];
+  return last;
 }
 
 async function mailBody(id: string): Promise<{ HTML: string; Text: string }> {
@@ -48,19 +49,26 @@ async function customer(name: string, fields: { email?: string | null; phone?: s
 }
 
 let minute = 0;
+// Una referencia fija: cada reserva ocupa su propio tramo de 30 minutos y nunca solapa con otra, aunque se creen a la vez.
+const anchor = Date.now() + 20 * 86_400_000;
 /** Reserva confirmada dentro de 20 días (no entra en los recordatorios de 48 h) a una hora distinta cada vez. */
 async function booking(customerId: string, options: { startsInHours?: number; createdDaysAgo?: number } = {}): Promise<string> {
   const id = randomUUID();
   minute += 30;
-  const offset = options.startsInHours === undefined ? sql`interval '20 days' + make_interval(mins => ${minute})` : sql`make_interval(hours => ${options.startsInHours})`;
-  const created = options.createdDaysAgo === undefined ? sql`now()` : sql`now() - make_interval(days => ${options.createdDaysAgo})`;
+  const start = new Date(options.startsInHours === undefined ? anchor + minute * 60_000 : Date.now() + options.startsInHours * 3_600_000);
+  const end = new Date(start.getTime() + 30 * 60_000);
+  const created = new Date(options.createdDaysAgo === undefined ? Date.now() : Date.now() - options.createdDaysAgo * 86_400_000);
   await sql`insert into public.bookings (id, company_id, customer_id, employee_id, service_id, period, created_at)
             values (${id}, ${company}, ${customerId}, ${employee}, ${service},
-                    tstzrange(now() + ${offset}, now() + ${offset} + interval '30 minutes'), ${created})`;
+                    tstzrange(${start.toISOString()}::timestamptz, ${end.toISOString()}::timestamptz), ${created.toISOString()}::timestamptz)`;
   return id;
 }
 
 const emailOf = (label: string): string => `nt-${label}-${run}@test.local`;
+// Teléfonos distintos en cada ejecución: los límites de SMS por teléfono y día (REQ-028) se guardan en la base de datos.
+const phoneBase = Math.floor(Math.random() * 9_000_000) + 1_000_000;
+let phoneCounter = 0;
+const newPhone = (): string => `+4179${phoneBase}${String((phoneCounter += 1)).padStart(3, '0')}`;
 
 async function drain(): Promise<void> {
   for (let i = 0; i < 10; i += 1) {
@@ -109,13 +117,14 @@ describe('despachador de avisos', () => {
   });
 
   it('REQ-017/019: con teléfono y consentimiento sale un SMS simulado en el idioma del cliente; sin red y sin consentimiento, nada', async () => {
-    const both = await booking(await customer('Ana SMS', { email: emailOf('both'), phone: '+41791110011', consent: true, locale: 'en' }));
-    const noConsent = await booking(await customer('Sin SMS', { email: emailOf('noc'), phone: '+41791110012', consent: false }));
+    const bothPhone = newPhone();
+    const both = await booking(await customer('Ana SMS', { email: emailOf('both'), phone: bothPhone, consent: true, locale: 'en' }));
+    const noConsent = await booking(await customer('Sin SMS', { email: emailOf('noc'), phone: newPhone(), consent: false }));
     await drain();
     const sms = await sql<{ to_phone: string; body: string }[]>`
       select s.to_phone, s.body from private.sms_simulated s join public.notification_outbox o on o.id = s.outbox_id where o.booking_id = ${both}`;
     expect(sms).toHaveLength(1);
-    expect(sms[0]?.to_phone).toBe('+41791110011');
+    expect(sms[0]?.to_phone).toBe(bothPhone);
     expect(sms[0]?.body).toContain('is confirmed');
     expect(sms[0]?.body).toContain('Tel.: +41 44 000 11 22');
     expect((await outbox(both)).map((r) => `${r.channel}:${r.status}`)).toEqual(['email:sent', 'sms:sent']);
@@ -126,7 +135,7 @@ describe('despachador de avisos', () => {
 
   it('REQ-017: el fallo de un SMS (teléfono inválido) queda registrado y no afecta a la reserva ni al email', async () => {
     const to = emailOf('badphone');
-    const customerId = await customer('Teléfono roto', { email: to, phone: 'abc', consent: true });
+    const customerId = await customer('Teléfono roto', { email: to, phone: `abc${run}`, consent: true });
     const id = await booking(customerId);
     await drain();
     const rows = await outbox(id);
@@ -153,7 +162,7 @@ describe('despachador de avisos', () => {
     const recipients = await Promise.all(
       Array.from({ length: 6 }, async (_, i) => {
         const to = emailOf(`par${i}`);
-        const phone = `+4179112${String(i).padStart(4, '0')}`;
+        const phone = newPhone();
         const id = await booking(await customer(`Par ${i}`, { email: to, phone, consent: true }));
         return { to, id, phone };
       }),
@@ -170,14 +179,14 @@ describe('despachador de avisos', () => {
 
   it('REQ-016: cancelar avisa por email y por SMS con consentimiento; modificar avisa como cambio', async () => {
     const to = emailOf('cancel');
-    const customerId = await customer('Cancelada', { email: to, phone: '+41791110031', consent: true, locale: 'de' });
+    const customerId = await customer('Cancelada', { email: to, phone: newPhone(), consent: true, locale: 'de' });
     const id = await booking(customerId);
     await drain();
     await sql`update public.bookings set status = 'cancelled', cancelled_at = now() where id = ${id}`;
     await drain();
-    const subjects = (await mailsTo(to)).map((m) => m.Subject).sort();
+    const subjects = (await mailsTo(to, 2)).map((m) => m.Subject).sort();
     expect(subjects.some((s) => s.startsWith('Reservierung storniert'))).toBe(true);
-    const cancelMail = (await mailsTo(to)).find((m) => m.Subject.startsWith('Reservierung storniert'));
+    const cancelMail = (await mailsTo(to, 2)).find((m) => m.Subject.startsWith('Reservierung storniert'));
     const body = await mailBody(cancelMail?.ID ?? '');
     expect(body.HTML).not.toContain('/booking/'); // la cancelación no lleva enlace
     const sms = await sql<{ body: string }[]>`select s.body from private.sms_simulated s join public.notification_outbox o on o.id = s.outbox_id where o.booking_id = ${id} and o.kind = 'cancellation'`;
@@ -185,9 +194,9 @@ describe('despachador de avisos', () => {
   });
 
   it('REQ-018: el recordatorio de 48 h sale una sola vez, solo por SMS y solo si se creó con antelación suficiente', async () => {
-    const phone = '+41791110041';
+    const phone = newPhone();
     const ok = await booking(await customer('Recordar', { email: emailOf('rem'), phone, consent: true, locale: 'de' }), { startsInHours: 40, createdDaysAgo: 5 });
-    const late = await booking(await customer('Reciente', { phone: '+41791110042', consent: true }), { startsInHours: 41, createdDaysAgo: 0 });
+    const late = await booking(await customer('Reciente', { phone: newPhone(), consent: true }), { startsInHours: 41, createdDaysAgo: 0 });
     await drain();
     await sql`select private.enqueue_reminders()`;
     await sql`select private.enqueue_reminders()`; // idempotente
@@ -201,7 +210,7 @@ describe('despachador de avisos', () => {
   });
 
   it('REQ-021: tras retirar el consentimiento ya no salen SMS, ni de los ya encolados', async () => {
-    const customerId = await customer('Retira', { email: emailOf('wd'), phone: '+41791110051', consent: true });
+    const customerId = await customer('Retira', { email: emailOf('wd'), phone: newPhone(), consent: true });
     const id = await booking(customerId);
     const token = 'tok-' + randomUUID();
     await sql`insert into private.booking_tokens (token_hash, booking_id, expires_at) values (sha256(convert_to(${token}, 'UTF8')), ${id}, now() + interval '21 days')`;
