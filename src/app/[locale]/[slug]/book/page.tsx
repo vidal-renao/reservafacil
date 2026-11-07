@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { bookPublicAction } from '@/app/[locale]/public-actions';
 import { SlotPicker } from '@/components/slot-picker';
+import { SubmitButton } from '@/components/submit-button';
 import { Link } from '@/i18n/navigation';
 import { getCurrentUser } from '@/lib/auth';
 import { canCustomerChange } from '@/lib/booking-rules';
@@ -41,7 +42,7 @@ export default async function BookPage({ params, searchParams }: { params: Promi
       {error ? (
         <p role="alert" className="notice error">
           {t(`errors.${error}`)}
-          {error === 'rateLimited' && profile.company.phone ? ` ${t('callSalon', { phone: profile.company.phone })}` : ''}
+          {(error === 'rateLimited' || error === 'tooManyActive') && profile.company.phone ? ` ${t('callSalon', { phone: profile.company.phone })}` : ''}
         </p>
       ) : null}
     </>
@@ -124,7 +125,7 @@ export default async function BookPage({ params, searchParams }: { params: Promi
             </label>
             <label>
               {t('email')}
-              <input name="email" type="email" required maxLength={254} autoComplete="email" defaultValue={user?.email ?? ''} />
+              <input name="email" type="email" required maxLength={254} autoComplete="email" defaultValue={user?.email ?? ''} readOnly={Boolean(user?.email)} />
             </label>
             <label>
               {t('phone')}
@@ -134,7 +135,7 @@ export default async function BookPage({ params, searchParams }: { params: Promi
               <input type="checkbox" name="smsConsent" />
               {t('smsConsent')}
             </label>
-            <button type="submit">{t('submit')}</button>
+            <SubmitButton>{t('submit')}</SubmitButton>
           </form>
         ) : null}
       </SlotPicker>

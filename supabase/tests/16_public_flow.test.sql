@@ -4,7 +4,7 @@
 --  · get_service_staff: empleados que pueden hacer un servicio (solo nombres)
 --  · available_slots_for_change / available_days_for_change: huecos para modificar, sin contar la propia reserva (REQ-033)
 begin;
-select plan(47);
+select plan(51);
 
 create schema tap_h;
 grant usage on schema tap_h to anon, authenticated;
@@ -171,6 +171,32 @@ select is((select count(*)::int from public.available_slots_for_change(null, tap
 select is((select count(*)::int from public.available_slots_for_change(null, null, null, tap_h.u('eAna'), (select d from k))), 0, 'sin argumentos');
 select is((select count(*)::int from public.available_slots_for_change('tok-chg', null, null, null, (select d from k))), 0, 'sin empleado (en la modificación no hay «cualquiera»)');
 select is((select count(*)::int from public.available_slots_for_change('tok-chg', null, null, tap_h.u('eBob'), (select d from k))), 0, 'empleado de otra empresa');
+
+-- El límite de 12 h es exacto (now() no cambia dentro de la transacción): con 12 h justas se ofrece; con 12 h menos un segundo, no.
+insert into public.employees (id, company_id, user_id, display_name, active) values (tap_h.u('eAll'), tap_h.u('cA'), null, 'Todo el día', true), (tap_h.u('eAll2'), tap_h.u('cA'), null, 'Todo el día 2', true);
+insert into public.employee_services (company_id, employee_id, service_id) select tap_h.u('cA'), tap_h.u(e), tap_h.u('sCorte') from unnest(array['eAll', 'eAll2']) e;
+insert into public.weekly_schedules (company_id, employee_id, weekday, start_min, end_min) select tap_h.u('cA'), tap_h.u(e), d, 0, 1440 from unnest(array['eAll', 'eAll2']) e, generate_series(1, 7) d;
+insert into public.bookings (id, company_id, customer_id, employee_id, service_id, period, source) values
+  (tap_h.u('b12'), tap_h.u('cA'), tap_h.u('g3'), tap_h.u('eAll'), tap_h.u('sCorte'), tstzrange(now() + interval '12 hours', now() + interval '12 hours 30 minutes'), 'public'),
+  (tap_h.u('b11'), tap_h.u('cA'), tap_h.u('g3'), tap_h.u('eAll2'), tap_h.u('sCorte'), tstzrange(now() + interval '12 hours' - interval '1 second', now() + interval '12 hours 30 minutes' - interval '1 second'), 'public');
+insert into private.booking_tokens (token_hash, booking_id, expires_at) values
+  (sha256(convert_to('tok-12', 'UTF8')), tap_h.u('b12'), now() + interval '13 hours'),
+  (sha256(convert_to('tok-11', 'UTF8')), tap_h.u('b11'), now() + interval '13 hours');
+select cmp_ok((select count(*)::int from public.available_slots_for_change('tok-12', null, null, tap_h.u('eAll'), ((now() + interval '36 hours') at time zone 'Europe/Zurich')::date)), '>', 0, 'a exactamente 12 h todavía se ofrecen huecos (igual que cancelar con 12 h justas)');
+select is((select count(*)::int from public.available_slots_for_change('tok-11', null, null, tap_h.u('eAll2'), ((now() + interval '36 hours') at time zone 'Europe/Zurich')::date)), 0, 'a 12 h menos un segundo no se ofrece nada');
+
+-- Una ficha ligada a OTRA cuenta con el mismo email no es de la cuenta verificada (solo las de invitado, sin cuenta).
+insert into public.customers (id, company_id, user_id, name, email) values (tap_h.u('g6'), tap_h.u('cA'), tap_h.u('uOther'), 'Ficha de otra cuenta', 'v@test.local');
+insert into public.bookings (id, company_id, customer_id, employee_id, service_id, period, source) values
+  (tap_h.u('bX'), tap_h.u('cA'), tap_h.u('g6'), tap_h.u('eBerta'), tap_h.u('sCorte'), (select tstzrange(n9 + interval '240 minutes', n9 + interval '270 minutes') from k), 'public');
+insert into r values ('v_bound_other', public.cancel_as_customer(null, tap_h.u('uV'), tap_h.u('bX')));
+select is((select v->>'code' from r where k = 'v_bound_other'), 'not_found', 'una cuenta verificada no actúa sobre una ficha ligada a otra cuenta, aunque el email coincida');
+
+-- get_customer_booking no devuelve datos personales del cliente: solo lo necesario.
+select is(
+  (select array_agg(key order by key) from public.get_customer_booking('tok-chg', null, null) j, jsonb_object_keys(j->'booking') key),
+  array['company', 'company_id', 'employee', 'employee_id', 'end', 'id', 'service', 'service_id', 'start', 'status'],
+  'get_customer_booking: solo datos de la reserva, sin nombre, email ni teléfono del cliente');
 
 -- Perfil y mis reservas ---------------------------------------------------------------------------------------------------
 create temp table p as select public.get_public_profile('salon-a') as v;

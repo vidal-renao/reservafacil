@@ -24,6 +24,8 @@ const config: NextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
         ],
       },
+      // Las pantallas de «mis reservas» llevan datos personales: tampoco se guardan en cachés.
+      { source: '/:locale/account/:path*', headers: [{ key: 'Cache-Control', value: 'no-store' }] },
       ...tokenPages.map((source) => ({
         source,
         headers: [

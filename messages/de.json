@@ -11,7 +11,7 @@
     "email": "E-Mail",
     "password": "Passwort",
     "genericError": "Das hat nicht geklappt. Bitte versuchen Sie es erneut.",
-    "unexpectedError": "Es ist ein unerwarteter Fehler aufgetreten. Ihre Daten sind nicht verloren: Sie können es erneut versuchen oder zur Startseite zurückkehren.",
+    "unexpectedError": "Es ist ein unerwarteter Fehler aufgetreten. Sie können es erneut versuchen oder zur Startseite zurückkehren. Falls Sie gerade gebucht haben, prüfen Sie bitte Ihre Reservierung, bevor Sie es erneut versuchen.",
     "tryAgain": "Erneut versuchen",
     "backHome": "Zur Startseite"
   },

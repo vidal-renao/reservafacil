@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildMonth, monthBounds, monthOf, shiftMonth } from '../../src/lib/calendar-grid';
-import { clientIp } from '../../src/lib/client-ip';
+import { clientIp, trustedProxyHops } from '../../src/lib/client-ip';
 import { resolvePicker } from '../../src/lib/picker';
 import { bookPublicSchema, changeBookingSchema, monthParamSchema } from '../../src/lib/public-schemas';
 
@@ -86,6 +86,25 @@ describe('IP del cliente (límite por IP de REQ-028)', () => {
     expect(clientIp(headers({ 'x-forwarded-for': '' }))).toBe('unknown');
     expect(clientIp(headers({}))).toBe('unknown');
     expect(clientIp(headers({ 'x-forwarded-for': `${'1'.repeat(300)}` }))).toBe('unknown');
+  });
+
+  it('una IPv6 con zona no es una dirección real: no se usa como clave (se podría rotar la zona para esquivar el límite)', () => {
+    expect(clientIp(headers({ 'x-forwarded-for': 'fe80::1%a' }))).toBe('unknown');
+    expect(clientIp(headers({ 'x-forwarded-for': 'fe80::1%eth0' }))).toBe('unknown');
+  });
+
+  it('con varios proxies de confianza se cuenta desde el final; con menos entradas que proxies, grupo común', () => {
+    const two = headers({ 'x-forwarded-for': '9.9.9.9, 198.51.100.5, 10.0.0.1' });
+    expect(clientIp(two, 1)).toBe('10.0.0.1');
+    expect(clientIp(two, 2)).toBe('198.51.100.5');
+    expect(clientIp(two, 3)).toBe('9.9.9.9');
+    expect(clientIp(headers({ 'x-forwarded-for': '198.51.100.5' }), 2)).toBe('unknown');
+  });
+
+  it('TRUSTED_PROXY_HOPS: entero entre 1 y 5, por defecto 1', () => {
+    expect(trustedProxyHops({})).toBe(1);
+    expect(trustedProxyHops({ TRUSTED_PROXY_HOPS: '2' })).toBe(2);
+    for (const bad of ['0', '6', '-1', '1.5', 'x', '']) expect(trustedProxyHops({ TRUSTED_PROXY_HOPS: bad })).toBe(1);
   });
 
   it('usa x-real-ip solo si no hay x-forwarded-for', () => {

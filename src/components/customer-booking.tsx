@@ -1,6 +1,8 @@
 import { getTranslations } from 'next-intl/server';
+import { z } from 'zod';
 import { cancelCustomerAction, changeCustomerAction, type CustomerCtx } from '@/app/[locale]/public-actions';
 import { SlotPicker } from '@/components/slot-picker';
+import { SubmitButton } from '@/components/submit-button';
 import { Link, redirect } from '@/i18n/navigation';
 import { getCurrentUser } from '@/lib/auth';
 import { canCustomerChange } from '@/lib/booking-rules';
@@ -26,7 +28,8 @@ async function load(locale: Locale, ctx: CustomerCtx) {
     const user = await getCurrentUser();
     if (!user) return redirect({ href: { pathname: '/login', query: { next: `/${locale}/account/${ctx.bookingId}` } }, locale });
     userId = user.id;
-    bookingId = /^[0-9a-f-]{36}$/i.test(ctx.bookingId) ? ctx.bookingId : null;
+    const parsed = z.uuid().safeParse(ctx.bookingId);
+    bookingId = parsed.success ? parsed.data : null;
   }
   const result = await serviceRpc().getCustomerBooking(token, userId, bookingId);
   return { token, userId, bookingId, booking: result.ok ? (result.booking ?? null) : null };
@@ -60,22 +63,22 @@ export async function CustomerBookingView({ locale, ctx, query }: { locale: Loca
   return (
     <>
       <h1>{t('title')}</h1>
-      {first(query.new) ? (
+      {first(query.new) && booking.status === 'confirmed' ? (
         <p role="status" className="notice ok">
           {t('created')}
         </p>
       ) : null}
-      {first(query.changed) ? (
+      {first(query.changed) && booking.status === 'confirmed' ? (
         <p role="status" className="notice ok">
           {t('changed')}
         </p>
       ) : null}
-      {first(query.unchanged) ? (
+      {first(query.unchanged) && booking.status === 'confirmed' ? (
         <p role="status" className="notice ok">
           {t('unchanged')}
         </p>
       ) : null}
-      {first(query.cancelled) ? (
+      {first(query.cancelled) && booking.status === 'cancelled' ? (
         <p role="status" className="notice ok">
           {t('cancelled')}
         </p>
@@ -124,7 +127,7 @@ export async function CustomerBookingView({ locale, ctx, query }: { locale: Loca
           <p role="alert" className="notice error">
             {t('confirmCancel')}
           </p>
-          <button type="submit">{t('confirmYes')}</button>
+          <SubmitButton>{t('confirmYes')}</SubmitButton>
           <Link href={base}>{t('confirmNo')}</Link>
         </form>
       ) : changeable ? (
@@ -239,7 +242,7 @@ export async function CustomerChangeView({ locale, ctx, query }: { locale: Local
                 {phone ? ` ${b('callSalon', { phone })}` : ''}
               </p>
             )}
-            <button type="submit">{t('changeSubmit')}</button>
+            <SubmitButton>{t('changeSubmit')}</SubmitButton>
           </form>
         ) : null}
       </SlotPicker>

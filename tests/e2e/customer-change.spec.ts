@@ -213,6 +213,38 @@ test('REQ-033: si el hueco nuevo se ocupa antes de confirmar se avisa y la reser
   await expect(page.getByRole('link', { name: '10:00', exact: true })).toHaveCount(0); // se refresca
 });
 
+test('REQ-015/033: pasadas las 12 h el servidor rechaza modificar aunque la página siguiera mostrando el formulario', async ({ browser }) => {
+  const s = await salon();
+  const start = new Date(Date.now() + 12 * 3_600_000 + 20_000).toISOString();
+  const { id, token } = await bookingWithToken(s, { start });
+  const page = await visitor(browser);
+  // Mañana hay huecos todo el día en el salón de este test.
+  await sql`delete from public.weekly_schedules where company_id = ${s.company.id}`;
+  for (const employeeId of [s.ana, s.berta]) for (let weekday = 1; weekday <= 7; weekday += 1) await addSchedule(s.company.id, employeeId, weekday, 0, 1440);
+  const tomorrow = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich' }).format(new Date(Date.now() + 2 * 86_400_000));
+  await page.goto(`/de/booking/${token}/change?employee=${s.berta}&month=${tomorrow.slice(0, 7)}&day=${tomorrow}`);
+  await page.getByRole('link', { name: /^\d{2}:\d{2}$/ }).first().click();
+  const submit = page.getByRole('button', { name: 'Termin verschieben' });
+  await expect(submit).toBeVisible();
+  await page.waitForTimeout(22_000);
+  await submit.click();
+  await expect(page.locator('main').getByRole('alert')).toContainText('12 Stunden');
+  await expect(page.locator('main')).toContainText('+41 44 000 00 00');
+  expect((await sql<{ status: string }[]>`select status from public.bookings where id = ${id}`)[0]?.status).toBe('confirmed');
+  expect((await sql<{ n: number }[]>`select count(*)::int as n from public.bookings where company_id = ${s.company.id}`)[0]?.n).toBe(1);
+});
+
+test('los avisos de la dirección no inventan un estado: «cancelada» solo sobre una reserva cancelada', async ({ browser }) => {
+  const s = await salon();
+  const start = await localInstant(mondayOf(2), '10:00');
+  const { token } = await bookingWithToken(s, { start });
+  const page = await visitor(browser);
+  await page.goto(`/de/booking/${token}?cancelled=1&changed=1&new=1`);
+  await expect(page.locator('main')).not.toContainText('Reservierung storniert');
+  await expect(page.locator('main')).not.toContainText('Reservierung verschoben');
+  await expect(page.locator('main')).toContainText('Bestätigt');
+});
+
 test('REQ-015/033: a menos de 12 h no se ofrece modificar, y un hueco nuevo a menos de 12 h lleva su aviso', async ({ browser }) => {
   const s = await salon();
   const near = new Date(Date.now() + 3 * 3_600_000).toISOString();
@@ -256,6 +288,14 @@ test('REQ-004: una cuenta con el email verificado ve, modifica y cancela su rese
   await expect(owner.locator('main').getByRole('status')).toContainText('storniert');
   const newest = chain[1]?.id ?? '';
   expect((await sql<{ status: string }[]>`select status from public.bookings where id = ${newest}`)[0]?.status).toBe('cancelled');
+
+  // Un identificador raro en la dirección da «no encontrada», nunca la pantalla de error.
+  for (const weird of ['-'.repeat(36), 'a'.repeat(36)]) {
+    await owner.goto(`/de/account/${weird}`);
+    await expect(owner.locator('main').getByRole('alert')).toContainText('ungültig');
+    await owner.goto(`/de/account/${weird}/change`);
+    await expect(owner.locator('main').getByRole('alert')).toContainText('ungültig');
+  }
 
   // Otra cuenta: ni la ve en su lista ni abre su detalle.
   const otherEmail = uniqueEmail('otra');

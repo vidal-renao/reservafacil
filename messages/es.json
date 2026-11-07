@@ -11,7 +11,7 @@
     "email": "Correo electrónico",
     "password": "Contraseña",
     "genericError": "No ha funcionado. Inténtalo de nuevo.",
-    "unexpectedError": "Ha ocurrido un error inesperado. No se han perdido tus datos: puedes intentarlo de nuevo o volver al inicio.",
+    "unexpectedError": "Ha ocurrido un error inesperado. Puedes intentarlo de nuevo o volver al inicio. Si estabas reservando, comprueba tu reserva antes de volver a intentarlo.",
     "tryAgain": "Intentar de nuevo",
     "backHome": "Volver al inicio"
   },

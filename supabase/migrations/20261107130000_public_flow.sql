@@ -87,8 +87,8 @@ $$;
 
 revoke all on function private.free_slots(uuid, uuid, uuid, date, date, timestamptz, integer, uuid) from public, anon, authenticated, service_role;
 
--- 2. La cuenta del cliente actúa sobre las reservas de invitado de su email VERIFICADO (ADR-0004, decisión 7). Antes
---    solo coincidía el user_id: la cuenta las veía en «mis reservas» pero cancelar o modificar daba not_found.
+-- 2. La cuenta del cliente actúa (cancelar, modificar) sobre las reservas de invitado de su email VERIFICADO (ADR-0004,
+--    decisión 7). «Mis reservas» ya las mostraba; resolve_customer_booking solo comparaba el user_id, así que actuar daba not_found.
 create or replace function private.resolve_customer_booking(p_token text, p_user uuid, p_booking uuid) returns uuid
 language plpgsql
 stable

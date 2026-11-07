@@ -23,10 +23,10 @@ export type CustomerCtx = { kind: 'token'; token: string } | { kind: 'account'; 
 
 const basePath = (ctx: CustomerCtx): string => (ctx.kind === 'token' ? `/booking/${ctx.token}` : `/account/${ctx.bookingId}`);
 
-async function identity(ctx: CustomerCtx, go: ReturnType<typeof goer>): Promise<{ token: string | null; userId: string | null; bookingId: string | null }> {
+async function identity(locale: Locale, ctx: CustomerCtx, go: ReturnType<typeof goer>): Promise<{ token: string | null; userId: string | null; bookingId: string | null }> {
   if (ctx.kind === 'token') return { token: ctx.token, userId: null, bookingId: null };
   const user = await getCurrentUser();
-  if (!user) return go('/login', { next: `/account/${ctx.bookingId}` });
+  if (!user) return go('/login', { next: `/${locale}/account/${ctx.bookingId}` });
   const bookingId = z.uuid().safeParse(ctx.bookingId);
   return { token: null, userId: user.id, bookingId: bookingId.success ? bookingId.data : null };
 }
@@ -68,7 +68,8 @@ export async function bookPublicAction(locale: Locale, slug: string, form: FormD
     employeeId: input.employee,
     start: input.start,
     name: input.name,
-    email: input.email,
+    // Con sesión, el email de la reserva es el de la cuenta (la ficha conserva el de la primera reserva): un solo email por cuenta.
+    email: user?.email ? user.email.trim().toLowerCase() : input.email,
     phone: input.phone,
     locale,
     smsConsent: input.smsConsent,
@@ -89,7 +90,7 @@ export async function bookPublicAction(locale: Locale, slug: string, form: FormD
 export async function cancelCustomerAction(locale: Locale, ctx: CustomerCtx): Promise<void> {
   const go = goer(locale);
   const base = basePath(ctx);
-  const who = await identity(ctx, go);
+  const who = await identity(locale, ctx, go);
   const result = await serviceRpc().cancelAsCustomer(who.token, who.userId, who.bookingId);
   // El límite de 12 h lo aplica el servidor: aunque la página siguiera mostrando el botón, aquí se rechaza.
   if (result.ok) return go(base, { cancelled: '1' });
@@ -115,7 +116,7 @@ export async function changeCustomerAction(locale: Locale, ctx: CustomerCtx, for
   const parsed = changeBookingSchema.safeParse({ start: field(form, 'start'), employeeId: field(form, 'employeeId') });
   if (!parsed.success) return go(change, { ...back, error: 'invalid' });
 
-  const who = await identity(ctx, go);
+  const who = await identity(locale, ctx, go);
   const result = await serviceRpc().rescheduleAsCustomer(parsed.data.start, who.token, who.userId, who.bookingId, parsed.data.employeeId);
   if (result.ok) {
     if (result.changed === false) return go(base, { unchanged: '1' });
