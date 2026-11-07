@@ -1,6 +1,7 @@
 # SPEC-002: Reservas por WhatsApp
 
-**Estado:** Proposed, pendiente de aprobación del propietario. No forma parte de SPEC-001 ni del plan de la fase 2.
+**Estado:** Approved por el propietario el 2026-11-07 («aprobado todo»), con las decisiones de la sección 4 tal como se recomendaron. No forma parte de SPEC-001 ni del plan de la fase 2: es un cambio de alcance con su propio calendario (sección 7).
+**Límite de la aprobación:** no autoriza el proveedor real, gastos ni despliegue. La fase 3 sigue exigiendo autorización expresa (constitución 9) y revisión legal.
 **Fecha:** 2026-11-07
 **Origen:** petición del propietario en chat el 2026-11-07: «implementamos por WhatsApp para hacer la reserva».
 **Autor:** coordinator. Sin revisión independiente.
@@ -31,11 +32,11 @@ Resumen de una búsqueda web del 2026-11-07. Las cifras de terceros discrepan; h
 
 | ID | Decisión | Recomendación |
 |---|---|---|
-| D-W1 | ¿Un número de WhatsApp para toda la plataforma o uno por peluquería? | Uno de la plataforma al principio. Evita que cada salón tenga que verificar su empresa en Meta. La empresa se elige en el chat o con un enlace `wa.me/...?text=slug`. |
-| D-W2 | ¿Quién paga los mensajes? | Hay que decidirlo antes de construir. Mientras no haya pagos (SPEC-001), cualquier coste es de la plataforma. Propuesta: solo plantillas imprescindibles y límites estrictos por teléfono y empresa. |
-| D-W3 | ¿Proveedor? | Se decide en la fase 0 con tarifas oficiales de Meta y de los proveedores. Por defecto, proveedor simulado en local, igual que los SMS. |
-| D-W4 | ¿Chat guiado con botones y listas o lenguaje libre? | Guiado con botones y listas. Es determinista, se puede probar y no depende de un modelo de lenguaje. El lenguaje libre queda fuera. |
-| D-W5 | ¿El teléfono de WhatsApp sustituye a la verificación de email? | Parcialmente: Meta verifica el número, por lo que es un identificador más fuerte que un email sin verificar y reduce el riesgo aceptado en T-03. No sustituye a la cuenta de email para ver reservas en la web. |
+| D-W1 | ¿Un número de WhatsApp para toda la plataforma o uno por peluquería? | **Aprobada:** uno de la plataforma al principio. Evita que cada salón tenga que verificar su empresa en Meta. La empresa se elige en el chat o con un enlace `wa.me/...?text=slug`. |
+| D-W2 | ¿Quién paga los mensajes? | **Aprobada como propuesta:** coste de la plataforma, con límites estrictos. El importe real se confirma en F0 con tarifas oficiales. Hay que decidirlo antes de construir. Mientras no haya pagos (SPEC-001), cualquier coste es de la plataforma. Propuesta: solo plantillas imprescindibles y límites estrictos por teléfono y empresa. |
+| D-W3 | ¿Proveedor? | **Pendiente a propósito:** se decide en la fase 0 con tarifas oficiales de Meta y de los proveedores. Por defecto, proveedor simulado en local, igual que los SMS. |
+| D-W4 | ¿Chat guiado con botones y listas o lenguaje libre? | **Aprobada:** guiado con botones y listas. Es determinista, se puede probar y no depende de un modelo de lenguaje. El lenguaje libre queda fuera. |
+| D-W5 | ¿El teléfono de WhatsApp sustituye a la verificación de email? | **Aprobada:** parcialmente: Meta verifica el número, por lo que es un identificador más fuerte que un email sin verificar y reduce el riesgo aceptado en T-03. No sustituye a la cuenta de email para ver reservas en la web. |
 
 ## 5. Requisitos propuestos
 
@@ -104,10 +105,12 @@ Estimación de tareas: unas tres. No se planifican hasta que apruebes la especif
 | W-6 | Duplicados por reintentos del webhook | Clave de idempotencia por identificador de mensaje |
 | W-7 | La conversación en chat se vuelve sobreingeniería | Solo botones y listas; sin lenguaje libre (D-W4) |
 
-## 9. Qué necesito de ti
+## 9. Aprobación (2026-11-07)
 
-1. **Aprobar o corregir esta especificación.** En particular el nivel C y que el chat sea guiado.
-2. **D-W1 y D-W2:** número único de la plataforma y quién asume el coste de los mensajes.
-3. Confirmar que el nivel A (enlace `wa.me`) no te basta, o si quieres añadirlo ya como mejora pequeña mientras tanto.
+1. Especificación aprobada, con el nivel C y el chat guiado.
+2. D-W1 y D-W2 aprobadas como se propusieron. D-W3 se resuelve en F0.
+3. Nivel A (enlace `wa.me` en el perfil público): incluido como mejora pequeña. **Pending:** implementarlo con el flujo público (T-07) o justo después; no necesita proveedor ni coste.
+
+De esta aprobación queda **Pending**: tarifas y proveedor (F0), y la revisión legal y la autorización expresa antes de F3.
 
 © VIDAL ECOSYSTEM

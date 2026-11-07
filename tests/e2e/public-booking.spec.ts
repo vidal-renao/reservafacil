@@ -210,6 +210,17 @@ test('una petición forzada (hora pasada, servicio de otra empresa, empleado aje
   expect(total[0]?.n).toBe(0);
 });
 
+test('un hueco manipulado en la dirección (que no está en la lista) no abre el formulario', async ({ browser }) => {
+  const s = await salon();
+  const monday = nextMonday();
+  const page = await visitor(browser);
+  for (const slot of ['2031-01-01T03:00:00.000Z', `${monday}T03:00:00.000Z`, 'basura']) {
+    await page.goto(`${bookUrl(s, monday)}&slot=${slot}`);
+    await expect(page.getByRole('link', { name: '09:00', exact: true })).toBeVisible(); // la página sigue ofreciendo los huecos reales
+    await expect(page.getByRole('button', { name: 'Verbindlich buchen' })).toHaveCount(0);
+  }
+});
+
 test('NFR-004: datos inválidos dan un mensaje claro sin perder el sitio y no crean nada', async ({ browser }) => {
   const s = await salon();
   const page = await visitor(browser);

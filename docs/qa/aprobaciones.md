@@ -16,7 +16,7 @@ Auditoría y aprobación de T-01 a T-06 ordenadas por el propietario en chat el 
 ## Decisiones del propietario (2026-11-07)
 
 1. **Email sin verificar y límite de 3 reservas activas (T-03, punto 4):** se **acepta el riesgo** en la v1. Queda anotado como riesgo conocido para revisar antes de producción.
-2. **Reserva por WhatsApp:** el propietario quiere implementarla. **Proposed, no aprobada como requisito:** no está en SPEC-001 ni en el plan. Antes de planificarla hay que definir la especificación (el cliente reserva por WhatsApp, ¿con qué proveedor, a qué coste, y cómo se aplican los mismos límites y reglas de solape?). Se tratará como un cambio de alcance con su propia puerta; no se construye hasta entonces.
+2. **Reserva por WhatsApp:** SPEC-002 **aprobada** por el propietario el 2026-11-07 («aprobado todo»), con D-W1, D-W2, D-W4 y D-W5 como se recomendaron y D-W3 (proveedor) para la fase 0. Incluye el enlace `wa.me` del nivel A como mejora pequeña (**Pending**). **No autoriza** proveedor real, gasto ni despliegue: la fase 3 exige autorización expresa y revisión legal.
 3. **Confirmación y recuperación por enlace (T-05, punto 1):** el propietario pide una solución intermedia **sin coste de proveedor**. Se interpreta como una página intermedia con botón, que no consume el token hasta que la persona pulsa. **Pending:** implementar; interpretación por confirmar.
 4. **Cancelar y reasignar en el panel (ADR-0005):** se **añade confirmación**. **Pending:** implementar, junto con T-08.
 

@@ -37,10 +37,12 @@
 
 ## Decisiones abiertas
 
-- Reserva por WhatsApp: borrador `specs/002-reservas-whatsapp.md` (Proposed, 2026-11-07), pendiente de tu aprobación. No se planifica antes.
+- D-W3 (proveedor de WhatsApp): se decide en la fase 0 de SPEC-002 con tarifas oficiales.
 - Interpretación por confirmar: página intermedia con botón en los enlaces de confirmación (T-05), sin coste de proveedor.
 
 ## Aceptado el 2026-11-07
+
+- **SPEC-002 (reserva por WhatsApp) aprobada**, con D-W1, D-W2, D-W4 y D-W5 como recomendadas. Fases: F0 decisiones, F1 núcleo después de T-08, F2 gestión, F3 proveedor real (exige autorización expresa y revisión legal; nada de gasto ni despliegue hasta entonces). Pending: enlace `wa.me` del nivel A, junto a T-07.
 
 - Riesgo de agotar el límite de reservas por email sin verificarlo (T-03).
 - Pending: confirmación al cancelar y reasignar en el panel (ADR-0005), junto con T-08.

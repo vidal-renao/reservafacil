@@ -39,6 +39,12 @@ describe('calendario mensual (REQ-034)', () => {
     expect(state('2026-11-30')).toBe('beyond'); // fuera del horizonte, aunque estuviera en la lista
   });
 
+  it('el último día del horizonte se puede elegir y el siguiente no', () => {
+    const cells = buildMonth('2026-11', new Set(['2026-11-29', '2026-11-30']), '2026-11-06', '2026-11-29').flat();
+    expect(cells.find((c) => c.date === '2026-11-29')?.state).toBe('available');
+    expect(cells.find((c) => c.date === '2026-11-30')?.state).toBe('beyond');
+  });
+
   it('el día de hoy con huecos se puede elegir', () => {
     const cells = buildMonth('2026-11', new Set(['2026-11-06']), '2026-11-06', '2027-01-05').flat();
     expect(cells.find((c) => c.date === '2026-11-06')?.state).toBe('available');

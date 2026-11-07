@@ -4,7 +4,7 @@
 --  · get_service_staff: empleados que pueden hacer un servicio (solo nombres)
 --  · available_slots_for_change / available_days_for_change: huecos para modificar, sin contar la propia reserva (REQ-033)
 begin;
-select plan(51);
+select plan(53);
 
 create schema tap_h;
 grant usage on schema tap_h to anon, authenticated;
@@ -183,6 +183,8 @@ insert into private.booking_tokens (token_hash, booking_id, expires_at) values
   (sha256(convert_to('tok-12', 'UTF8')), tap_h.u('b12'), now() + interval '13 hours'),
   (sha256(convert_to('tok-11', 'UTF8')), tap_h.u('b11'), now() + interval '13 hours');
 select cmp_ok((select count(*)::int from public.available_slots_for_change('tok-12', null, null, tap_h.u('eAll'), ((now() + interval '36 hours') at time zone 'Europe/Zurich')::date)), '>', 0, 'a exactamente 12 h todavía se ofrecen huecos (igual que cancelar con 12 h justas)');
+select cmp_ok((select count(*)::int from public.available_days_for_change('tok-12', null, null, tap_h.u('eAll'), ((now() + interval '36 hours') at time zone 'Europe/Zurich')::date, ((now() + interval '36 hours') at time zone 'Europe/Zurich')::date)), '>', 0, 'available_days_for_change: a exactamente 12 h se ofrece el día');
+select is((select count(*)::int from public.available_days_for_change('tok-11', null, null, tap_h.u('eAll2'), ((now() + interval '36 hours') at time zone 'Europe/Zurich')::date, ((now() + interval '36 hours') at time zone 'Europe/Zurich')::date)), 0, 'available_days_for_change: a 12 h menos un segundo no se ofrece ningún día');
 select is((select count(*)::int from public.available_slots_for_change('tok-11', null, null, tap_h.u('eAll2'), ((now() + interval '36 hours') at time zone 'Europe/Zurich')::date)), 0, 'a 12 h menos un segundo no se ofrece nada');
 
 -- Una ficha ligada a OTRA cuenta con el mismo email no es de la cuenta verificada (solo las de invitado, sin cuenta).

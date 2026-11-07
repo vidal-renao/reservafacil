@@ -1,0 +1,9 @@
+D7	detectada	available_days_for_change ofrece días a menos de 12 h
+U1	detectada	IP del cliente: primera entrada de x-forwarded-for en lugar de la última
+U3	detectada	calendario: el último día del horizonte no se puede elegir
+E2	SOBREVIVE	un hueco que no está en la lista se acepta al reservar
+
+3 de 4 detectadas
+E2	detectada	un hueco que no está en la lista se acepta al reservar
+
+1 de 1 detectadas
