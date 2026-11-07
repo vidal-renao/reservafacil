@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildMonth, monthBounds, monthOf, shiftMonth } from '../../src/lib/calendar-grid';
 import { clientIp } from '../../src/lib/client-ip';
+import { resolvePicker } from '../../src/lib/picker';
 import { bookPublicSchema, changeBookingSchema, monthParamSchema } from '../../src/lib/public-schemas';
 
 const id = '3f0c9f0e-6a40-4b8e-9c1e-0d9f7a1b2c3d';
@@ -119,5 +120,47 @@ describe('esquemas del flujo público', () => {
   it('el mes de la dirección tiene formato AAAA-MM', () => {
     expect(monthParamSchema.safeParse('2026-11').success).toBe(true);
     for (const bad of ['2026-13', '2026-00', '26-11', '2026-1', '2026-11-01', '', 'x']) expect(monthParamSchema.safeParse(bad).success).toBe(false);
+  });
+});
+
+describe('estado del selector de huecos', () => {
+  const a = '3f0c9f0e-6a40-4b8e-9c1e-0d9f7a1b2c3d';
+  const b = '4f0c9f0e-6a40-4b8e-9c1e-0d9f7a1b2c3d';
+  const base = { today: '2026-11-06', lastBookable: '2027-01-05', allowAny: true, defaultEmployee: null, staffIds: [a, b] };
+
+  it('valores por defecto: cualquier empleado, el mes de hoy y ningún día', () => {
+    expect(resolvePicker({}, base)).toEqual({ employee: 'any', month: '2026-11', day: undefined });
+  });
+
+  it('respeta un empleado de la lista y descarta uno ajeno o inválido', () => {
+    expect(resolvePicker({ employee: b }, base).employee).toBe(b);
+    expect(resolvePicker({ employee: '5f0c9f0e-6a40-4b8e-9c1e-0d9f7a1b2c3d' }, base).employee).toBe('any');
+    expect(resolvePicker({ employee: 'basura' }, base).employee).toBe('any');
+  });
+
+  it('al modificar no hay «cualquiera»: se conserva el empleado actual o el primero', () => {
+    const change = { ...base, allowAny: false, defaultEmployee: b };
+    expect(resolvePicker({}, change).employee).toBe(b);
+    expect(resolvePicker({ employee: 'any' }, change).employee).toBe(b);
+    expect(resolvePicker({ employee: a }, change).employee).toBe(a);
+    expect(resolvePicker({}, { ...change, defaultEmployee: 'no-esta' }).employee).toBe(a);
+  });
+
+  it('el mes se acota al horizonte y un mes inválido cae en el de hoy', () => {
+    expect(resolvePicker({ month: '2026-12' }, base).month).toBe('2026-12');
+    expect(resolvePicker({ month: '2020-01' }, base).month).toBe('2026-11');
+    expect(resolvePicker({ month: '2030-01' }, base).month).toBe('2027-01');
+    expect(resolvePicker({ month: '2026-13' }, base).month).toBe('2026-11');
+    expect(resolvePicker({ month: 'x' }, base).month).toBe('2026-11');
+  });
+
+  it('el día debe estar en el mes elegido y dentro de [hoy, horizonte]', () => {
+    expect(resolvePicker({ month: '2026-12', day: '2026-12-10' }, base).day).toBe('2026-12-10');
+    expect(resolvePicker({ month: '2026-12', day: '2026-11-10' }, base).day).toBeUndefined();
+    expect(resolvePicker({ day: '2026-11-05' }, base).day).toBeUndefined();
+    expect(resolvePicker({ month: '2027-01', day: '2027-01-06' }, base).day).toBeUndefined();
+    expect(resolvePicker({ day: '2026-11-06' }, base).day).toBe('2026-11-06');
+    expect(resolvePicker({ day: 'basura' }, base).day).toBeUndefined();
+    expect(resolvePicker({ day: '2026-12-10' }, base)).toEqual({ employee: 'any', month: '2026-12', day: '2026-12-10' });
   });
 });

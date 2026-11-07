@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
-import { redirect } from '@/i18n/navigation';
+import { Link, redirect } from '@/i18n/navigation';
 import { getCurrentUser, isEmailVerified } from '@/lib/auth';
-import { formatDateTime, pageLocale } from '@/lib/page';
+import { first, formatDateTime, pageLocale, type SearchParams } from '@/lib/page';
 import { userRpc } from '@/lib/rpc';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
@@ -11,8 +11,9 @@ function startOf(period: string): string {
   return match?.[1]?.replace(' ', 'T') ?? '';
 }
 
-export default async function AccountPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AccountPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: SearchParams }) {
   const locale = await pageLocale(params);
+  const query = await searchParams;
   const t = await getTranslations({ locale, namespace: 'account' });
   const b = await getTranslations({ locale, namespace: 'booking' });
   const user = await getCurrentUser();
@@ -31,6 +32,11 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
           {t('unverified')}
         </p>
       ) : null}
+      {first(query.changed) ? (
+        <p role="status" className="notice ok">
+          {b('changed')}
+        </p>
+      ) : null}
       <h2>{t('bookings')}</h2>
       {bookings.length === 0 ? (
         <p>{t('noBookings')}</p>
@@ -44,6 +50,12 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
               <span>
                 {formatDateTime(startOf(booking.period), locale)} · {b(`status.${booking.status}`)}
               </span>
+              <Link
+                href={`/account/${booking.id}`}
+                aria-label={t('detailsFor', { service: booking.service_name, when: formatDateTime(startOf(booking.period), locale) })}
+              >
+                {t('details')}
+              </Link>
             </li>
           ))}
         </ul>

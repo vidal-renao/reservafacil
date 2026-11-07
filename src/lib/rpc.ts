@@ -24,6 +24,10 @@ const bookingByTokenResult = result.extend({
       end: z.string(),
       service: z.string(),
       employee: z.string(),
+      // Solo para el servidor (cambiar la reserva): la pantalla no los muestra.
+      company_id: z.uuid(),
+      service_id: z.uuid(),
+      employee_id: z.uuid(),
       company: z.object({ name: z.string(), slug: z.string(), phone: z.string().nullable() }),
     })
     .nullish(),
@@ -37,7 +41,12 @@ const bookingResult = result.extend({
 });
 const slotRow = z.object({ slot_start: z.string() });
 
+const dayRow = z.object({ day: z.string() });
+const staffResult = result.extend({ staff: z.array(z.object({ id: z.uuid(), name: z.string() })).nullish() });
+
 const publicProfileResult = result.extend({
+  company_id: z.uuid().nullish(),
+  horizon_days: z.number().int().nullish(),
   company: z.object({ name: z.string(), address: z.string().nullable(), phone: z.string().nullable() }).nullish(),
   services: z
     .array(z.object({ id: z.uuid(), name: z.string(), duration_min: z.number().int(), price_chf: z.union([z.number(), z.string()]).nullable() }))
@@ -51,6 +60,11 @@ const myBookingRow = z.object({
   service_name: z.string(),
   employee_name: z.string(),
   company_name: z.string(),
+  company_slug: z.string(),
+  company_phone: z.string().nullable(),
+  company_id: z.uuid(),
+  service_id: z.uuid(),
+  employee_id: z.uuid(),
 });
 
 export function userRpc(client: SupabaseServerClient) {
@@ -137,6 +151,89 @@ export function serviceRpc() {
       });
       if (response.error) throw new Error('accept_staff_invitation falló');
       return acceptStaffResult.parse(response.data);
+    },
+    /** Reserva pública (invitado o con cuenta). La empresa viene del slug en el servidor, nunca del formulario. */
+    async bookPublic(input: {
+      companyId: string;
+      serviceId: string;
+      employeeId: string | null;
+      start: string;
+      name: string;
+      email: string;
+      phone: string | null;
+      locale: string;
+      smsConsent: boolean;
+      userId: string | null;
+      ip: string;
+    }) {
+      const response = await admin.rpc('book_public', {
+        p_company: input.companyId,
+        p_service: input.serviceId,
+        p_employee: input.employeeId,
+        p_start: input.start,
+        p_name: input.name,
+        p_email: input.email,
+        p_phone: input.phone,
+        p_locale: input.locale,
+        p_sms_consent: input.smsConsent,
+        p_user: input.userId,
+        p_ip: input.ip,
+      });
+      if (response.error) throw new Error('book_public falló');
+      return bookingResult.parse(response.data);
+    },
+    async cancelAsCustomer(token: string | null, userId: string | null, bookingId: string | null) {
+      const response = await admin.rpc('cancel_as_customer', { p_token: token, p_user: userId, p_booking: bookingId });
+      if (response.error) throw new Error('cancel_as_customer falló');
+      return bookingResult.parse(response.data);
+    },
+    async rescheduleAsCustomer(start: string, token: string | null, userId: string | null, bookingId: string | null, employeeId: string) {
+      const response = await admin.rpc('reschedule_as_customer', {
+        p_new_start: start,
+        p_token: token,
+        p_user: userId,
+        p_booking: bookingId,
+        p_new_employee: employeeId,
+      });
+      if (response.error) throw new Error('reschedule_as_customer falló');
+      return bookingResult.parse(response.data);
+    },
+    /** Días con al menos un hueco libre (REQ-034), como fechas locales AAAA-MM-DD. */
+    async availableDays(slug: string, serviceId: string, employeeId: string | null, from: string, to: string) {
+      const response = await admin.rpc('available_days', { p_slug: slug, p_service: serviceId, p_employee: employeeId, p_from: from, p_to: to });
+      if (response.error) throw new Error('available_days falló');
+      return z.array(dayRow).parse(response.data).map((row) => row.day);
+    },
+    async availableSlots(slug: string, serviceId: string, employeeId: string | null, day: string) {
+      const response = await admin.rpc('available_slots', { p_slug: slug, p_service: serviceId, p_employee: employeeId, p_day: day });
+      if (response.error) throw new Error('available_slots falló');
+      return [...new Set(z.array(slotRow).parse(response.data).map((row) => new Date(row.slot_start).toISOString()))];
+    },
+    /** Lo mismo para modificar una reserva: la propia reserva no cuenta como ocupada (REQ-033). */
+    async availableDaysForChange(token: string | null, userId: string | null, bookingId: string | null, employeeId: string, from: string, to: string) {
+      const response = await admin.rpc('available_days_for_change', {
+        p_token: token, p_user: userId, p_booking: bookingId, p_employee: employeeId, p_from: from, p_to: to,
+      });
+      if (response.error) throw new Error('available_days_for_change falló');
+      return z.array(dayRow).parse(response.data).map((row) => row.day);
+    },
+    async availableSlotsForChange(token: string | null, userId: string | null, bookingId: string | null, employeeId: string, day: string) {
+      const response = await admin.rpc('available_slots_for_change', {
+        p_token: token, p_user: userId, p_booking: bookingId, p_employee: employeeId, p_day: day,
+      });
+      if (response.error) throw new Error('available_slots_for_change falló');
+      return [...new Set(z.array(slotRow).parse(response.data).map((row) => new Date(row.slot_start).toISOString()))];
+    },
+    async getServiceStaff(slug: string, serviceId: string) {
+      const response = await admin.rpc('get_service_staff', { p_slug: slug, p_service: serviceId });
+      if (response.error) throw new Error('get_service_staff falló');
+      return staffResult.parse(response.data).staff ?? [];
+    },
+    /** «Mi reserva» por enlace (token) o por cuenta (usuario + identificador). */
+    async getCustomerBooking(token: string | null, userId: string | null, bookingId: string | null) {
+      const response = await admin.rpc('get_customer_booking', { p_token: token, p_user: userId, p_booking: bookingId });
+      if (response.error) throw new Error('get_customer_booking falló');
+      return bookingByTokenResult.parse(response.data);
     },
     async getPublicProfile(slug: string) {
       const response = await admin.rpc('get_public_profile', { p_slug: slug });

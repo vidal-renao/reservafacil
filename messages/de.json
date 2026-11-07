@@ -10,7 +10,10 @@
     "account": "Mein Konto",
     "email": "E-Mail",
     "password": "Passwort",
-    "genericError": "Das hat nicht geklappt. Bitte versuchen Sie es erneut."
+    "genericError": "Das hat nicht geklappt. Bitte versuchen Sie es erneut.",
+    "unexpectedError": "Es ist ein unerwarteter Fehler aufgetreten. Ihre Daten sind nicht verloren: Sie können es erneut versuchen oder zur Startseite zurückkehren.",
+    "tryAgain": "Erneut versuchen",
+    "backHome": "Zur Startseite"
   },
   "home": {
     "title": "ReservaFácil",
@@ -72,7 +75,9 @@
     "greeting": "Angemeldet als {email}",
     "bookings": "Meine Reservierungen",
     "noBookings": "Sie haben noch keine Reservierungen.",
-    "unverified": "Ihre E-Mail-Adresse ist noch nicht bestätigt. Erst danach sehen Sie Ihre Reservierungen."
+    "unverified": "Ihre E-Mail-Adresse ist noch nicht bestätigt. Erst danach sehen Sie Ihre Reservierungen.",
+    "details": "Details",
+    "detailsFor": "Details: {service}, {when}"
   },
   "onboarding": {
     "title": "Salon einrichten",
@@ -110,6 +115,28 @@
       "confirmed": "Bestätigt",
       "cancelled": "Storniert",
       "rescheduled": "Verschoben"
+    },
+    "created": "Reservierung bestätigt. Speichern Sie diese Seite: Dieser Link ist Ihr persönlicher Zugang zur Reservierung.",
+    "changed": "Reservierung verschoben.",
+    "unchanged": "Der Termin ist unverändert.",
+    "cancelled": "Reservierung storniert.",
+    "cancelledNote": "Diese Reservierung wurde storniert.",
+    "reschedule": "Verschieben",
+    "cancel": "Stornieren",
+    "confirmCancel": "Möchten Sie diese Reservierung wirklich stornieren?",
+    "confirmYes": "Ja, stornieren",
+    "confirmNo": "Nein, zurück",
+    "tooLate": "Weniger als 12 Stunden vor dem Termin können Sie online nicht mehr stornieren oder verschieben. Bitte rufen Sie den Salon an: {phone}",
+    "tooLateNoPhone": "Weniger als 12 Stunden vor dem Termin können Sie online nicht mehr stornieren oder verschieben. Bitte wenden Sie sich an den Salon.",
+    "changeTitle": "Termin verschieben",
+    "changeSubmit": "Termin verschieben",
+    "changeHint": "Sie behalten die Leistung; Tag, Zeit und Mitarbeiter können Sie ändern.",
+    "back": "Zurück zur Reservierung",
+    "errors": {
+      "slotTaken": "Dieser Termin wurde soeben vergeben. Ihre bisherige Reservierung bleibt unverändert; bitte wählen Sie unten eine andere Zeit.",
+      "notModifiable": "Diese Reservierung kann nicht mehr geändert werden (bereits storniert oder verschoben).",
+      "invalid": "Bitte Eingaben prüfen.",
+      "unavailable": "Dieser Termin kann nicht gebucht werden. Ihre bisherige Reservierung bleibt unverändert."
     }
   },
   "email": {
@@ -245,6 +272,39 @@
     "minutes": "{count} Min.",
     "noServices": "Zurzeit sind keine Leistungen buchbar.",
     "address": "Adresse",
-    "phone": "Telefon"
+    "phone": "Telefon",
+    "reserve": "Reservieren",
+    "reserveFor": "Reservieren: {service}"
+  },
+  "book": {
+    "title": "Termin buchen",
+    "pickService": "Leistung wählen",
+    "service": "Leistung",
+    "staff": "Mitarbeiter",
+    "anyStaff": "Beliebig",
+    "prevMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "unavailableDay": "nicht verfügbar",
+    "noDays": "In diesem Monat gibt es keine freien Tage.",
+    "pickDay": "Tag wählen",
+    "slotsFor": "Freie Zeiten am {date}",
+    "noSlots": "An diesem Tag gibt es keine freien Zeiten mehr. Bitte wählen Sie einen anderen Tag.",
+    "yourDetails": "Ihre Angaben",
+    "selected": "Gewählter Termin: {when}",
+    "name": "Name",
+    "email": "E-Mail",
+    "phone": "Telefon (optional)",
+    "smsConsent": "Ja, ich möchte Terminerinnerungen per SMS erhalten (jederzeit widerrufbar).",
+    "submit": "Verbindlich buchen",
+    "weekdays": "Wochentage",
+    "lateWarning": "Hinweis: Dieser Termin liegt weniger als 12 Stunden entfernt. Er kann online weder storniert noch verschoben werden; dafür rufen Sie bitte den Salon an.",
+    "callSalon": "Sie können den Salon auch anrufen: {phone}",
+    "errors": {
+      "slotTaken": "Dieser Termin wurde soeben vergeben. Bitte wählen Sie unten eine andere Zeit.",
+      "rateLimited": "Zu viele Buchungsversuche. Bitte versuchen Sie es später erneut.",
+      "tooManyActive": "Sie haben bereits die maximale Anzahl offener Reservierungen bei diesem Salon.",
+      "invalid": "Bitte Eingaben prüfen.",
+      "unavailable": "Dieser Termin kann nicht gebucht werden. Bitte wählen Sie eine andere Zeit."
+    }
   }
 }

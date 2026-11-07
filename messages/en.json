@@ -10,7 +10,10 @@
     "account": "My account",
     "email": "Email",
     "password": "Password",
-    "genericError": "That did not work. Please try again."
+    "genericError": "That did not work. Please try again.",
+    "unexpectedError": "An unexpected error occurred. Your data is not lost: you can try again or go back to the home page.",
+    "tryAgain": "Try again",
+    "backHome": "Back to home"
   },
   "home": {
     "title": "ReservaFácil",
@@ -72,7 +75,9 @@
     "greeting": "Signed in as {email}",
     "bookings": "My bookings",
     "noBookings": "You have no bookings yet.",
-    "unverified": "Your email address is not confirmed yet. You will see your bookings only after confirming it."
+    "unverified": "Your email address is not confirmed yet. You will see your bookings only after confirming it.",
+    "details": "Details",
+    "detailsFor": "Details: {service}, {when}"
   },
   "onboarding": {
     "title": "Set up your salon",
@@ -110,6 +115,28 @@
       "confirmed": "Confirmed",
       "cancelled": "Cancelled",
       "rescheduled": "Rescheduled"
+    },
+    "created": "Booking confirmed. Save this page: this link is your personal access to the booking.",
+    "changed": "Booking moved.",
+    "unchanged": "The appointment is unchanged.",
+    "cancelled": "Booking cancelled.",
+    "cancelledNote": "This booking has been cancelled.",
+    "reschedule": "Move",
+    "cancel": "Cancel",
+    "confirmCancel": "Do you really want to cancel this booking?",
+    "confirmYes": "Yes, cancel",
+    "confirmNo": "No, go back",
+    "tooLate": "Less than 12 hours before the appointment you can no longer cancel or move it online. Please call the salon: {phone}",
+    "tooLateNoPhone": "Less than 12 hours before the appointment you can no longer cancel or move it online. Please contact the salon.",
+    "changeTitle": "Move appointment",
+    "changeSubmit": "Move appointment",
+    "changeHint": "You keep the service; you can change the day, time and staff member.",
+    "back": "Back to the booking",
+    "errors": {
+      "slotTaken": "This slot has just been taken. Your current booking is unchanged; please choose another time below.",
+      "notModifiable": "This booking can no longer be changed (already cancelled or moved).",
+      "invalid": "Please check your input.",
+      "unavailable": "This slot cannot be booked. Your current booking is unchanged."
     }
   },
   "email": {
@@ -245,6 +272,39 @@
     "minutes": "{count} min",
     "noServices": "No services can be booked right now.",
     "address": "Address",
-    "phone": "Phone"
+    "phone": "Phone",
+    "reserve": "Book",
+    "reserveFor": "Book: {service}"
+  },
+  "book": {
+    "title": "Book an appointment",
+    "pickService": "Choose a service",
+    "service": "Service",
+    "staff": "Staff member",
+    "anyStaff": "Any",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "unavailableDay": "not available",
+    "noDays": "There are no free days this month.",
+    "pickDay": "Choose a day",
+    "slotsFor": "Free times on {date}",
+    "noSlots": "There are no free times left on this day. Please choose another day.",
+    "yourDetails": "Your details",
+    "selected": "Selected appointment: {when}",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "smsConsent": "Yes, I would like to receive appointment reminders by SMS (you can withdraw at any time).",
+    "submit": "Confirm booking",
+    "weekdays": "Weekdays",
+    "lateWarning": "Note: this appointment is less than 12 hours away. It can no longer be cancelled or moved online; please call the salon instead.",
+    "callSalon": "You can also call the salon: {phone}",
+    "errors": {
+      "slotTaken": "This slot has just been taken. Please choose another time below.",
+      "rateLimited": "Too many booking attempts. Please try again later.",
+      "tooManyActive": "You already have the maximum number of open bookings at this salon.",
+      "invalid": "Please check your input.",
+      "unavailable": "This slot cannot be booked. Please choose another time."
+    }
   }
 }

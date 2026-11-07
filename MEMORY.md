@@ -1,6 +1,6 @@
 # MEMORY.md — ReservaFácil
 
-**Puerta actual:** 3 aún no alcanzada. Puerta 2 aprobada el 2026-11-06; construcción en curso. T-01 terminada y pendiente de revisión; no se empieza T-02 sin tu visto bueno.
+**Puerta actual:** 3 aún no alcanzada. Puerta 2 aprobada el 2026-11-06; construcción en curso (actualizado el 2026-11-07). T-01 a T-06 implementadas y con revisión independiente; **T-07 en curso**. Este repositorio no registra el visto bueno del propietario para T-02 a T-06: confirmarlo antes de dar por cerradas esas tareas.
 
 ## Estado
 
@@ -16,6 +16,8 @@
 - **Implemented (T-04):** disponibilidad en la rama `task/T-04-disponibilidad`: `available_slots` y `available_days` públicas (solo horas y fechas), 471 pruebas pgTAP, 21 mutaciones (17 detectadas, 4 redundancias), revisión independiente aplicada. 62 días en 31 ms (típico) y 34 ms (peor caso medido como `anon`). Detalle en `docs/qa/T-04.md`.
 - **Implemented (T-05):** acceso y cuentas en la rama `task/T-05-acceso-cuentas`: login, registro y recuperación con verificación por email, alta de salón por invitación, invitación y baja de empleados, reserva con enlace, Next.js 16 con proxy único, DE/EN/ES, 586 pruebas pgTAP, 54 E2E con Mailpit, 31 de 32 mutaciones detectadas, revisión independiente aplicada (incluida una fijación de sesión reproducida y corregida). Detalle en `docs/qa/T-05.md` y ADR-0004.
 - **Implemented (T-06):** panel del salón en la rama `task/T-06-panel-salon`: servicios, asignación de empleados, horarios y ausencias, calendario día/semana/próximas, reserva por teléfono, cancelación, reasignación de reservas (encadenada, conserva el enlace) y perfil público; 633 pruebas pgTAP, 146 unitarias, 31 de integración, 88 E2E, 15 de 16 mutaciones detectadas, revisión independiente aplicada. **Pending (T-08): avisar al cliente al cancelar y enviar el enlace de una reserva interna.** Detalle en `docs/qa/T-06.md` y ADR-0005.
+- **In progress (T-07, 2026-11-07):** flujo público en la rama `task/T-07-flujo-publico`. Hecho y commiteado: funciones de base de datos (`20261107130000_public_flow.sql`, `16_public_flow.test.sql`), calendario mensual, IP del cliente y esquemas, con pruebas unitarias. **Pending:** pantallas (perfil, calendario, reservar, cancelar, modificar, «mis reservas»); sus 20 pruebas E2E están escritas y en rojo, sin commitear. Aún no existe `docs/qa/T-07.md` ni revisión independiente.
+- **Pending (T-08 a T-10):** notificaciones (REQ-017 a 021), idiomas y PWA y datos (REQ-022, 023, 029) y verificación final (REQ-025, NFR-003). Trazabilidad: 26 de 38 requisitos con prueba; NFR-001 y NFR-004 dependen de T-07.
 - **Unknown (importante antes de la puerta 3):** el PostgreSQL local se cae con un segfault al ejecutar una función sin EXECUTE por SQL directo con SET ROLE. Por la API HTTP (PostgREST) no ocurre: 21 llamadas anónimas dieron 401 y la base siguió viva. Falta comprobar el servicio real.
 - **Unknown:** la API pública de Auth distingue cuentas existentes (signup, otp, tiempo de recover); mitigado no entregando la clave anónima ni la URL al navegador. Falta comprobar el servicio real.
 - **Decisión:** la baja de un empleado es `memberships.active`; T-05/T-06 cambiarán también `employees.active` en la misma función.

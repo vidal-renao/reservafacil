@@ -10,7 +10,10 @@
     "account": "Mi cuenta",
     "email": "Correo electrónico",
     "password": "Contraseña",
-    "genericError": "No ha funcionado. Inténtalo de nuevo."
+    "genericError": "No ha funcionado. Inténtalo de nuevo.",
+    "unexpectedError": "Ha ocurrido un error inesperado. No se han perdido tus datos: puedes intentarlo de nuevo o volver al inicio.",
+    "tryAgain": "Intentar de nuevo",
+    "backHome": "Volver al inicio"
   },
   "home": {
     "title": "ReservaFácil",
@@ -72,7 +75,9 @@
     "greeting": "Sesión iniciada como {email}",
     "bookings": "Mis reservas",
     "noBookings": "Todavía no tienes reservas.",
-    "unverified": "Tu correo aún no está confirmado. Solo verás tus reservas cuando lo confirmes."
+    "unverified": "Tu correo aún no está confirmado. Solo verás tus reservas cuando lo confirmes.",
+    "details": "Detalles",
+    "detailsFor": "Detalles: {service}, {when}"
   },
   "onboarding": {
     "title": "Configura tu salón",
@@ -110,6 +115,28 @@
       "confirmed": "Confirmada",
       "cancelled": "Cancelada",
       "rescheduled": "Modificada"
+    },
+    "created": "Reserva confirmada. Guarda esta página: este enlace es tu acceso personal a la reserva.",
+    "changed": "Reserva movida.",
+    "unchanged": "La cita no ha cambiado.",
+    "cancelled": "Reserva cancelada.",
+    "cancelledNote": "Esta reserva está cancelada.",
+    "reschedule": "Mover",
+    "cancel": "Cancelar",
+    "confirmCancel": "¿Seguro que quieres cancelar esta reserva?",
+    "confirmYes": "Sí, cancelar",
+    "confirmNo": "No, volver",
+    "tooLate": "A menos de 12 horas de la cita ya no puedes cancelarla ni moverla por internet. Llama al salón: {phone}",
+    "tooLateNoPhone": "A menos de 12 horas de la cita ya no puedes cancelarla ni moverla por internet. Contacta con el salón.",
+    "changeTitle": "Mover la cita",
+    "changeSubmit": "Mover la cita",
+    "changeHint": "Mantienes el servicio; puedes cambiar el día, la hora y el empleado.",
+    "back": "Volver a la reserva",
+    "errors": {
+      "slotTaken": "Este hueco se acaba de ocupar. Tu reserva actual no ha cambiado; elige otra hora más abajo.",
+      "notModifiable": "Esta reserva ya no se puede cambiar (cancelada o movida).",
+      "invalid": "Revisa los datos.",
+      "unavailable": "Este hueco no se puede reservar. Tu reserva actual no ha cambiado."
     }
   },
   "email": {
@@ -245,6 +272,39 @@
     "minutes": "{count} min",
     "noServices": "Ahora mismo no hay servicios reservables.",
     "address": "Dirección",
-    "phone": "Teléfono"
+    "phone": "Teléfono",
+    "reserve": "Reservar",
+    "reserveFor": "Reservar: {service}"
+  },
+  "book": {
+    "title": "Reservar cita",
+    "pickService": "Elige un servicio",
+    "service": "Servicio",
+    "staff": "Empleado",
+    "anyStaff": "Cualquiera",
+    "prevMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "unavailableDay": "no disponible",
+    "noDays": "Este mes no hay días libres.",
+    "pickDay": "Elige un día",
+    "slotsFor": "Horas libres el {date}",
+    "noSlots": "Ese día ya no quedan horas libres. Elige otro día.",
+    "yourDetails": "Tus datos",
+    "selected": "Cita elegida: {when}",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "phone": "Teléfono (opcional)",
+    "smsConsent": "Sí, quiero recibir recordatorios de la cita por SMS (puedes retirarlo cuando quieras).",
+    "submit": "Confirmar reserva",
+    "weekdays": "Días de la semana",
+    "lateWarning": "Aviso: esta cita es dentro de menos de 12 horas. Ya no se podrá cancelar ni mover por internet; para eso llama al salón.",
+    "callSalon": "También puedes llamar al salón: {phone}",
+    "errors": {
+      "slotTaken": "Este hueco se acaba de ocupar. Elige otra hora más abajo.",
+      "rateLimited": "Demasiados intentos de reserva. Inténtalo más tarde.",
+      "tooManyActive": "Ya tienes el máximo de reservas abiertas en este salón.",
+      "invalid": "Revisa los datos.",
+      "unavailable": "Este hueco no se puede reservar. Elige otra hora."
+    }
   }
 }

@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { Link } from '@/i18n/navigation';
 import { pageLocale } from '@/lib/page';
 import { serviceRpc } from '@/lib/rpc';
 
@@ -50,8 +51,13 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
         <ul className="plain">
           {services.map((service) => (
             <li key={service.id}>
-              {service.name} · {t('minutes', { count: service.duration_min })}
-              {service.price_chf === null ? '' : ` · CHF ${Number(service.price_chf).toFixed(2)}`}
+              <span>
+                {service.name} · {t('minutes', { count: service.duration_min })}
+                {service.price_chf === null ? '' : ` · CHF ${Number(service.price_chf).toFixed(2)}`}
+              </span>
+              <Link href={{ pathname: `/${slug}/book`, query: { service: service.id } }} className="button" aria-label={t('reserveFor', { service: service.name })}>
+                {t('reserve')}
+              </Link>
             </li>
           ))}
         </ul>

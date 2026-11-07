@@ -244,3 +244,76 @@ h2,
 h3 {
   overflow-wrap: anywhere;
 }
+
+/* Flujo público de reserva */
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+table.calendar {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 28rem;
+  table-layout: fixed;
+}
+table.calendar th,
+table.calendar td {
+  text-align: center;
+  padding: 0.15rem;
+}
+table.calendar td a,
+table.calendar td .day-off {
+  display: block;
+  padding: 0.5rem 0;
+  border-radius: 0.25rem;
+}
+table.calendar td a {
+  border: 1px solid var(--accent);
+  font-weight: 600;
+}
+table.calendar td a[aria-current='date'] {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+table.calendar td .day-off {
+  color: var(--muted);
+}
+.month-nav {
+  align-items: center;
+  justify-content: space-between;
+}
+ul.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+ul.slots li {
+  border: 0;
+  padding: 0;
+}
+ul.slots a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.25rem;
+  font-weight: 600;
+}
+ul.slots a[aria-current='true'] {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+a.button {
+  display: inline-block;
+  text-decoration: none;
+}
+a.button.secondary {
+  background: transparent;
+  color: var(--accent);
+}
