@@ -1,6 +1,6 @@
 # ADR-0004: Acceso y cuentas
 
-**Estado:** propuesto el 2026-11-06 en T-05, pendiente de confirmación del propietario. Ver la sección «Limitaciones conocidas».
+**Estado:** aceptado por el propietario el 2026-11-07, con un cambio pendiente: página intermedia en los enlaces de confirmación (ver docs/qa/aprobaciones.md). Ver la sección «Limitaciones conocidas».
 
 ## Contexto
 

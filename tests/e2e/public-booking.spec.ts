@@ -21,8 +21,10 @@ import { login } from './helpers/ui';
 
 test.afterAll(cleanup);
 
-let ipCounter = 10;
-const nextIp = (): string => `198.51.100.${(ipCounter += 1)}`;
+// Las direcciones son distintas en cada ejecución: los intentos por IP (REQ-028) se guardan en la base de datos durante una hora.
+const runId = Math.floor(Math.random() * 65_000);
+let ipCounter = 0;
+const nextIp = (): string => `10.${runId >> 8}.${runId & 255}.${(ipCounter += 1)}`;
 
 interface Salon {
   company: { id: string; slug: string; name: string };
@@ -136,7 +138,7 @@ test('REQ-012: con «cualquier empleado» dos reservas al mismo hueco van a empl
   // La página se genera en cada petición: con las dos ocupadas, el hueco ya no se ofrece.
   const third = await visitor(browser);
   await third.goto(bookUrl(s, monday));
-  await expect(third.getByRole('link', { name: '10:15', exact: false }).first()).toBeVisible();
+  await expect(third.getByRole('link', { name: '10:30', exact: true })).toBeVisible(); // 10:15 solapa con las dos reservas de 10:00
   await expect(third.getByRole('link', { name: '10:00', exact: true })).toHaveCount(0);
 });
 
@@ -146,6 +148,8 @@ test('REQ-011: si el hueco se ocupa entre la consulta y la confirmación se avis
   const page = await visitor(browser);
   await page.goto(`${bookUrl(s, monday)}`);
   await pickSlot(page, '09:30');
+  await page.waitForURL(/slot=/);
+  await expect(page.getByRole('button', { name: 'Verbindlich buchen' })).toBeVisible();
   const slotValue = new URL(page.url()).searchParams.get('slot');
   if (!slotValue) throw new Error('El hueco no está en la dirección');
   // Mientras la persona rellena el formulario, las dos empleadas se quedan sin ese hueco.
@@ -157,7 +161,7 @@ test('REQ-011: si el hueco se ocupa entre la consulta y la confirmación se avis
   await expect(page.locator('main').getByRole('alert')).toContainText('soeben vergeben');
   // Se puede continuar: la página muestra los huecos actuales y el ocupado ya no está.
   await expect(page.getByRole('link', { name: '09:30', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: '09:45', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: '10:00', exact: true })).toBeVisible(); // 09:45 solapa con las dos reservas de 09:30
   expect((await sql<{ n: number }[]>`select count(*)::int as n from public.bookings where company_id = ${s.company.id} and status = 'confirmed'`)[0]?.n).toBe(2);
 });
 

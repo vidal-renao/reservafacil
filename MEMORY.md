@@ -1,6 +1,6 @@
 # MEMORY.md — ReservaFácil
 
-**Puerta actual:** 3 aún no alcanzada. Puerta 2 aprobada el 2026-11-06; construcción en curso (actualizado el 2026-11-07). T-01 a T-06 implementadas y con revisión independiente; **T-07 en curso**. Este repositorio no registra el visto bueno del propietario para T-02 a T-06: confirmarlo antes de dar por cerradas esas tareas.
+**Puerta actual:** 3 aún no alcanzada. Puerta 2 aprobada el 2026-11-06; construcción en curso (actualizado el 2026-11-07). T-01 a T-06 implementadas y con revisión independiente; **T-07 en curso**. T-01 a T-06 **aprobadas por el propietario el 2026-11-07**, con condiciones: ver `docs/qa/aprobaciones.md`.
 
 ## Estado
 
@@ -37,7 +37,13 @@
 
 ## Decisiones abiertas
 
-- Ninguna.
+- Reserva por WhatsApp: pedida por el propietario el 2026-11-07, sin especificar. Requiere especificación y aprobación antes de planificar.
+- Interpretación por confirmar: página intermedia con botón en los enlaces de confirmación (T-05), sin coste de proveedor.
+
+## Aceptado el 2026-11-07
+
+- Riesgo de agotar el límite de reservas por email sin verificarlo (T-03).
+- Pending: confirmación al cancelar y reasignar en el panel (ADR-0005), junto con T-08.
 
 ## Fase posterior
 

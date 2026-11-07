@@ -1,6 +1,6 @@
 # ADR-0005: Panel del salón
 
-**Estado:** propuesto el 2026-11-07 en T-06, pendiente de confirmación del propietario.
+**Estado:** aceptado por el propietario el 2026-11-07, con un cambio pendiente: confirmación al cancelar y reasignar (ver docs/qa/aprobaciones.md).
 
 ## Contexto
 

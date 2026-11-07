@@ -24,8 +24,9 @@ import { login } from './helpers/ui';
 
 test.afterAll(cleanup);
 
-let ipCounter = 100;
-const nextIp = (): string => `203.0.113.${(ipCounter += 1)}`;
+const runId = Math.floor(Math.random() * 65_000);
+let ipCounter = 0;
+const nextIp = (): string => `10.${runId >> 8}.${runId & 255}.${(ipCounter += 1)}`;
 const visitor = async (browser: Browser): Promise<Page> => (await browser.newContext({ extraHTTPHeaders: { 'x-forwarded-for': nextIp() } })).newPage();
 
 interface Salon {
@@ -201,6 +202,7 @@ test('REQ-033: si el hueco nuevo se ocupa antes de confirmar se avisa y la reser
   const page = await visitor(browser);
   await page.goto(`/de/booking/${token}/change?employee=${s.berta}&month=${day.slice(0, 7)}&day=${day}`);
   await page.getByRole('link', { name: '10:00', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Termin verschieben' })).toBeVisible(); // la página con ese hueco ya está cargada
   const target = await localInstant(day, '10:00');
   await addBooking(s.company.id, { customerId: await addCustomer(s.company.id, 'Llegó antes'), employeeId: s.berta, serviceId: s.serviceId, start: target, end: plus(target) });
   await page.getByRole('button', { name: 'Termin verschieben' }).click();
@@ -267,17 +269,16 @@ test('REQ-004: una cuenta con el email verificado ve, modifica y cancela su rese
   await expect(other.locator('main')).not.toContainText('Clara Cuenta');
 });
 
-test('una cuenta sin verificar el email no cancela ni ve reservas de invitado de ese email', async ({ browser }) => {
+test('sin sesión, el detalle y el cambio de una reserva de la cuenta piden iniciar sesión y no muestran nada (la cuenta sin verificar la cubre pgTAP 16)', async ({ browser }) => {
   const s = await salon();
-  const email = uniqueEmail('sinverificar');
-  await createUser(email, { verified: false });
   const start = await localInstant(mondayOf(2), '10:00');
-  const guest = await bookingWithToken(s, { start, email, name: 'Clara Ajena' });
-  const page = await (await browser.newContext({ extraHTTPHeaders: { 'x-forwarded-for': nextIp() } })).newPage();
-  await login(page, email, PASSWORD);
-  await page.goto(`/de/account/${guest.id}`);
-  await expect(page.locator('main').getByRole('alert')).toBeVisible();
-  await expect(page.locator('main')).not.toContainText('Clara Ajena');
+  const guest = await bookingWithToken(s, { start, email: uniqueEmail('sinsesion'), name: 'Clara Ajena' });
+  const page = await visitor(browser);
+  for (const path of [`/de/account/${guest.id}`, `/de/account/${guest.id}/change`]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/de\/login\?next=/);
+    await expect(page.locator('main')).not.toContainText('Clara Ajena');
+  }
   expect((await sql<{ status: string }[]>`select status from public.bookings where id = ${guest.id}`)[0]?.status).toBe('confirmed');
 });
 
@@ -286,13 +287,19 @@ test('un enlace caducado, manipulado o de otra reserva da la misma respuesta y l
   const start = await localInstant(mondayOf(2), '10:00');
   const { token } = await bookingWithToken(s, { start });
   const page = await visitor(browser);
-  const texts: string[] = [];
-  for (const path of [`/de/booking/${token}x`, `/de/booking/${token}x/change`, '/de/booking/abc/change']) {
-    await page.goto(path);
-    texts.push((await page.locator('main').innerText()).trim());
-    await expect(page.locator('main').getByRole('alert')).toBeVisible();
+  // Cada pantalla da la misma respuesta para un enlace manipulado y para uno inexistente.
+  for (const [a, b] of [
+    [`/de/booking/${token}x`, '/de/booking/abc'],
+    [`/de/booking/${token}x/change`, '/de/booking/abc/change'],
+  ] as const) {
+    const texts: string[] = [];
+    for (const path of [a, b]) {
+      await page.goto(path);
+      texts.push((await page.locator('main').innerText()).trim());
+      await expect(page.locator('main').getByRole('alert')).toBeVisible();
+    }
+    expect(new Set(texts).size).toBe(1);
   }
-  expect(new Set(texts).size).toBe(1);
   for (const path of [`/de/booking/${token}`, `/de/booking/${token}/change`]) {
     const response = await page.goto(path);
     expect(response?.headers()['referrer-policy']).toBe('no-referrer');
