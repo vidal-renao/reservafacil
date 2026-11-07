@@ -26,7 +26,13 @@ export type NotificationKind = 'confirmation' | 'rescheduled' | 'cancellation' |
 const escapeHtml = (value: string): string =>
   value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 
-const fill = (template: string, values: Record<string, string>): string => template.replace(/\{(\w+)\}/g, (_match, key: string) => values[key] ?? '');
+// Los valores vienen de la base de datos (nombre del salón, servicio…): se compactan los espacios y saltos de línea, que no
+// tienen sentido en un asunto ni en un SMS (y en una cabecera de correo serían un riesgo).
+const single = (value: string): string => value.replace(/\s+/g, ' ').trim();
+const fill = (template: string, values: Record<string, string>): string => template.replace(/\{(\w+)\}/g, (_match, key: string) => single(values[key] ?? ''));
+
+/** Longitud máxima de un SMS: varios segmentos cuestan con un proveedor real. */
+export const SMS_MAX_LENGTH = 320;
 
 /** Fecha y hora legibles en Europe/Zurich (24 h). */
 export function formatWhen(iso: string, locale: Locale): string {
@@ -64,5 +70,6 @@ export function composeSms(kind: NotificationKind, payload: NotificationPayload)
   const m = MESSAGES[payload.locale].notify.sms;
   const values = { company: payload.company.name, service: payload.service, employee: payload.employee, when: formatWhen(payload.start, payload.locale) };
   const body = fill(m[kind], values);
-  return payload.company.phone ? `${body} ${fill(m.phone, { phone: payload.company.phone })}` : body;
+  const text = payload.company.phone ? `${body} ${fill(m.phone, { phone: payload.company.phone })}` : body;
+  return text.length > SMS_MAX_LENGTH ? `${text.slice(0, SMS_MAX_LENGTH - 1)}…` : text;
 }

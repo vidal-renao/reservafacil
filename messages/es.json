@@ -138,8 +138,8 @@
       "invalid": "Revisa los datos.",
       "unavailable": "Este hueco no se puede reservar. Tu reserva actual no ha cambiado."
     },
-    "smsOn": "Recibes recordatorios por SMS de esta reserva.",
-    "smsOff": "No recibes recordatorios por SMS.",
+    "smsOn": "Recibes SMS sobre esta reserva (confirmación, cambios, cancelación y recordatorio).",
+    "smsOff": "No recibes SMS sobre esta reserva.",
     "smsWithdraw": "Retirar el consentimiento de SMS",
     "smsWithdrawn": "Has retirado el consentimiento de los recordatorios por SMS. Tu reserva sigue igual."
   },
@@ -306,7 +306,7 @@
     "name": "Nombre",
     "email": "Correo electrónico",
     "phone": "Teléfono (opcional)",
-    "smsConsent": "Sí, quiero recibir recordatorios de la cita por SMS (puedes retirarlo cuando quieras).",
+    "smsConsent": "Sí, quiero recibir SMS sobre mi reserva (confirmación, cambios, cancelación y recordatorio). Puedes retirarlo cuando quieras.",
     "submit": "Confirmar reserva",
     "weekdays": "Días de la semana",
     "lateWarning": "Aviso: esta cita es dentro de menos de 12 horas. Ya no se podrá cancelar ni mover por internet; para eso llama al salón.",

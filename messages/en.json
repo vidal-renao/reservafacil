@@ -138,8 +138,8 @@
       "invalid": "Please check your input.",
       "unavailable": "This slot cannot be booked. Your current booking is unchanged."
     },
-    "smsOn": "You receive SMS reminders for this booking.",
-    "smsOff": "You do not receive SMS reminders.",
+    "smsOn": "You receive SMS about this booking (confirmation, change, cancellation and reminder).",
+    "smsOff": "You do not receive SMS about this booking.",
     "smsWithdraw": "Withdraw SMS consent",
     "smsWithdrawn": "Your consent to SMS reminders was withdrawn. Your booking stays as it is."
   },
@@ -306,7 +306,7 @@
     "name": "Name",
     "email": "Email",
     "phone": "Phone (optional)",
-    "smsConsent": "Yes, I would like to receive appointment reminders by SMS (you can withdraw at any time).",
+    "smsConsent": "Yes, I would like to receive SMS about my booking (confirmation, change, cancellation and reminder). You can withdraw at any time.",
     "submit": "Confirm booking",
     "weekdays": "Weekdays",
     "lateWarning": "Note: this appointment is less than 12 hours away. It can no longer be cancelled or moved online; please call the salon instead.",

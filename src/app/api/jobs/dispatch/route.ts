@@ -1,23 +1,23 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { getEnv } from '@/lib/env';
+import { authorizeJob } from '@/lib/notifications/auth';
 import { dispatchPending } from '@/lib/notifications/dispatch';
 
 // Despachador periódico de avisos. Lo llama un planificador externo (por ejemplo Vercel Cron) con
-// «Authorization: Bearer <JOBS_SECRET>». Sin JOBS_SECRET configurado queda desactivado (404). La comparación del secreto es de
-// tiempo constante. No devuelve datos de avisos, solo contadores.
+// «Authorization: Bearer <secreto>» (JOBS_SECRET o CRON_SECRET). Sin un secreto válido configurado queda desactivado (404). No
+// devuelve datos de avisos, solo contadores. Un fallo interno responde 503 sin detalles: el planificador volverá a llamar.
 export const dynamic = 'force-dynamic';
 
-const digest = (value: string): Buffer => createHash('sha256').update(value, 'utf8').digest();
-
 async function handle(request: Request): Promise<Response> {
-  const secret = getEnv().JOBS_SECRET;
-  if (!secret) return new NextResponse(null, { status: 404 });
-  const header = request.headers.get('authorization') ?? '';
-  const given = header.startsWith('Bearer ') ? header.slice('Bearer '.length) : '';
-  if (!timingSafeEqual(digest(given), digest(secret))) return new NextResponse(null, { status: 401, headers: { 'Cache-Control': 'no-store' } });
-  const result = await dispatchPending(50);
-  return NextResponse.json(result, { headers: { 'Cache-Control': 'no-store' } });
+  const env = getEnv();
+  const auth = authorizeJob(request.headers.get('authorization'), [env.JOBS_SECRET, env.CRON_SECRET]);
+  if (auth === 'disabled') return new NextResponse(null, { status: 404 });
+  if (auth === 'unauthorized') return new NextResponse(null, { status: 401, headers: { 'Cache-Control': 'no-store' } });
+  try {
+    return NextResponse.json(await dispatchPending(50), { headers: { 'Cache-Control': 'no-store' } });
+  } catch {
+    return new NextResponse(null, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+  }
 }
 
 export const GET = handle;

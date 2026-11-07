@@ -116,7 +116,7 @@ test('REQ-005/017/020: reservar envía el email con un enlace que abre la reserv
   await page.getByLabel('Name', { exact: true }).fill('Clara Aviso');
   await page.getByLabel('E-Mail', { exact: true }).fill(email);
   await page.getByLabel('Telefon (optional)').fill(phone);
-  await page.getByLabel('Ja, ich möchte Terminerinnerungen per SMS erhalten').check();
+  await page.getByLabel('Ja, ich möchte SMS zu meiner Reservierung erhalten').check();
   await page.getByRole('button', { name: 'Verbindlich buchen' }).click();
   await expect(page).toHaveURL(/\/booking\//);
 
@@ -223,10 +223,10 @@ test('REQ-021: el cliente retira el consentimiento de SMS desde su reserva y dej
   const { id, token } = await bookingWithToken(s, { customerId, start: await localInstant(mondayOf(2), '10:00') });
   const page = await visitor(browser);
   await page.goto(`/de/booking/${token}`);
-  await expect(page.locator('main')).toContainText('SMS-Erinnerungen zu dieser Reservierung');
+  await expect(page.locator('main')).toContainText('SMS zu dieser Reservierung');
   await page.getByRole('button', { name: 'SMS-Zustimmung widerrufen' }).click();
   await expect(page.locator('main').getByRole('status')).toContainText('widerrufen');
-  await expect(page.locator('main')).toContainText('keine SMS-Erinnerungen');
+  await expect(page.locator('main')).toContainText('keine SMS zu dieser Reservierung');
   await expect(page.getByRole('button', { name: 'SMS-Zustimmung widerrufen' })).toHaveCount(0);
   expect((await sql<{ sms_consent: boolean }[]>`select sms_consent from public.customers where id = ${customerId}`)[0]?.sms_consent).toBe(false);
   expect((await sql<{ status: string }[]>`select status from public.bookings where id = ${id}`)[0]?.status).toBe('confirmed');
@@ -248,7 +248,7 @@ test('REQ-021: la reserva muestra el estado del consentimiento solo si hay telé
   const page = await visitor(browser);
 
   await page.goto(`/de/booking/${off.token}`);
-  await expect(page.locator('main')).toContainText('keine SMS-Erinnerungen');
+  await expect(page.locator('main')).toContainText('keine SMS zu dieser Reservierung');
   await expect(page.getByRole('button', { name: 'SMS-Zustimmung widerrufen' })).toHaveCount(0);
   await page.goto(`/de/booking/${none.token}`);
   await expect(page.locator('main')).not.toContainText('SMS');

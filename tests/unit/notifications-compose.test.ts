@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bookingLink, composeEmail, composeSms, formatWhen, payloadSchema, type NotificationPayload } from '../../src/lib/notifications/compose';
+import { SMS_MAX_LENGTH, bookingLink, composeEmail, composeSms, formatWhen, payloadSchema, type NotificationPayload } from '../../src/lib/notifications/compose';
 
 const base: NotificationPayload = {
   to: 'clara@test.local',
@@ -82,6 +82,23 @@ describe('SMS de aviso (REQ-017, REQ-018)', () => {
     expect(composeSms('confirmation', base)).toContain('Tel.: +41 44 111 22 33');
     expect(composeSms('confirmation', { ...base, company: { name: 'Salon Rosa', phone: null } })).not.toContain('Tel.');
     expect(composeSms('confirmation', base)).not.toContain('http');
+  });
+});
+
+describe('lo que viene de la base de datos no rompe asuntos ni SMS', () => {
+  it('los saltos de línea y espacios repetidos se compactan en el asunto, el texto y el SMS', () => {
+    const dirty = { ...base, company: { name: 'Salon\r\nBcc: x@y.z', phone: null }, service: 'Corte\n\n  largo' };
+    const mail = composeEmail('confirmation', dirty, 'http://localhost:3100');
+    expect(mail.subject).not.toMatch(/[\r\n]/);
+    expect(mail.subject).toBe('Reservierung bestätigt: Salon Bcc: x@y.z');
+    expect(composeSms('confirmation', dirty)).not.toMatch(/[\r\n]/);
+  });
+
+  it('un SMS no pasa del máximo (varios segmentos cuestan con un proveedor real)', () => {
+    const long = composeSms('confirmation', { ...base, company: { name: 'S'.repeat(200), phone: '+41 44 111 22 33' }, service: 'X'.repeat(200) });
+    expect(long.length).toBeLessThanOrEqual(SMS_MAX_LENGTH);
+    expect(long.endsWith('…')).toBe(true);
+    expect(composeSms('confirmation', base).length).toBeLessThan(SMS_MAX_LENGTH);
   });
 });
 

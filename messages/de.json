@@ -138,8 +138,8 @@
       "invalid": "Bitte Eingaben prüfen.",
       "unavailable": "Dieser Termin kann nicht gebucht werden. Ihre bisherige Reservierung bleibt unverändert."
     },
-    "smsOn": "Sie erhalten SMS-Erinnerungen zu dieser Reservierung.",
-    "smsOff": "Sie erhalten keine SMS-Erinnerungen.",
+    "smsOn": "Sie erhalten SMS zu dieser Reservierung (Bestätigung, Änderung, Stornierung und Erinnerung).",
+    "smsOff": "Sie erhalten keine SMS zu dieser Reservierung.",
     "smsWithdraw": "SMS-Zustimmung widerrufen",
     "smsWithdrawn": "Die Zustimmung zu SMS-Erinnerungen wurde widerrufen. Ihre Reservierung bleibt bestehen."
   },
@@ -306,7 +306,7 @@
     "name": "Name",
     "email": "E-Mail",
     "phone": "Telefon (optional)",
-    "smsConsent": "Ja, ich möchte Terminerinnerungen per SMS erhalten (jederzeit widerrufbar).",
+    "smsConsent": "Ja, ich möchte SMS zu meiner Reservierung erhalten (Bestätigung, Änderung, Stornierung und Erinnerung). Jederzeit widerrufbar.",
     "submit": "Verbindlich buchen",
     "weekdays": "Wochentage",
     "lateWarning": "Hinweis: Dieser Termin liegt weniger als 12 Stunden entfernt. Er kann online weder storniert noch verschoben werden; dafür rufen Sie bitte den Salon an.",

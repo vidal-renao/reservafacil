@@ -22,6 +22,11 @@ export async function sendEmail(message: EmailMessage): Promise<void> {
     host: env.SMTP_HOST,
     port: env.SMTP_PORT,
     secure: false,
+    // Plazos cortos: un servidor de correo lento no debe dejar un aviso «enviándose» más de los 10 minutos tras los que otro
+    // despachador lo reclama (y lo enviaría dos veces).
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 20_000,
     // Mailpit local no usa TLS. Con cualquier otro servidor (solo si EMAIL_REAL_ENABLED=true) el cifrado es obligatorio.
     ...(isLocalHost(env.SMTP_HOST) ? { ignoreTLS: true } : { requireTLS: true }),
   });

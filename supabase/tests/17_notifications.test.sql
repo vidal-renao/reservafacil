@@ -4,7 +4,7 @@
 --  · el despachador reclama los avisos (claim_notifications), los marca (complete_notification) y registra los SMS simulados
 --  · el consentimiento de SMS se comprueba al enviar y se puede retirar con el enlace o la cuenta
 begin;
-select plan(80);
+select plan(109);
 
 create schema tap_h;
 grant usage on schema tap_h to anon, authenticated;
@@ -208,6 +208,111 @@ select is(pg_temp.rows('after', 'confirmation'), '', 'tras retirar el consentimi
 update public.notification_outbox set status = 'pending', next_attempt_at = now() where booking_id = tap_h.u('bSms') and channel = 'sms';
 select is((select count(*)::int from public.claim_notifications(500) c join public.notification_outbox o on o.id = c.id where o.booking_id = tap_h.u('bSms') and o.channel = 'sms'), 0, 'un SMS ya encolado se descarta al enviar si el consentimiento se retiró');
 select is((select last_error from public.notification_outbox where booking_id = tap_h.u('bSms') and channel = 'sms' and kind = 'confirmation'), 'no_consent', '...con su motivo');
+
+-- Revisión independiente (A-01, A-04, A-06, A-07, A-11): consentimiento atado al teléfono, límites que no cuentan fallos,
+-- cancelaciones sin límite, límite por empresa, comprobaciones al enviar y reintentos.
+
+-- Una ficha de cuenta que cambia de teléfono no conserva el consentimiento del anterior.
+insert into auth.users (id, email, email_confirmed_at) values (tap_h.u('uAcc'), 'acc@test.local', now());
+insert into public.weekly_schedules (company_id, employee_id, weekday, start_min, end_min) values (tap_h.u('cA'), tap_h.u('eA'), 1, 540, 720);
+create temp table k3 as
+select ((date_trunc('week', now() at time zone 'Europe/Zurich') + interval '28 days')::date + time '09:00') at time zone 'Europe/Zurich' as t;
+grant select on k3 to public;
+insert into public.employee_services (company_id, employee_id, service_id) values (tap_h.u('cA'), tap_h.u('eA'), tap_h.u('sA'));
+insert into r values ('acc1', public.book_public(tap_h.u('cA'), tap_h.u('sA'), tap_h.u('eA'), (select t from k3), 'Cuenta', 'acc@test.local', '+41791110111', 'de', true, tap_h.u('uAcc'), '203.0.113.10'));
+insert into r values ('acc2', public.book_public(tap_h.u('cA'), tap_h.u('sA'), tap_h.u('eA'), (select t + interval '30 minutes' from k3), 'Cuenta', 'acc@test.local', '+41791110112', 'de', false, tap_h.u('uAcc'), '203.0.113.10'));
+select is((select v->>'ok' from r where k = 'acc1'), 'true', 'primera reserva con cuenta y consentimiento');
+select is((select v->>'ok' from r where k = 'acc2'), 'true', 'segunda reserva con otro teléfono y sin marcar la casilla');
+select is((select phone || ':' || sms_consent::text from public.customers where company_id = tap_h.u('cA') and user_id = tap_h.u('uAcc')), '+41791110112:false', 'el teléfono nuevo no hereda el consentimiento del anterior');
+insert into r values ('acc3', public.book_public(tap_h.u('cA'), tap_h.u('sA'), tap_h.u('eA'), (select t + interval '60 minutes' from k3), 'Cuenta', 'acc@test.local', '+41791110112', 'de', true, tap_h.u('uAcc'), '203.0.113.10'));
+select is((select sms_consent from public.customers where company_id = tap_h.u('cA') and user_id = tap_h.u('uAcc')), true, 'marcar la casilla con ese teléfono sí lo consiente');
+
+-- Un fallo con reintento no consume cupo de SMS; el éxito sí.
+insert into public.customers (id, company_id, name, phone, sms_consent, sms_consent_at, sms_consent_source) values (tap_h.u('cQ'), tap_h.u('cA'), 'Cupo', '+41791110201', true, now(), 'customer');
+insert into public.bookings (id, company_id, customer_id, employee_id, service_id, period) values
+  (tap_h.u('q1'), tap_h.u('cA'), tap_h.u('cQ'), tap_h.u('eA2'), tap_h.u('sA'), (select tstzrange(t + interval '14 hours', t + interval '14 hours 30 minutes') from k));
+create temp table q as select * from public.claim_notifications(500);
+select is((select count(*)::int from private.rate_limit_hits h join public.notification_outbox o on o.id = h.outbox_id where o.booking_id = tap_h.u('q1') and h.scope = 'sms_phone'), 1, 'reclamar un SMS cuenta una vez para el cupo del teléfono');
+select is(public.complete_notification((select o.id from public.notification_outbox o where o.booking_id = tap_h.u('q1') and o.channel = 'sms'), false, 'sms_error', true), true, 'el envío falla y se reintentará');
+select is((select count(*)::int from private.rate_limit_hits h join public.notification_outbox o on o.id = h.outbox_id where o.booking_id = tap_h.u('q1')), 0, '...y ese intento fallido ya no cuenta para el cupo');
+
+-- La espera del reintento crece con los intentos (5 minutos por intento).
+create temp table bo as select o.id from public.notification_outbox o where o.status = 'sending' limit 2;
+update public.notification_outbox set attempts = 1 where id = (select id from bo order by id limit 1);
+update public.notification_outbox set attempts = 3 where id = (select id from bo order by id desc limit 1);
+select public.complete_notification((select id from bo order by id limit 1), false, 'email_error', true);
+select public.complete_notification((select id from bo order by id desc limit 1), false, 'email_error', true);
+select ok((select next_attempt_at between now() + interval '4 minutes' and now() + interval '6 minutes' from public.notification_outbox where id = (select id from bo order by id limit 1)), 'primer reintento a los 5 minutos');
+select ok((select next_attempt_at between now() + interval '14 minutes' and now() + interval '16 minutes' from public.notification_outbox where id = (select id from bo order by id desc limit 1)), 'tercer reintento a los 15 minutos');
+
+-- Una cancelación no se descarta por el límite diario de SMS (avisa de un cambio en una reserva que ya existe).
+update private.settings set int_value = 1 where key = 'rate.sms_per_phone_per_day';
+insert into public.customers (id, company_id, name, phone, sms_consent, sms_consent_at, sms_consent_source) values (tap_h.u('cC'), tap_h.u('cA'), 'Cancela', '+41791110301', true, now(), 'customer');
+insert into public.bookings (id, company_id, customer_id, employee_id, service_id, period) values
+  (tap_h.u('c1'), tap_h.u('cA'), tap_h.u('cC'), tap_h.u('eA2'), tap_h.u('sA'), (select tstzrange(t + interval '15 hours', t + interval '15 hours 30 minutes') from k));
+select is((select count(*)::int from public.claim_notifications(500) c join public.notification_outbox o on o.id = c.id where o.booking_id = tap_h.u('c1') and o.kind = 'confirmation' and o.channel = 'sms'), 1, 'la confirmación gasta el único SMS del día');
+update public.bookings set status = 'cancelled', cancelled_at = now() where id = tap_h.u('c1');
+select is((select count(*)::int from public.claim_notifications(500) c join public.notification_outbox o on o.id = c.id where o.booking_id = tap_h.u('c1') and o.kind = 'cancellation' and o.channel = 'sms'), 1, 'la cancelación sale aunque el cupo del día esté agotado');
+update private.settings set int_value = 3 where key = 'rate.sms_per_phone_per_day';
+
+-- Límite de SMS por empresa y día.
+update private.settings set int_value = 1 where key = 'rate.sms_per_company_per_day';
+insert into public.customers (id, company_id, name, phone, sms_consent, sms_consent_at, sms_consent_source) values
+  (tap_h.u('cBa'), tap_h.u('cB'), 'B uno', '+41791110401', true, now(), 'customer'), (tap_h.u('cBb'), tap_h.u('cB'), 'B dos', '+41791110402', true, now(), 'customer');
+insert into public.bookings (id, company_id, customer_id, employee_id, service_id, period) values
+  (tap_h.u('ba'), tap_h.u('cB'), tap_h.u('cBa'), tap_h.u('eB'), tap_h.u('sB'), (select tstzrange(t + interval '16 hours', t + interval '16 hours 30 minutes') from k)),
+  (tap_h.u('bb'), tap_h.u('cB'), tap_h.u('cBb'), tap_h.u('eB'), tap_h.u('sB'), (select tstzrange(t + interval '17 hours', t + interval '17 hours 30 minutes') from k));
+select is((select count(*)::int from public.claim_notifications(500) c join public.notification_outbox o on o.id = c.id where o.company_id = tap_h.u('cB') and o.channel = 'sms' and o.kind = 'confirmation'), 1, 'con 1 SMS por empresa y día, solo sale uno');
+select is((select count(*)::int from public.notification_outbox where company_id = tap_h.u('cB') and channel = 'sms' and status = 'skipped' and last_error = 'rate_limited'), 1, '...y el otro se descarta por el límite de la empresa');
+update private.settings set int_value = 200 where key = 'rate.sms_per_company_per_day';
+
+-- Comprobaciones al enviar: contacto anonimizado, reserva ya pasada y tipo que no corresponde al estado.
+insert into public.customers (id, company_id, name, phone, sms_consent, sms_consent_at, sms_consent_source) values (tap_h.u('cAn2'), tap_h.u('cA'), 'Se anonimiza', '+41791110501', true, now(), 'customer');
+insert into public.bookings (id, company_id, customer_id, employee_id, service_id, period) values
+  (tap_h.u('an2'), tap_h.u('cA'), tap_h.u('cAn2'), tap_h.u('eA2'), tap_h.u('sA'), (select tstzrange(t + interval '18 hours', t + interval '18 hours 30 minutes') from k));
+update public.customers set anonymized_at = now() where id = tap_h.u('cAn2');
+select is((select count(*)::int from public.claim_notifications(500) c join public.notification_outbox o on o.id = c.id where o.booking_id = tap_h.u('an2')), 0, 'un cliente anonimizado después de encolar ya no recibe el aviso');
+select is((select last_error from public.notification_outbox where booking_id = tap_h.u('an2') and channel = 'sms'), 'no_contact', '...con su motivo');
+
+insert into public.customers (id, company_id, name, phone, sms_consent, sms_consent_at, sms_consent_source) values (tap_h.u('cRem'), tap_h.u('cA'), 'Recuerda tarde', '+41791110601', true, now(), 'customer');
+insert into public.bookings (id, company_id, customer_id, employee_id, service_id, period, created_at) values
+  (tap_h.u('remLate'), tap_h.u('cA'), tap_h.u('cRem'), tap_h.u('eA2'), tap_h.u('sA'), tstzrange(now() + interval '44 hours', now() + interval '44 hours 30 minutes'), now() - interval '5 days');
+select private.enqueue_reminders();
+select is((select count(*)::int from public.claim_notifications(500, now() + interval '50 hours') c join public.notification_outbox o on o.id = c.id where o.booking_id = tap_h.u('remLate') and o.kind = 'reminder'), 0, 'un recordatorio de una reserva que ya ha empezado se descarta al enviar');
+select is((select last_error from public.notification_outbox where booking_id = tap_h.u('remLate') and kind = 'reminder'), 'obsolete', '...como obsoleto');
+
+insert into public.notification_outbox (company_id, booking_id, channel, kind, idempotency_key) values (tap_h.u('cA'), tap_h.u('bNoc'), 'email', 'cancellation', 'prueba-cancelacion-de-una-reserva-vigente');
+select is((select count(*)::int from public.claim_notifications(500) c join public.notification_outbox o on o.id = c.id where o.idempotency_key = 'prueba-cancelacion-de-una-reserva-vigente'), 0, 'un aviso de cancelación de una reserva que sigue vigente no se envía');
+
+-- Reclamo de avisos bloqueados: solo pasados 10 minutos, y no más allá de 5 intentos.
+insert into public.customers (id, company_id, name, email) values (tap_h.u('cLock'), tap_h.u('cA'), 'Bloqueo', 'lock@test.local');
+insert into public.bookings (id, company_id, customer_id, employee_id, service_id, period) values
+  (tap_h.u('lock1'), tap_h.u('cA'), tap_h.u('cLock'), tap_h.u('eA2'), tap_h.u('sA'), (select tstzrange(t + interval '19 hours', t + interval '19 hours 30 minutes') from k));
+select count(*) from public.claim_notifications(500);
+update public.notification_outbox set locked_at = now() - interval '9 minutes' where booking_id = tap_h.u('lock1');
+select is((select count(*)::int from public.claim_notifications(500) c join public.notification_outbox o on o.id = c.id where o.booking_id = tap_h.u('lock1')), 0, 'a los 9 minutos todavía no se reclama de nuevo');
+update public.notification_outbox set locked_at = now() - interval '11 minutes' where booking_id = tap_h.u('lock1');
+select is((select count(*)::int from public.claim_notifications(500) c join public.notification_outbox o on o.id = c.id where o.booking_id = tap_h.u('lock1')), 1, 'a los 11 minutos sí');
+update public.notification_outbox set locked_at = now() - interval '11 minutes', attempts = 5 where booking_id = tap_h.u('lock1');
+select is((select count(*)::int from public.claim_notifications(500) c join public.notification_outbox o on o.id = c.id where o.booking_id = tap_h.u('lock1')), 0, 'tras 5 intentos un aviso bloqueado no vuelve a reclamarse...');
+select is((select status || ':' || last_error from public.notification_outbox where booking_id = tap_h.u('lock1')), 'failed:timeout', '...queda fallido');
+
+-- Retirar el consentimiento afecta a todas las fichas de la empresa con ese teléfono, y solo a las de esa empresa.
+insert into private.booking_tokens (token_hash, booking_id, expires_at) values (sha256(convert_to('tok-both', 'UTF8')), tap_h.u('bBoth'), (select t + interval '60 minutes' from k));
+insert into public.customers (id, company_id, name, phone, sms_consent, sms_consent_at, sms_consent_source) values (tap_h.u('cBoth2'), tap_h.u('cA'), 'Mismo teléfono', '+41791110001', true, now(), 'customer');
+select public.withdraw_sms_consent('tok-both', null, null);
+select is((select sms_consent from public.customers where id = tap_h.u('cBoth')), false, 'se retira en la ficha de la reserva');
+select is((select sms_consent from public.customers where id = tap_h.u('cBoth2')), false, '...y en otra ficha de la misma empresa con el mismo teléfono');
+select is((select sms_consent from public.customers where id = tap_h.u('cB1')), true, '...pero no en la de otra empresa con el mismo teléfono');
+
+-- Mantenimiento: se purgan los intentos y los enlaces caducados.
+insert into private.rate_limit_hits (scope, key_hash, created_at) values ('sms_phone', sha256(convert_to('viejo', 'UTF8')), now() - interval '3 days'), ('sms_phone', sha256(convert_to('nuevo', 'UTF8')), now());
+insert into private.booking_tokens (token_hash, booking_id, expires_at) values (sha256(convert_to('tok-viejo', 'UTF8')), tap_h.u('bSms'), now() - interval '3 days');
+select private.purge_expired();
+select is((select count(*)::int from private.rate_limit_hits where key_hash = sha256(convert_to('viejo', 'UTF8'))), 0, 'se purgan los intentos de hace más de 2 días');
+select is((select count(*)::int from private.rate_limit_hits where key_hash = sha256(convert_to('nuevo', 'UTF8'))), 1, '...y no los recientes');
+select is((select count(*)::int from private.booking_tokens where token_hash = sha256(convert_to('tok-viejo', 'UTF8'))), 0, 'se purgan los enlaces caducados hace más de un día');
+select is((select count(*)::int from cron.job where jobname = 'purge_expired'), 1, 'y hay una tarea de pg_cron que lo hace');
 
 -- RLS de la cola -------------------------------------------------------------------------------------------------------------------------
 select tap_h.act('uOwnerA');

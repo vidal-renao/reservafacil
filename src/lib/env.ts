@@ -20,7 +20,10 @@ const schema = z.object({
   SMS_PROVIDER: z.enum(['simulated', 'real']).default('simulated'),
   SMS_REAL_ENABLED: z.enum(['true', 'false']).default('false'),
   // Secreto compartido del despachador de avisos (/api/jobs/dispatch). Sin él, el despachador por HTTP está desactivado.
-  JOBS_SECRET: z.string().min(32).optional(),
+  // Se valida aparte (src/lib/notifications/auth.ts): uno corto no tumba toda la aplicación, solo deja desactivado el despachador.
+  JOBS_SECRET: z.string().optional(),
+  // Vercel Cron manda su propio secreto con este nombre.
+  CRON_SECRET: z.string().optional(),
 });
 
 export type ServerEnv = z.infer<typeof schema>;

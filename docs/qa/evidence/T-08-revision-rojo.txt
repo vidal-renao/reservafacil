@@ -1,0 +1,4 @@
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/17_notifications.test.sql:235: ERROR:  column h.outbox_id does not exist
+# Failed test 79: "el teléfono nuevo no hereda el consentimiento del anterior"
+  Failed test:  79
+Result: FAIL
