@@ -1,0 +1,4 @@
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/17_notifications.test.sql:63: ERROR:  function "public.claim_notifications(integer,timestamptz)" does not exist
+Failed 80/80 subtests 
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/17_notifications.test.sql (Wstat: 768 (exited 3) Tests: 0 Failed: 0)
+Result: FAIL
