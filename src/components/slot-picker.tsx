@@ -100,7 +100,7 @@ export async function SlotPicker(props: SlotPickerProps) {
               {week.map((cell, column) => (
                 <td key={cell.date ?? `${index}-${column}`}>
                   {cell.date === null ? null : cell.state === 'available' ? (
-                    <Link href={href({ day: cell.date })} aria-label={longDate(cell.date, locale)} aria-current={cell.date === state.day ? 'true' : undefined}>
+                    <Link href={href({ day: cell.date })} aria-label={`${Number(cell.date.slice(8))}, ${longDate(cell.date, locale)}`} aria-current={cell.date === state.day ? 'true' : undefined}>
                       {Number(cell.date.slice(8))}
                     </Link>
                   ) : (

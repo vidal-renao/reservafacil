@@ -93,7 +93,8 @@ test('REQ-011/034: un cliente reserva recorriendo la página pública y llega a 
   const mondayLinks = await page.getByRole('table').getByRole('link').count();
   expect(mondayLinks).toBeGreaterThan(0);
   await page.goto(bookUrl(s, monday).replace(/&day=[^&]*/, ''));
-  const dayLink = page.getByRole('table').getByRole('link').first();
+  // El lunes elegido, no el primer día libre: el primero puede caer a menos de 12 h (domingo por la noche).
+  const dayLink = page.locator(`table a[href*="day=${monday}"]`);
   await dayLink.click();
 
   // Con «cualquier empleado» se ofrecen los huecos de las dos (sin duplicar horas).
@@ -355,7 +356,7 @@ test('NFR-001: se completa una reserva solo con el teclado y el foco es visible'
   };
   await activate(/Reservieren.*Corte/);
   await page.goto(bookUrl(s, monday).replace(/&day=[^&]*/, ''));
-  await activate(new RegExp(`^\\D*${monday.slice(8)}\\.${monday.slice(5, 7)}\\.${monday.slice(0, 4)}$`));
+  await activate(new RegExp(`^\\d+, \\D*${monday.slice(8)}\\.${monday.slice(5, 7)}\\.${monday.slice(0, 4)}$`));
   await activate('09:00');
   await page.getByLabel('Name', { exact: true }).focus();
   await page.keyboard.type('Clara Teclado');
