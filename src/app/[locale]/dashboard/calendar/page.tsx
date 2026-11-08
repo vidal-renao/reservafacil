@@ -2,9 +2,9 @@ import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
 import { cancelBookingAction, reassignBookingAction } from '@/app/[locale]/dashboard/actions';
 import { Flash } from '@/components/flash';
+import { longDate } from '@/lib/format';
 import { SubmitButton } from '@/components/submit-button';
 import { Link } from '@/i18n/navigation';
-import type { Locale } from '@/lib/locales';
 import { requireMembership } from '@/lib/membership';
 import { first, pageLocale, type SearchParams } from '@/lib/page';
 import { parseRange, rangeLiteral } from '@/lib/ranges';
@@ -29,11 +29,7 @@ const MAX_BOOKINGS = 500;
 const timeFormat = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Zurich' });
 const clock = (date: Date): string => timeFormat.format(date);
 
-function dayHeading(day: string, locale: Locale): string {
-  return new Intl.DateTimeFormat(locale === 'de' ? 'de-CH' : locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
-    new Date(`${day}T12:00:00Z`),
-  );
-}
+const dayHeading = longDate;
 
 export default async function CalendarPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: SearchParams }) {
   const locale = await pageLocale(params);

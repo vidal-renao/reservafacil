@@ -14,9 +14,9 @@ const base: NotificationPayload = {
 
 describe('hora legible (Europe/Zurich, 24 h)', () => {
   it('invierno y verano', () => {
-    expect(formatWhen('2026-12-07T12:00:00Z', 'de')).toContain('13:00');
-    expect(formatWhen('2026-07-07T12:00:00Z', 'de')).toContain('14:00');
-    expect(formatWhen('2026-12-07T12:00:00Z', 'es')).toContain('13:00');
+    expect(formatWhen('2026-12-07T12:00:00Z', 'de')).toBe('07.12.2026 13:00');
+    expect(formatWhen('2026-07-07T12:00:00Z', 'de')).toBe('07.07.2026 14:00');
+    expect(formatWhen('2026-12-07T12:00:00Z', 'es')).toBe('07.12.2026 13:00');
     expect(formatWhen('no es una fecha', 'de')).toBe('');
   });
 });

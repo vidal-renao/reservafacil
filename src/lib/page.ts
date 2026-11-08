@@ -16,14 +16,4 @@ export function first(value: string | string[] | undefined): string | undefined 
   return Array.isArray(value) ? value[0] : value;
 }
 
-/** Fecha y hora legibles en la zona horaria de las peluquerías (v1: Europe/Zurich). */
-export function formatDateTime(iso: string, locale: Locale): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return '';
-  return new Intl.DateTimeFormat(locale === 'de' ? 'de-CH' : locale, {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-    timeZone: 'Europe/Zurich',
-    hourCycle: 'h23',
-  }).format(date);
-}
+export { formatDateTime } from './format';

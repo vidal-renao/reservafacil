@@ -3,6 +3,7 @@ import de from '../../../messages/de.json';
 import en from '../../../messages/en.json';
 import es from '../../../messages/es.json';
 import type { EmailMessage } from '../email';
+import { formatDateTime } from '../format';
 import { LOCALES, type Locale } from '../locales';
 
 // Redacta los avisos (email y SMS) en el idioma del cliente a partir de lo que devuelve claim_notifications. Todo texto que
@@ -34,11 +35,9 @@ const fill = (template: string, values: Record<string, string>): string => templ
 /** Longitud máxima de un SMS: varios segmentos cuestan con un proveedor real. */
 export const SMS_MAX_LENGTH = 320;
 
-/** Fecha y hora legibles en Europe/Zurich (24 h). */
+/** Fecha y hora legibles en Europe/Zurich (24 h): «06.11.2026 13:00». */
 export function formatWhen(iso: string, locale: Locale): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return '';
-  return new Intl.DateTimeFormat(locale === 'de' ? 'de-CH' : locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Zurich', hourCycle: 'h23' }).format(date);
+  return formatDateTime(iso, locale);
 }
 
 export function bookingLink(appUrl: string, locale: Locale, token: string): string {

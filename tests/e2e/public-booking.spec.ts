@@ -355,7 +355,7 @@ test('NFR-001: se completa una reserva solo con el teclado y el foco es visible'
   };
   await activate(/Reservieren.*Corte/);
   await page.goto(bookUrl(s, monday).replace(/&day=[^&]*/, ''));
-  await activate(new RegExp(`^\\D*${Number(monday.slice(8))}\\. `));
+  await activate(new RegExp(`^\\D*${monday.slice(8)}\\.${monday.slice(5, 7)}\\.${monday.slice(0, 4)}$`));
   await activate('09:00');
   await page.getByLabel('Name', { exact: true }).focus();
   await page.keyboard.type('Clara Teclado');

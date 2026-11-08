@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { buildMonth, monthOf, shiftMonth } from '@/lib/calendar-grid';
 import type { Locale } from '@/lib/locales';
+import { longDate } from '@/lib/format';
 import type { PickerState } from '@/lib/picker';
 
 // Selector de empleado, día (calendario mensual de días libres, REQ-034) y hueco. Todo son enlaces: se genera en el servidor,
@@ -13,8 +14,7 @@ const timeFormat = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '
 export const clock = (iso: string): string => timeFormat.format(new Date(iso));
 
 const intlLocale = (locale: Locale): string => (locale === 'de' ? 'de-CH' : locale);
-export const longDate = (day: string, locale: Locale): string =>
-  new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${day}T12:00:00Z`));
+export { longDate };
 
 export interface SlotPickerProps {
   locale: Locale;
