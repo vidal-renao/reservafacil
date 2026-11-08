@@ -1,0 +1,23 @@
+D1	detectada	se encola SMS sin consentimiento
+D2	detectada	se avisa a clientes anonimizados
+D3	detectada	el recordatorio se encola a las 72 h en lugar de 48 h
+D4	detectada	el recordatorio ignora la antelación mínima de la reserva
+D5	detectada	el consentimiento no se comprueba al enviar
+D6	detectada	una confirmación de una reserva cancelada sigue enviándose
+D7	detectada	no hay límite de SMS por teléfono ni por empresa
+D8	detectada	la cancelación lleva un enlace personal
+D9	detectada	se reintenta sin tope
+D10	detectada	retirar el consentimiento solo toca una ficha (no las de la misma empresa con el mismo teléfono)
+D11	detectada	se guarda un SMS simulado para un aviso que no es de SMS
+D12	detectada	cancelar no encola aviso
+D13	SOBREVIVE	un aviso se reclama aunque otro despachador lo tenga (sin skip locked)
+U1	detectada	el SMS real queda permitido cuando se activa el interruptor
+U2	detectada	teléfono: se acepta cualquier longitud
+U3	detectada	el HTML del email no escapa «<»
+U4	detectada	el enlace del email se construye con otra base
+E1	NO APLICA (texto no encontrado)	el despachador por HTTP acepta cualquier secreto
+E2	detectada	un teléfono inválido se reintenta
+E3	detectada	el email no se escapa/sin enlace: la reserva ya no kick (los avisos solo salen por el despachador periódico)
+
+18 de 20 detectadas
+DONE

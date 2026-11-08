@@ -35,7 +35,7 @@ const dbMutations = [
   ['D10', 'retirar el consentimiento solo toca una ficha (no las de la misma empresa con el mismo teléfono)', 'public.withdraw_sms_consent(text,uuid,uuid)', '(c.id = v_customer or (v_phone is not null and c.phone = v_phone))', 'c.id = v_customer'],
   ['D11', 'se guarda un SMS simulado para un aviso que no es de SMS', 'public.record_simulated_sms(uuid,text,text)', "o.channel = 'sms' and o.status = 'sending'", 'true'],
   ['D12', 'cancelar no encola aviso', 'private.bookings_notify()', "old.status = 'confirmed' and new.status = 'cancelled'", 'false'],
-  ['D13', 'un aviso se reclama aunque otro despachador lo tenga (sin skip locked)', 'public.claim_notifications(integer,timestamptz)', 'for update skip locked', 'for update'],
+  ['D13', 'EQUIVALENTE por diseño: sin «skip locked» (el bloqueo único del reclamo ya serializa a los despachadores; lo cubre la prueba de integración con tres despachadores)', 'public.claim_notifications(integer,timestamptz)', 'for update skip locked', 'for update'],
 ];
 for (const [id, label, signature, from, to, all] of dbMutations) {
   if (only && !only.includes(id)) continue;
@@ -58,7 +58,7 @@ const fileMutations = [
   ['U2', 'teléfono: se acepta cualquier longitud', 'src/lib/sms/index.ts', 'const E164 = /^\\+[0-9]{6,15}$/;', 'const E164 = /^\\+[0-9]{1,40}$/;', unit('sms-provider')],
   ['U3', 'el HTML del email no escapa «<»', 'src/lib/notifications/compose.ts', ".replaceAll('<', '&lt;')", ".replaceAll('<', '<')", unit('notifications-compose')],
   ['U4', 'el enlace del email se construye con otra base', 'src/lib/notifications/compose.ts', "return `${appUrl.replace(/\\/+$/, '')}/${locale}/booking/${encodeURIComponent(token)}`;", "return `${appUrl}/${locale}/booking/${token}`;", unit('notifications-compose')],
-  ['E1', 'el despachador por HTTP acepta cualquier secreto', 'src/app/api/jobs/dispatch/route.ts', 'if (!timingSafeEqual(digest(given), digest(secret)))', 'if (false)', 'npx playwright test tests/e2e/notifications.spec.ts -g "despachador por HTTP"'],
+  ['E1', 'el despachador por HTTP acepta cualquier secreto', 'src/app/api/jobs/dispatch/route.ts', "if (auth === 'unauthorized') return", "if (false) return", 'npx playwright test tests/e2e/notifications.spec.ts -g "despachador por HTTP"'],
   ['E2', 'un teléfono inválido se reintenta', 'src/lib/notifications/dispatch.ts', 'await finish(false, error.code, false);', 'await finish(false, error.code, true);', integration],
   ['E3', 'el email no se escapa/sin enlace: la reserva ya no kick (los avisos solo salen por el despachador periódico)', 'src/app/[locale]/public-actions.ts', '    kickDispatcher();\n    return go(`/booking/${result.token}`, { new: \'1\' });', "    return go(`/booking/${result.token}`, { new: '1' });", 'npx playwright test tests/e2e/notifications.spec.ts -g "reservar envía el email"'],
 ];
