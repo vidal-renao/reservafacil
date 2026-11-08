@@ -47,7 +47,7 @@ test('las pantallas públicas están en cada idioma, con su atributo lang y sin 
 
   const titles: Record<(typeof LOCALES)[number], Record<string, string>> = {
     de: { login: 'Anmelden', signup: 'Konto erstellen', forgot: 'Passwort zurücksetzen' },
-    en: { login: 'Sign in', signup: 'Create account', forgot: 'Reset password' },
+    en: { login: 'Log in', signup: 'Create account', forgot: 'Reset password' },
     es: { login: 'Iniciar sesión', signup: 'Crear cuenta', forgot: 'Restablecer contraseña' },
   };
   for (const locale of LOCALES) {

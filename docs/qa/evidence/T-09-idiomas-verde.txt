@@ -1,0 +1,5 @@
+  ok 1 [chromium] › tests\e2e\i18n.spec.ts:29:1 › la raíz lleva al alemán, el idioma por defecto (497ms)
+  ok 2 [chromium] › tests\e2e\i18n.spec.ts:35:1 › un idioma desconocido da 404 (514ms)
+  ok 3 [chromium] › tests\e2e\i18n.spec.ts:40:1 › las pantallas públicas están en cada idioma, con su atributo lang y sin claves sin traducir (4.6s)
+  ok 4 [chromium] › tests\e2e\i18n.spec.ts:67:1 › la reserva y el panel muestran las fechas como 06.11.2026 y las horas en 24 h en los tres idiomas (13.2s)
+  4 passed (39.8s)
