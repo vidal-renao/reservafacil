@@ -1,7 +1,8 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { ServiceWorker } from '@/components/service-worker';
 import { SiteHeader } from '@/components/site-header';
 import { LOCALES } from '@/lib/locales';
 import { pageLocale } from '@/lib/page';
@@ -10,7 +11,10 @@ import '../globals.css';
 export const metadata: Metadata = {
   title: 'ReservaFácil',
   description: 'Reservas online para peluquerías.',
+  icons: { apple: '/icons/icon-192.png' },
 };
+
+export const viewport: Viewport = { themeColor: '#0b5cad' };
 
 export function generateStaticParams(): { locale: string }[] {
   return LOCALES.map((locale) => ({ locale }));
@@ -29,6 +33,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body>
+        <ServiceWorker />
         <NextIntlClientProvider>
           <a className="skip-link" href="#main">
             {t('skipToContent')}

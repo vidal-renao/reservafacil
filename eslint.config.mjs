@@ -11,6 +11,12 @@ export default tseslint.config(
     languageOptions: { parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname } },
   },
   { files: ['**/*.mjs'], ...tseslint.configs.disableTypeChecked },
+  // El service worker es JavaScript del navegador (public/sw.js): sin tipos y con los globales del worker.
+  { files: ['public/**/*.js'], ...tseslint.configs.disableTypeChecked },
+  {
+    files: ['public/**/*.js'],
+    languageOptions: { sourceType: 'script', globals: { self: 'readonly', caches: 'readonly', fetch: 'readonly', Response: 'readonly' } },
+  },
   {
     files: ['**/*.mjs'],
     languageOptions: { globals: { console: 'readonly', process: 'readonly', URL: 'readonly' } },

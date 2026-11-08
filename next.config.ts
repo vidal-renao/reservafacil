@@ -24,6 +24,9 @@ const config: NextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
         ],
       },
+      // El service worker y la página sin conexión se revisan siempre: un service worker viejo en caché no se actualizaría.
+      { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }, { key: 'Content-Type', value: 'application/javascript; charset=utf-8' }] },
+      { source: '/offline.html', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
       // Las pantallas de «mis reservas» llevan datos personales: tampoco se guardan en cachés.
       { source: '/:locale/account/:path*', headers: [{ key: 'Cache-Control', value: 'no-store' }] },
       ...tokenPages.map((source) => ({

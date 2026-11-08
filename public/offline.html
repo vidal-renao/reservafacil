@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b5cad" />
+    <meta name="robots" content="noindex" />
+    <title>ReservaFácil · offline</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --fg: #14181f;
+        --muted: #4a5568;
+        --accent: #0b5cad;
+        --accent-fg: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #11151b;
+          --fg: #f1f4f8;
+          --muted: #b6c0cd;
+          --accent: #7ab8f5;
+          --accent-fg: #0b1a2b;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 1.5rem 1rem;
+        background: var(--bg);
+        color: var(--fg);
+        font: 1rem/1.5 system-ui, sans-serif;
+      }
+      main {
+        max-width: 36rem;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 1.5rem;
+        margin: 0 0 0.75rem;
+      }
+      p {
+        margin: 0 0 1rem;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      section + section {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--muted);
+      }
+      button {
+        font: inherit;
+        padding: 0.55rem 1rem;
+        border: 1px solid var(--accent);
+        border-radius: 0.25rem;
+        background: var(--accent);
+        color: var(--accent-fg);
+        cursor: pointer;
+      }
+      button:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section lang="de" data-lang="de">
+        <h1>Keine Internetverbindung</h1>
+        <p>
+          Sie sind offline. Reservierungen sind ohne Verbindung nicht möglich; es wird nichts gespeichert und nichts vorgetäuscht. Prüfen Sie
+          Ihre Verbindung und versuchen Sie es erneut.
+        </p>
+        <button type="button" data-retry>Erneut versuchen</button>
+      </section>
+      <section lang="en" data-lang="en">
+        <h1>No internet connection</h1>
+        <p>
+          You are offline. Bookings are not possible without a connection; nothing is saved and nothing is faked. Check your connection and try
+          again.
+        </p>
+        <button type="button" data-retry>Try again</button>
+      </section>
+      <section lang="es" data-lang="es">
+        <h1>Sin conexión a internet</h1>
+        <p>
+          Estás sin conexión. Sin conexión no se pueden hacer reservas; no se guarda nada ni se finge nada. Comprueba tu conexión y vuelve a
+          intentarlo.
+        </p>
+        <button type="button" data-retry>Intentar de nuevo</button>
+      </section>
+    </main>
+    <script>
+      // Cuando el service worker sirve esta página, la dirección sigue siendo la que se pidió (/de/…, /en/…, /es/…): se muestra
+      // solo ese idioma. Sin una dirección con idioma (o sin JavaScript) se ven los tres.
+      (function () {
+        var locale = location.pathname.split('/')[1];
+        var sections = document.querySelectorAll('[data-lang]');
+        if (['de', 'en', 'es'].indexOf(locale) !== -1) {
+          document.documentElement.lang = locale;
+          sections.forEach(function (section) {
+            section.hidden = section.getAttribute('data-lang') !== locale;
+          });
+        }
+        document.querySelectorAll('[data-retry]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            location.reload();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

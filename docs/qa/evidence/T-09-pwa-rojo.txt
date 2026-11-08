@@ -1,0 +1,9 @@
+  x  1 [chromium] › tests\e2e\pwa.spec.ts:26:1 › el manifiesto es válido y está enlazado desde la página (45.1s)
+  x  2 [chromium] › tests\e2e\pwa.spec.ts:62:1 › la página declara el color del tema y el icono para iOS (5.5s)
+  x  3 [chromium] › tests\e2e\pwa.spec.ts:68:1 › el service worker se registra, se activa y se sirve sin caché (45.4s)
+  x  4 [chromium] › tests\e2e\pwa.spec.ts:78:1 › sin conexión una navegación muestra una página clara en el idioma de la dirección y no hay formularios ni reserva
+  x  5 [chromium] › tests\e2e\pwa.spec.ts:101:1 › no se guarda ninguna página con datos: tras visitar una reserva, sin conexión sigue saliendo la página sin conexi
+  x  6 [chromium] › tests\e2e\pwa.spec.ts:122:1 › el botón «Erneut versuchen» recarga y, con la conexión de vuelta, aparece la aplicación (45.3s)
+  x  7 [chromium] › tests\e2e\pwa.spec.ts:132:1 › la página sin conexión cumple axe, cabe en 375 px y respeta el modo oscuro (1.2s)
+    Error: expect(locator).toHaveAttribute(expected) failed
+  7 failed
