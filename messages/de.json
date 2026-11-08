@@ -13,6 +13,8 @@
     "genericError": "Das hat nicht geklappt. Bitte versuchen Sie es erneut.",
     "unexpectedError": "Es ist ein unerwarteter Fehler aufgetreten. Sie können es erneut versuchen oder zur Startseite zurückkehren. Falls Sie gerade gebucht haben, prüfen Sie bitte Ihre Reservierung, bevor Sie es erneut versuchen.",
     "tryAgain": "Erneut versuchen",
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundText": "Diese Seite gibt es nicht oder der Salon wurde nicht gefunden. Prüfen Sie die Adresse oder gehen Sie zur Startseite.",
     "backHome": "Zur Startseite"
   },
   "home": {

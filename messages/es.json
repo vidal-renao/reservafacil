@@ -13,6 +13,8 @@
     "genericError": "No ha funcionado. Inténtalo de nuevo.",
     "unexpectedError": "Ha ocurrido un error inesperado. Puedes intentarlo de nuevo o volver al inicio. Si estabas reservando, comprueba tu reserva antes de volver a intentarlo.",
     "tryAgain": "Intentar de nuevo",
+    "notFoundTitle": "Página no encontrada",
+    "notFoundText": "Esta página no existe o no se ha encontrado el salón. Comprueba la dirección o vuelve al inicio.",
     "backHome": "Volver al inicio"
   },
   "home": {

@@ -13,6 +13,8 @@
     "genericError": "That did not work. Please try again.",
     "unexpectedError": "An unexpected error occurred. You can try again or go back to the home page. If you were just booking, please check your booking before trying again.",
     "tryAgain": "Try again",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This page does not exist or the salon could not be found. Check the address or go back to the home page.",
     "backHome": "Back to home"
   },
   "home": {
