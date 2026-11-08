@@ -12,6 +12,7 @@ Auditoría y aprobación de T-01 a T-06 ordenadas por el propietario en chat el 
 | T-04 Disponibilidad | 471 pgTAP, revisión aplicada | Sí | Entradas inválidas devuelven vacío (decisión 1 aceptada) |
 | T-05 Acceso y cuentas | 586 pgTAP, 54 E2E, revisión aplicada | Sí, con cambio | Página intermedia en los enlaces de confirmación (abajo); A-16 y la clave de Server Actions siguen Pending |
 | T-06 Panel del salón | 633 pgTAP, 88 E2E, revisión aplicada | Sí, con cambio | Confirmación al cancelar y reasignar (abajo); REQ-016 y enlace de reserva interna Pending en T-08 |
+| T-09 Idiomas, PWA y derechos | 889 pgTAP, 240 unitarias, 39 integración, 140 E2E, 35 de 39 mutaciones, revisión aplicada, verify EXIT 0 | Sí (2026-11-08) | Plazos de retención (24 meses / 90 días) y la interpretación de REQ-029 aceptados tal como están en ADR-0008; revisión legal, copias de seguridad y CI siguen Pending/Unknown |
 
 ## Decisiones del propietario (2026-11-07)
 
