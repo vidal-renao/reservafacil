@@ -114,7 +114,10 @@ test('REQ-011/034: un cliente reserva recorriendo la página pública y llega a 
            (select count(*)::int from private.booking_tokens t where t.booking_id = b.id) as tokens
     from public.bookings b join public.customers c on c.id = b.customer_id where b.company_id = ${s.company.id}`;
   expect(rows).toHaveLength(1);
-  expect(rows[0]).toMatchObject({ status: 'confirmed', source: 'public', email, tokens: 1 });
+  expect(rows[0]).toMatchObject({ status: 'confirmed', source: 'public', email });
+  // Un enlace de la página de confirmación y, desde T-08, otro por cada email enviado (cada mensaje lleva el suyo).
+  expect(rows[0]?.tokens).toBeGreaterThanOrEqual(1);
+  expect(rows[0]?.tokens).toBeLessThanOrEqual(2);
   expect([s.ana, s.berta]).toContain(rows[0]?.employee_id);
 
   // La página de huecos no está en caché: el hueco reservado sigue ofreciéndose a la otra empleada, pero tras dos reservas desaparece.
