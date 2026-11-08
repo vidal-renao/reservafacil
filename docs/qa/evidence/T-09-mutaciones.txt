@@ -1,7 +1,7 @@
 D1	detectada	person_customers ya no agrupa por email
 D2	detectada	person_customers agrupa por email distinguiendo mayúsculas
-D3	detectada	person_customers ignora la empresa (arrastra fichas de otra empresa)
-D4	detectada	identity_customers acepta el email SIN verificar
+D3	SOBREVIVE	person_customers ignora la empresa (arrastra fichas de otra empresa)
+D4	SOBREVIVE	identity_customers acepta el email SIN verificar
 D5	detectada	anonimizar no comprueba las reservas futuras
 D6	detectada	anonimizar no espera a los avisos pendientes
 D7	detectada	anonimizar no borra la referencia de actor
@@ -13,18 +13,18 @@ D12	detectada	anonimizar conserva el consentimiento de SMS
 D13	detectada	el owner de otra empresa puede exportar
 D14	detectada	un empleado puede exportar
 D15	detectada	exportar no queda en la auditoría
-D16	detectada	la exportación incluye los SMS guardados de otras personas
-D17	detectada	la retención usa 12 meses en lugar de la configuración
+D16	SOBREVIVE	la exportación incluye los SMS guardados de otras personas
+D17	SOBREVIVE	la retención usa 12 meses en lugar de la configuración
 D18	detectada	la retención no tiene en cuenta la última reserva (solo la creación de la ficha)
 D19	detectada	la retención no purga los avisos cerrados viejos
-D20	detectada	la lista de personas incluye a los anonimizados
+D20	SOBREVIVE	la lista de personas incluye a los anonimizados
 D21	detectada	person_customers vuelve a unir por teléfono (A-01)
 D22	detectada	anonimizar ignora los avisos en envío (sending)
-D23	detectada	anonimizar no bloquea las fichas (A-02)
+D23	SOBREVIVE	anonimizar no bloquea las fichas (A-02)
 D24	detectada	anonimizar fecha con now() y no con el reloj recibido
-D25	detectada	anonimizar no borra los intentos de límite (A-07)
+D25	SOBREVIVE	anonimizar no borra los intentos de límite (A-07)
 D26	detectada	el límite de retención incluye el instante exacto (<=)
-D27	detectada	la retención se detiene si una ficha da error (sin subtransacción)
+D27	SOBREVIVE	la retención se detiene si una ficha da error (sin subtransacción)
 D28	detectada	exportar el propio cliente no deja auditoría
 U1	detectada	la hora usa 12 h en lugar de 24 h
 U2	detectada	las fechas se calculan en UTC
@@ -32,10 +32,10 @@ U3	detectada	la fecha larga pone el año primero
 E1	detectada	el service worker guarda todas las navegaciones
 E2	detectada	el manifiesto pierde el icono maskable
 E3	detectada	la página sin conexión no filtra por idioma
-E4	SOBREVIVE	la exportación del owner no comprueba el rol
+E4	SOBREVIVE	(equivalente: la función de BD ya devuelve forbidden) la ruta de exportación no comprueba el rol
 E6	detectada	el service worker responde también a las peticiones que no son navegaciones
-E7	SOBREVIVE	la descarga pierde nosniff
+E7	SOBREVIVE	(equivalente: next.config.ts ya pone nosniff en todo) la descarga pierde nosniff
 E8	detectada	el service worker no guarda la página sin conexión
 E5	NO APLICA (texto no encontrado)	la descarga se puede cachear
 
-36 de 39 detectadas
+28 de 39 detectadas

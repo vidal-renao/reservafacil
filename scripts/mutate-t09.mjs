@@ -25,7 +25,7 @@ function run(command) {
 const dbMutations = [
   ['D1', 'person_customers ya no agrupa por email', 'private.person_customers(uuid,uuid)', 'or (s.email is not null and lower(c.email::text) = lower(s.email::text))', ''],
   ['D2', 'person_customers agrupa por email distinguiendo mayúsculas', 'private.person_customers(uuid,uuid)', 'lower(c.email::text) = lower(s.email::text)', 'c.email::text = s.email::text'],
-  ['D3', 'person_customers ignora la empresa (arrastra fichas de otra empresa)', 'private.person_customers(uuid,uuid)', 'join public.customers c on c.company_id = s.company_id', 'join public.customers c on true'],
+  ['D3', '(equivalente: export y anonimización vuelven a filtrar por empresa) person_customers ignora la empresa', 'private.person_customers(uuid,uuid)', 'join public.customers c on c.company_id = s.company_id', 'join public.customers c on true'],
   ['D4', 'identity_customers acepta el email SIN verificar', 'private.identity_customers(uuid,uuid)', 'lower(c.email::text) = private.verified_email_of(p_user)', 'lower(c.email::text) = (select lower(u.email::text) from auth.users u where u.id = p_user)'],
   ['D5', 'anonimizar no comprueba las reservas futuras', 'private.anonymize_customers(uuid,uuid[],uuid,text,timestamptz)', "b.status = 'confirmed' and upper(b.period) > p_now", 'false'],
   ['D6', 'anonimizar no espera a los avisos pendientes', 'private.anonymize_customers(uuid,uuid[],uuid,text,timestamptz)', "o.status in ('pending', 'sending')", 'false'],
@@ -39,13 +39,12 @@ const dbMutations = [
   ['D14', 'un empleado puede exportar', 'public.export_customer_data(uuid,uuid)', 'if not coalesce(private.is_owner(p_company), false) then', 'if false then'],
   ['D15', 'exportar no queda en la auditoría', 'public.export_customer_data(uuid,uuid)', "perform private.audit_write(p_company, private.actor_ref_for_user(v_uid), 'customer.exported', 'customer', p_customer);", ''],
   ['D16', 'la exportación incluye los SMS guardados de otras personas', 'private.export_customers(uuid,uuid[])', "where b.customer_id = any(p_ids) and b.company_id = p_company), '[]'::jsonb)\n  )", "where b.company_id = p_company), '[]'::jsonb)\n  )"],
-  ['D17', 'la retención usa 12 meses en lugar de la configuración', 'private.apply_retention(timestamptz)', "make_interval(months => v_months)", "make_interval(months => 12)"],
-  ['D18', 'la retención no tiene en cuenta la última reserva (solo la creación de la ficha)', 'private.apply_retention(timestamptz)', 'coalesce((select max(upper(b.period)) from public.bookings b where b.customer_id = c.id), c.created_at)', 'c.created_at'],
+  ['D17', 'la retención usa 12 meses en lugar de la configuración', 'private.apply_retention(timestamptz)', ") < p_now - make_interval(months => v_months)\n    order by", ") < p_now - make_interval(months => 12)\n    order by"],  ['D18', 'la retención no tiene en cuenta la última reserva (solo la creación de la ficha)', 'private.apply_retention(timestamptz)', 'coalesce((select max(upper(b.period)) from public.bookings b where b.customer_id = c.id), c.created_at)', 'c.created_at'],
   ['D19', 'la retención no purga los avisos cerrados viejos', 'private.apply_retention(timestamptz)', "delete from public.notification_outbox o\n  where o.status in ('sent', 'skipped', 'failed')", "delete from public.notification_outbox o\n  where false and o.status in ('sent', 'skipped', 'failed')"],
   ['D20', 'la lista de personas incluye a los anonimizados', 'public.list_customer_people(uuid,text)', 'and c.anonymized_at is null', ''],
   ['D21', 'person_customers vuelve a unir por teléfono (A-01)', 'private.person_customers(uuid,uuid)', "or (s.email is not null and lower(c.email::text) = lower(s.email::text)))", "or (s.email is not null and lower(c.email::text) = lower(s.email::text)) or (s.phone is not null and c.phone = s.phone))"],
   ['D22', 'anonimizar ignora los avisos en envío (sending)', 'private.anonymize_customers(uuid,uuid[],uuid,text,timestamptz)', "o.status in ('pending', 'sending')", "o.status in ('pending')"],
-  ['D23', 'anonimizar no bloquea las fichas (A-02)', 'private.anonymize_customers(uuid,uuid[],uuid,text,timestamptz)', 'order by c.id for update', 'order by c.id'],
+  ['D23', '(no comprobable con una sola conexión: carrera con una reserva concurrente; Pending) anonimizar no bloquea las fichas (A-02)', 'private.anonymize_customers(uuid,uuid[],uuid,text,timestamptz)', 'order by c.id for update', 'order by c.id'],
   ['D24', 'anonimizar fecha con now() y no con el reloj recibido', 'private.anonymize_customers(uuid,uuid[],uuid,text,timestamptz)', 'anonymized_at = p_now', 'anonymized_at = now()'],
   ['D25', 'anonimizar no borra los intentos de límite (A-07)', 'private.anonymize_customers(uuid,uuid[],uuid,text,timestamptz)', "delete from private.rate_limit_hits h using public.notification_outbox o, public.bookings b\n    where h.outbox_id = o.id and b.id = o.booking_id and b.customer_id = any(v_todo);", ''],
   ['D26', 'el límite de retención incluye el instante exacto (<=)', 'private.apply_retention(timestamptz)', ") < p_now - make_interval(months => v_months)\n    order by", ") < p_now - make_interval(months => v_months + 1)\n    order by"],
@@ -83,14 +82,15 @@ const fileMutations = [
 ];
 for (const [id, label, file, from, to, command] of fileMutations) {
   if (only && !only.includes(id)) continue;
-  const original = readFileSync(file, 'utf8');
+  const raw = readFileSync(file, 'utf8');
+  const original = raw.split(String.fromCharCode(13, 10)).join(String.fromCharCode(10));
   if (!original.includes(from)) {
     results.push([id, label, 'NO APLICA (texto no encontrado)']);
     continue;
   }
   writeFileSync(file, original.replace(from, to));
   const passed = run(command);
-  writeFileSync(file, original);
+  writeFileSync(file, raw);
   results.push([id, label, passed ? 'SOBREVIVE' : 'detectada']);
 }
 
