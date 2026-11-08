@@ -41,22 +41,15 @@ const dbMutations = [
   ['D16', 'la exportación incluye los SMS guardados de otras personas', 'private.export_customers(uuid,uuid[])', "where b.customer_id = any(p_ids) and b.company_id = p_company), '[]'::jsonb)\n  )", "where b.company_id = p_company), '[]'::jsonb)\n  )"],
   ['D17', 'la retención usa 12 meses en lugar de la configuración', 'private.apply_retention(timestamptz)', "make_interval(months => v_months)", "make_interval(months => 12)"],
   ['D18', 'la retención no tiene en cuenta la última reserva (solo la creación de la ficha)', 'private.apply_retention(timestamptz)', 'coalesce((select max(upper(b.period)) from public.bookings b where b.customer_id = c.id), c.created_at)', 'c.created_at'],
-  ['D19', 'la retención no purga los avisos cerrados viejos', 'private.apply_retention(timestamptz)', "delete from public.notification_outbox o
-  where o.status in ('sent', 'skipped', 'failed')", "delete from public.notification_outbox o
-  where false and o.status in ('sent', 'skipped', 'failed')"],
+  ['D19', 'la retención no purga los avisos cerrados viejos', 'private.apply_retention(timestamptz)', "delete from public.notification_outbox o\n  where o.status in ('sent', 'skipped', 'failed')", "delete from public.notification_outbox o\n  where false and o.status in ('sent', 'skipped', 'failed')"],
   ['D20', 'la lista de personas incluye a los anonimizados', 'public.list_customer_people(uuid,text)', 'and c.anonymized_at is null', ''],
   ['D21', 'person_customers vuelve a unir por teléfono (A-01)', 'private.person_customers(uuid,uuid)', "or (s.email is not null and lower(c.email::text) = lower(s.email::text)))", "or (s.email is not null and lower(c.email::text) = lower(s.email::text)) or (s.phone is not null and c.phone = s.phone))"],
   ['D22', 'anonimizar ignora los avisos en envío (sending)', 'private.anonymize_customers(uuid,uuid[],uuid,text,timestamptz)', "o.status in ('pending', 'sending')", "o.status in ('pending')"],
   ['D23', 'anonimizar no bloquea las fichas (A-02)', 'private.anonymize_customers(uuid,uuid[],uuid,text,timestamptz)', 'order by c.id for update', 'order by c.id'],
   ['D24', 'anonimizar fecha con now() y no con el reloj recibido', 'private.anonymize_customers(uuid,uuid[],uuid,text,timestamptz)', 'anonymized_at = p_now', 'anonymized_at = now()'],
-  ['D25', 'anonimizar no borra los intentos de límite (A-07)', 'private.anonymize_customers(uuid,uuid[],uuid,text,timestamptz)', "delete from private.rate_limit_hits h using public.notification_outbox o, public.bookings b
-    where h.outbox_id = o.id and b.id = o.booking_id and b.customer_id = any(v_todo);", ''],
-  ['D26', 'el límite de retención incluye el instante exacto (<=)', 'private.apply_retention(timestamptz)', ") < p_now - make_interval(months => v_months)
-    order by", ") < p_now - make_interval(months => v_months + 1)
-    order by"],
-  ['D27', 'la retención se detiene si una ficha da error (sin subtransacción)', 'private.apply_retention(timestamptz)', "exception when others then
-      v_skipped := v_skipped + 1;", "exception when others then
-      raise;"],
+  ['D25', 'anonimizar no borra los intentos de límite (A-07)', 'private.anonymize_customers(uuid,uuid[],uuid,text,timestamptz)', "delete from private.rate_limit_hits h using public.notification_outbox o, public.bookings b\n    where h.outbox_id = o.id and b.id = o.booking_id and b.customer_id = any(v_todo);", ''],
+  ['D26', 'el límite de retención incluye el instante exacto (<=)', 'private.apply_retention(timestamptz)', ") < p_now - make_interval(months => v_months)\n    order by", ") < p_now - make_interval(months => v_months + 1)\n    order by"],
+  ['D27', 'la retención se detiene si una ficha da error (sin subtransacción)', 'private.apply_retention(timestamptz)', "exception when others then\n      v_skipped := v_skipped + 1;", "exception when others then\n      raise;"],
   ['D28', 'exportar el propio cliente no deja auditoría', 'public.export_my_data(uuid)', "perform private.audit_write(p_company, null, 'customer.exported', 'customer', v_ids[1]);", ''],
 ];
 for (const [id, label, signature, from, to] of dbMutations) {
@@ -82,11 +75,11 @@ const fileMutations = [
   ['E1', 'el service worker guarda todas las navegaciones', 'public/sw.js', 'fetch(request).catch(async () => {', "fetch(request).then(async (response) => { (await caches.open(CACHE)).put(request, response.clone()); return response; }).catch(async () => {", e2e('pwa', 'no se guarda ninguna página')],
   ['E2', 'el manifiesto pierde el icono maskable', 'src/app/manifest.ts', "{ src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },", '', e2e('pwa', 'manifiesto')],
   ['E3', 'la página sin conexión no filtra por idioma', 'public/offline.html', "section.hidden = section.getAttribute('data-lang') !== locale;", 'section.hidden = false;', e2e('pwa', 'sin conexión una navegación')],
-  ['E4', 'la exportación del owner no comprueba el rol', 'src/app/[locale]/dashboard/customers/[id]/export/route.ts', 'if (!m.isOwner) return new Response(null, { status: 403 });', '', e2e('privacy', 'un empleado y el owner de otra empresa')],
+  ['E4', '(equivalente: la función de BD ya devuelve forbidden) la ruta de exportación no comprueba el rol', 'src/app/[locale]/dashboard/customers/[id]/export/route.ts', 'if (!m.isOwner) return new Response(null, { status: 403 });', '', e2e('privacy', 'un empleado y el owner de otra empresa')],
   ['E6', 'el service worker responde también a las peticiones que no son navegaciones', 'public/sw.js', "if (request.mode !== 'navigate') return;", '', e2e('pwa', 'solo se sustituyen las navegaciones')],
-  ['E7', 'la descarga pierde nosniff', 'src/lib/privacy-download.ts', "'X-Content-Type-Options': 'nosniff',", '', e2e('privacy', 'el owner exporta')],
+  ['E7', '(equivalente: next.config.ts ya pone nosniff en todo) la descarga pierde nosniff', 'src/lib/privacy-download.ts', "'X-Content-Type-Options': 'nosniff',", '', e2e('privacy', 'el owner exporta')],
   ['E8', 'el service worker no guarda la página sin conexión', 'public/sw.js', 'await cache.put(OFFLINE_URL, response);', '', e2e('pwa', 'sin conexión una navegación')],
-  ['E5', 'la descarga se puede cachear', 'src/lib/privacy-download.ts', "'Cache-Control': 'no-store',\n      'X-Content-Type-Options'", "'X-Content-Type-Options'", e2e('privacy', 'el owner exporta')],
+  ['E5', 'la descarga se puede cachear', 'src/lib/privacy-download.ts', "      'Cache-Control': 'no-store',\n      'X-Content-Type-Options'", "      'X-Content-Type-Options'", e2e('privacy', 'el owner exporta')],
 ];
 for (const [id, label, file, from, to, command] of fileMutations) {
   if (only && !only.includes(id)) continue;

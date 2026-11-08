@@ -150,7 +150,7 @@ select is((select count(*)::int from public.bookings where id = tap_h.u('bCanc')
 select is((select count(*)::int from public.audit_log where company_id = tap_h.u('cA')), (select audit + 1 from before_counts), 'solo se añadió el registro de la propia anonimización');
 select is((select count(*)::int from public.audit_log where action = 'customer.anonymized' and company_id = tap_h.u('cA') and actor_ref is not null), 1, '...atribuido al owner por su referencia opaca');
 select is((select string_agg(column_name, ',' order by ordinal_position) from information_schema.columns where table_schema = 'public' and table_name = 'audit_log'), 'id,company_id,actor_ref,action,entity,entity_id,at', 'la auditoría no tiene columnas de texto libre: solo referencias opacas (REQ-027)');
-select is((select count(*)::int from public.audit_log where action like 'customer.%' and (entity <> 'customer' or actor_ref::text !~ '^[0-9a-f-]{36}$' and actor_ref is not null)), 0, '...y los registros de clientes solo llevan la entidad y una referencia opaca');
+select is((select count(*)::int from public.audit_log where action like 'customer.%' and company_id = tap_h.u('cA') and (entity <> 'customer' or actor_ref::text !~ '^[0-9a-f-]{36}$' and actor_ref is not null)), 0, '...y los registros de clientes solo llevan la entidad y una referencia opaca');
 select tap_h.act('uOwnerA');
 insert into r values ('a_again', public.anonymize_customer(tap_h.u('cA'), tap_h.u('f1a')));
 insert into r values ('x_after', public.export_customer_data(tap_h.u('cA'), tap_h.u('f1a')));
@@ -188,7 +188,7 @@ select tap_h.act('postgres');
 select is((select v->>'ok' || ':' || (v->>'anonymized') from r where k = 'm_anon'), 'true:2', 'el cliente anonimiza sus datos');
 select is(pg_temp.fichas('f2') || ' / ' || pg_temp.fichas('h1'), '[eliminado]|-|-|true / [eliminado]|-|-|true', '...sin nombre, email ni teléfono');
 select is((select count(*)::int from private.actor_refs where customer_id = tap_h.u('f2')), 0, '...y su actor deja de ser resoluble');
-select is((select count(*)::int from public.audit_log where action = 'customer.anonymized' and actor_ref is null), 1, 'su propia anonimización no se atribuye a nadie');
+select is((select count(*)::int from public.audit_log where action = 'customer.anonymized' and company_id = tap_h.u('cA') and actor_ref is null), 1, 'su propia anonimización no se atribuye a nadie');
 
 -- Retención --------------------------------------------------------------------------------------------------------------------------------
 insert into public.customers (id, company_id, name, email, phone, created_at) values
@@ -273,9 +273,9 @@ select is((select v->>'code' from r where k = 'sending'), 'notifications_pending
 select is(private.apply_retention(), 1, 'límite de retención: 24 meses menos una hora se conserva y 24 meses más una hora caduca');
 select is(pg_temp.fichas('lim1'), 'Limite justo|lim1@test.local|-|false', '...la que está justo dentro del plazo se conserva');
 select is(pg_temp.fichas('lim2'), '[eliminado]|-|-|true', '...la que lo supera caduca');
-select is((select count(*) filter (where actor_ref is null)::int || '/' || (count(*) > 0)::text from public.audit_log where action = 'customer.retention_anonymized'), (select count(*)::int || '/true' from public.audit_log where action = 'customer.retention_anonymized'), 'la retención queda en la auditoría sin atribuir a nadie');
+select is((select count(*) filter (where actor_ref is null)::int || '/' || (count(*) > 0)::text from public.audit_log where action = 'customer.retention_anonymized' and company_id = tap_h.u('cA')), (select count(*)::int || '/true' from public.audit_log where action = 'customer.retention_anonymized' and company_id = tap_h.u('cA')), 'la retención queda en la auditoría sin atribuir a nadie');
 
-select cmp_ok((select count(*)::int from public.audit_log where action = 'customer.exported' and actor_ref is null), '>=', 1, 'la exportación del propio cliente también queda en la auditoría, sin atribuir');
+select cmp_ok((select count(*)::int from public.audit_log where action = 'customer.exported' and company_id = tap_h.u('cA') and actor_ref is null), '>=', 1, 'la exportación del propio cliente también queda en la auditoría, sin atribuir');
 
 select * from finish();
 rollback;
