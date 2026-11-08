@@ -264,6 +264,8 @@ No bloquea la construcción local, pero sí el despliegue:
 - Elegir el planificador que llame a `/api/jobs/dispatch` (por ejemplo Vercel Cron, con `CRON_SECRET` o `JOBS_SECRET`): `pg_cron` solo encola los recordatorios y, sin él, no salen solos (ADR-0007).
 - Verificar el teléfono antes de enviar SMS reales (hoy cualquiera puede escribir el teléfono de otra persona y marcar la casilla) y revisión legal del texto del consentimiento. Elegir un proveedor de SMS (la integración real no existe; `SMS_REAL_ENABLED=true` solo con autorización expresa).
 - Ampliar la lista de slugs reservados con las rutas nuevas (por ejemplo `offline`, `manifest`) antes de publicar la PWA (T-09).
+- Confirmar los plazos de retención (24 meses para fichas de cliente, 90 días para avisos cerrados; ADR-0008) y la interpretación de REQ-029 (el owner y el propio cliente con cuenta). Revisión legal de ambos. Las copias de seguridad del proveedor no están cubiertas por la anonimización: Unknown hasta elegir proveedor.
+- Decidir si la retención debe tener en cuenta la actividad de la cuenta (hoy una cuenta sin reservas en 24 meses se desliga de su ficha) y si la exportación pasa de GET a POST.
 - Decidir si cancelar y reasignar piden confirmación (hoy son un clic) y comprobar con datos reales el recorte a 500 reservas del calendario.
 
 ## 9. Fase posterior
