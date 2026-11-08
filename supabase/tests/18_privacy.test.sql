@@ -5,7 +5,7 @@
 --    irresoluble al actor (private.actor_refs)
 --  · apply_retention: anonimiza lo caducado y purga la cola vieja
 begin;
-select plan(69);
+select plan(87);
 
 create schema tap_h;
 grant usage on schema tap_h to anon, authenticated;
@@ -96,7 +96,7 @@ select is((select jsonb_array_length(v->'bookings') from r where k = 'x_ok'), 3,
 select is((select array_agg(distinct key order by key) from r, jsonb_array_elements(v->'bookings') b, jsonb_object_keys(b) key where k = 'x_ok'), array['cancelled_at', 'created_at', 'employee', 'end', 'id', 'service', 'source', 'start', 'status']::text[] , 'cada reserva trae solo sus datos (sin identificadores internos de enlaces)');
 select is((select v->'messages'->0->>'body' from r where k = 'x_ok'), 'Texto del SMS de Pia', 'incluye los SMS guardados');
 select is((select v->>'exported_at' is not null from r where k = 'x_ok'), true, 'con la fecha de la exportación');
-select is((select position('tok-' in v::text) from r where k = 'x_ok'), 0, 'no incluye enlaces personales');
+select is((select position(encode(sha256(convert_to('tok-fut', 'UTF8')), 'hex') in v::text) + position('token' in v::text) from r where k = 'x_ok'), 0, 'no incluye enlaces personales (ni su huella ni ningún campo de token)');
 select is((select count(*)::int from r, jsonb_array_elements(v->'customers') c where k = 'x_ok' and c->>'email' ilike 'q@%'), 0, 'ni los datos de otra persona');
 select cmp_ok((select count(*)::int from public.audit_log where action = 'customer.exported' and company_id = tap_h.u('cA') and actor_ref is not null), '>=', 1, 'cada exportación queda en la auditoría, atribuida al owner por su referencia opaca');
 select is((select v->>'code' from r where k = 'x_emp'), 'forbidden', 'un empleado no exporta');
@@ -149,7 +149,8 @@ select is((select count(*)::int from public.audit_log where entity_id = tap_h.u(
 select is((select count(*)::int from public.bookings where id = tap_h.u('bCanc') and cancelled_by_ref is not null), 1, '...y la reserva sigue indicando que alguien (irresoluble) la canceló');
 select is((select count(*)::int from public.audit_log where company_id = tap_h.u('cA')), (select audit + 1 from before_counts), 'solo se añadió el registro de la propia anonimización');
 select is((select count(*)::int from public.audit_log where action = 'customer.anonymized' and company_id = tap_h.u('cA') and actor_ref is not null), 1, '...atribuido al owner por su referencia opaca');
-select is((select count(*)::int from public.audit_log where action = 'customer.anonymized' and position('Pia' in (company_id::text || entity::text || coalesce(entity_id::text, ''))) > 0), 0, 'sin datos personales en la auditoría');
+select is((select string_agg(column_name, ',' order by ordinal_position) from information_schema.columns where table_schema = 'public' and table_name = 'audit_log'), 'id,company_id,actor_ref,action,entity,entity_id,at', 'la auditoría no tiene columnas de texto libre: solo referencias opacas (REQ-027)');
+select is((select count(*)::int from public.audit_log where action like 'customer.%' and (entity <> 'customer' or actor_ref::text !~ '^[0-9a-f-]{36}$' and actor_ref is not null)), 0, '...y los registros de clientes solo llevan la entidad y una referencia opaca');
 select tap_h.act('uOwnerA');
 insert into r values ('a_again', public.anonymize_customer(tap_h.u('cA'), tap_h.u('f1a')));
 insert into r values ('x_after', public.export_customer_data(tap_h.u('cA'), tap_h.u('f1a')));
@@ -215,7 +216,66 @@ select is(private.apply_retention(), 0, 'una segunda pasada no encuentra nada');
 select is((select count(*)::int from public.notification_outbox where idempotency_key = 'viejo-100-dias'), 0, 'se purgan los avisos enviados hace más de 90 días');
 select is((select count(*)::int from public.notification_outbox where idempotency_key in ('reciente-10-dias', 'viejo-pendiente')), 2, '...pero no los recientes ni los pendientes');
 select is((select count(*)::int from public.bookings where id in (tap_h.u('rMid'), tap_h.u('rNew'), tap_h.u('rFut'))), 3, 'la retención conserva las reservas');
-select is(private.apply_retention(now() + interval '4 years'), 3, 'con el reloj 4 años después caducan también las demás (menos lo que sigue pendiente de una reserva futura)');
+select is(private.apply_retention(now() + interval '4 years'), 4, 'con el reloj 4 años después caducan también las demás (el aviso pendiente de hace 4 años ya no las retiene)');
+
+-- Revisión independiente de T-09 ----------------------------------------------------------------------------------------------------
+-- A-01: un teléfono compartido NO funde a dos personas con emails distintos.
+insert into public.customers (id, company_id, name, email, phone, created_at) values
+  (tap_h.u('ana'), tap_h.u('cA'), 'Ana Fija', 'ana@test.local', '+41791119999', now() - interval '5 days'),
+  (tap_h.u('bea'), tap_h.u('cA'), 'Bea Fija', 'bea@test.local', '+41791119999', now() - interval '5 days'),
+  (tap_h.u('cora'), tap_h.u('cA'), 'Cora Sinemail', null, '+41791119999', now() - interval '5 days');
+select tap_h.act('uOwnerA');
+insert into r values ('s_people', public.list_customer_people(tap_h.u('cA'), 'Fija'));
+insert into r values ('s_export', public.export_customer_data(tap_h.u('cA'), tap_h.u('ana')));
+insert into r values ('s_anon', public.anonymize_customer(tap_h.u('cA'), tap_h.u('ana')));
+select tap_h.act('postgres');
+select is((select jsonb_array_length(v->'people') from r where k = 's_people'), 2, 'A-01: la lista no une por teléfono (Ana, Bea; Cora no casa con la búsqueda)');
+select is((select jsonb_array_length(v->'customers') from r where k = 's_export'), 1, 'A-01: exportar a Ana no entrega los datos de Bea');
+select is(pg_temp.fichas('ana'), '[eliminado]|-|-|true', 'A-01: se anonimiza a Ana');
+select is(pg_temp.fichas('bea') || ' / ' || pg_temp.fichas('cora'), 'Bea Fija|bea@test.local|+41791119999|false / Cora Sinemail|-|+41791119999|false', 'A-01: Bea y Cora, con el mismo teléfono pero otra identidad, no se tocan');
+
+-- A-02: una ficha anonimizada no admite reservas nuevas (cierra la carrera con una reserva concurrente).
+select throws_ok(
+  format($f$insert into public.bookings (company_id, customer_id, employee_id, service_id, period) values (%L, %L, %L, %L, tstzrange(now() + interval '40 days', now() + interval '40 days' + interval '30 minutes'))$f$,
+    tap_h.u('cA'), tap_h.u('ana'), tap_h.u('eA'), tap_h.u('sA')),
+  'P0T09', null, 'A-02: no se puede reservar a nombre de una ficha anonimizada');
+
+-- A-04 y A-07: la retención ignora avisos atascados de reservas viejas, usa el reloj indicado y borra los intentos de límite del aviso.
+insert into public.customers (id, company_id, name, email, phone, created_at) values
+  (tap_h.u('stuck'), tap_h.u('cA'), 'Atascada', 'stuck@test.local', '+41791118888', now() - interval '40 months');
+insert into public.bookings (id, company_id, customer_id, employee_id, service_id, period, created_at) values
+  (tap_h.u('rStuck'), tap_h.u('cA'), tap_h.u('stuck'), tap_h.u('eA'), tap_h.u('sA'), tstzrange(now() - interval '39 months', now() - interval '39 months' + interval '30 minutes'), now() - interval '40 months');
+insert into public.notification_outbox (company_id, booking_id, channel, kind, idempotency_key, status, created_at) values
+  (tap_h.u('cA'), tap_h.u('rStuck'), 'sms', 'reminder', 'atascado-sms', 'pending', now() - interval '39 months');
+update public.notification_outbox set status = 'pending', created_at = now() - interval '39 months' where booking_id = tap_h.u('rStuck');
+alter table private.rate_limit_hits add column if not exists outbox_id uuid;
+insert into private.rate_limit_hits (scope, key_hash, outbox_id)
+  select 'sms', sha256(convert_to('sms:+41791118888', 'UTF8')), o.id from public.notification_outbox o where o.idempotency_key = 'atascado-sms';
+select is(private.apply_retention(), 1, 'A-04: una ficha con avisos sin enviar de hace más de 24 meses (atascados) también caduca');
+select is(pg_temp.fichas('stuck'), '[eliminado]|-|-|true', '...y queda anonimizada');
+select is((select count(*)::int from private.rate_limit_hits where key_hash = sha256(convert_to('sms:+41791118888', 'UTF8'))), 0, 'A-07: se borran los intentos de límite ligados a sus avisos');
+select cmp_ok((select anonymized_at from public.customers where id = tap_h.u('stuck')), '<', now() + interval '1 day', 'A-04: con el reloj real, la fecha de anonimización es la actual');
+select ok(private.apply_retention(now() + interval '5 years') >= 1, '...la retención con el reloj adelantado anonimiza más fichas');
+select cmp_ok((select count(*)::int from public.customers where anonymized_at > now() + interval '4 years 6 months'), '>=', 1, '...y con el reloj adelantado, esa fecha lo refleja');
+
+-- Mutaciones que la revisión señaló: estado «sending», límite exacto de 24 meses y auditoría del propio cliente.
+insert into public.customers (id, company_id, name, email, created_at) values
+  (tap_h.u('lim1'), tap_h.u('cA'), 'Limite justo', 'lim1@test.local', now() - interval '24 months' + interval '1 hour'),
+  (tap_h.u('lim2'), tap_h.u('cA'), 'Limite pasado', 'lim2@test.local', now() - interval '24 months' - interval '1 hour'),
+  (tap_h.u('snd'), tap_h.u('cA'), 'Enviando', 'snd@test.local', now() - interval '1 day');
+insert into public.bookings (id, company_id, customer_id, employee_id, service_id, period, created_at) values
+  (tap_h.u('rSnd'), tap_h.u('cA'), tap_h.u('snd'), tap_h.u('eA'), tap_h.u('sA'), tstzrange(now() - interval '1 day', now() - interval '1 day' + interval '30 minutes'), now() - interval '2 days');
+update public.notification_outbox set status = 'sending' where booking_id = tap_h.u('rSnd');
+select tap_h.act('uOwnerA');
+insert into r values ('sending', public.anonymize_customer(tap_h.u('cA'), tap_h.u('snd')));
+select tap_h.act('postgres');
+select is((select v->>'code' from r where k = 'sending'), 'notifications_pending', 'un aviso en envío (sending) también impide anonimizar');
+select is(private.apply_retention(), 1, 'límite de retención: 24 meses menos una hora se conserva y 24 meses más una hora caduca');
+select is(pg_temp.fichas('lim1'), 'Limite justo|lim1@test.local|-|false', '...la que está justo dentro del plazo se conserva');
+select is(pg_temp.fichas('lim2'), '[eliminado]|-|-|true', '...la que lo supera caduca');
+select is((select count(*) filter (where actor_ref is null)::int || '/' || (count(*) > 0)::text from public.audit_log where action = 'customer.retention_anonymized'), (select count(*)::int || '/true' from public.audit_log where action = 'customer.retention_anonymized'), 'la retención queda en la auditoría sin atribuir a nadie');
+
+select cmp_ok((select count(*)::int from public.audit_log where action = 'customer.exported' and actor_ref is null), '>=', 1, 'la exportación del propio cliente también queda en la auditoría, sin atribuir');
 
 select * from finish();
 rollback;

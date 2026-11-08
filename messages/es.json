@@ -389,7 +389,7 @@
       "exportFor": "Exportar mis datos: {company}",
       "delete": "Borrar mis datos",
       "deleteFor": "Borrar mis datos: {company}",
-      "confirm": "Tus datos guardados en {company} (nombre, correo, teléfono, consentimiento) se borrarán de forma irreversible. Tus reservas anteriores se conservan sin nombre.",
+      "confirm": "Tus datos guardados en {company} (nombre, correo, teléfono, consentimiento) se borrarán de forma irreversible. Tus reservas anteriores se conservan sin nombre. Tu cuenta de acceso no se elimina.",
       "confirmYes": "Sí, borrar",
       "confirmNo": "No, volver",
       "done": "Datos borrados."

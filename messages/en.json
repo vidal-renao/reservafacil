@@ -389,7 +389,7 @@
       "exportFor": "Export my data: {company}",
       "delete": "Delete my data",
       "deleteFor": "Delete my data: {company}",
-      "confirm": "Your stored data at {company} (name, email, phone, consent) will be irreversibly deleted. Your earlier bookings are kept without a name.",
+      "confirm": "Your stored data at {company} (name, email, phone, consent) will be irreversibly deleted. Your earlier bookings are kept without a name. Your login account is not deleted.",
       "confirmYes": "Yes, delete",
       "confirmNo": "No, go back",
       "done": "Data deleted."

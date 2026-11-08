@@ -79,7 +79,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
       ) : null}
       <dl>
         <dt>{t('detail.name')}</dt>
-        <dd>{customer.data.name}</dd>
+        <dd>{customer.data.anonymized_at ? p('calendar.deletedCustomer') : customer.data.name}</dd>
         <dt>{t('detail.email')}</dt>
         <dd>{customer.data.email ?? '–'}</dd>
         <dt>{t('detail.phone')}</dt>

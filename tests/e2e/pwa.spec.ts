@@ -128,6 +128,15 @@ test('no se guarda ninguna página con datos: tras visitar una reserva, sin cone
   await context.setOffline(false);
 });
 
+test('sin conexión solo se sustituyen las navegaciones: una petición de datos falla y no recibe la página sin conexión', async ({ page, context }) => {
+  await page.goto('/de');
+  await registered(page);
+  await context.setOffline(true);
+  const outcome = await page.evaluate(() => fetch('/api/no-existe').then((response) => `status:${response.status}`, () => 'error de red'));
+  expect(outcome).toBe('error de red');
+  await context.setOffline(false);
+});
+
 test('el botón «Erneut versuchen» recarga y, con la conexión de vuelta, aparece la aplicación', async ({ page, context }) => {
   await page.goto('/de');
   await registered(page);

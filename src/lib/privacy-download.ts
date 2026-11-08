@@ -6,8 +6,12 @@ export function downloadResponse(result: Record<string, unknown> & { ok: boolean
     const status = result.code === 'forbidden' ? 403 : 404;
     return new Response(null, { status, headers: { 'Cache-Control': 'no-store' } });
   }
-  const day = new Date().toISOString().slice(0, 10);
-  return new Response(JSON.stringify(result, null, 2), {
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich' }).format(new Date());
+  // El sobre de la respuesta interna (ok, code) no es parte de los datos del cliente.
+  const data: Record<string, unknown> = { ...result };
+  delete data.ok;
+  delete data.code;
+  return new Response(JSON.stringify(data, null, 2), {
     status: 200,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',

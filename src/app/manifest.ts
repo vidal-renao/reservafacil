@@ -8,6 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: 'ReservaFácil',
     description: 'Online-Reservierungen für Friseursalons · Online booking for hair salons · Reservas online para peluquerías',
     lang: 'de',
+    id: '/',
     start_url: '/de',
     scope: '/',
     display: 'standalone',

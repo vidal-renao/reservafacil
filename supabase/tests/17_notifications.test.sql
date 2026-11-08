@@ -49,7 +49,7 @@ insert into public.customers (id, company_id, name, email, phone, locale, sms_co
   (tap_h.u('cSms'), tap_h.u('cA'), 'Solo SMS', null, '+41791110002', 'en', true, now(), 'staff_declared', null),
   (tap_h.u('cNoConsent'), tap_h.u('cA'), 'Sin consentimiento', 'noc@test.local', '+41791110003', 'de', false, null, null, null),
   (tap_h.u('cNone'), tap_h.u('cA'), 'Sin contacto', null, null, 'de', false, null, null, null),
-  (tap_h.u('cAnon'), tap_h.u('cA'), 'Anonimizada', 'anon@test.local', '+41791110004', 'de', true, now(), 'customer', now()),
+  (tap_h.u('cAnon'), tap_h.u('cA'), 'Anonimizada', 'anon@test.local', '+41791110004', 'de', true, now(), 'customer', null),
   (tap_h.u('cB1'), tap_h.u('cB'), 'Otra empresa', 'b@test.local', '+41791110001', 'de', true, now(), 'customer', null);
 
 create temp table r (k text primary key, v jsonb);
@@ -83,6 +83,8 @@ insert into public.bookings (id, company_id, customer_id, employee_id, service_i
   (tap_h.u('bNoc'), tap_h.u('cA'), tap_h.u('cNoConsent'), tap_h.u('eA'), tap_h.u('sA'), (select tstzrange(t + interval '90 minutes', t + interval '120 minutes') from k)),
   (tap_h.u('bNone'), tap_h.u('cA'), tap_h.u('cNone'), tap_h.u('eA'), tap_h.u('sA'), (select tstzrange(t + interval '120 minutes', t + interval '150 minutes') from k)),
   (tap_h.u('bAnon'), tap_h.u('cA'), tap_h.u('cAnon'), tap_h.u('eA'), tap_h.u('sA'), (select tstzrange(t + interval '150 minutes', t + interval '180 minutes') from k));
+update public.customers set anonymized_at = now() where id = tap_h.u('cAnon');
+delete from public.notification_outbox where booking_id = tap_h.u('bAnon'); -- como hace la anonimización real
 create function pg_temp.rows(p_booking text, p_kind text) returns text language sql as $$
   select coalesce(string_agg(channel, ',' order by channel), '') from public.notification_outbox where booking_id = tap_h.u(p_booking) and kind = p_kind
 $$;

@@ -2,14 +2,19 @@
 // página «sin conexión» (que dice con claridad que no se pueden hacer reservas). No guarda ninguna otra página, imagen ni
 // respuesta: ni reservas, ni cuentas, ni enlaces personales, ni datos de nadie. Las peticiones que no son navegaciones pasan
 // tal cual al navegador.
-const CACHE = 'reservafacil-offline-v1';
+const CACHE = 'reservafacil-offline-v2';
 const OFFLINE_URL = '/offline.html';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.add(OFFLINE_URL))
+      .then(async (cache) => {
+        // Siempre la versión de la red (sin la caché HTTP) y nunca una redirección: una navegación no puede recibirla.
+        const response = await fetch(OFFLINE_URL, { cache: 'reload' });
+        if (!response.ok || response.redirected) throw new Error('offline.html no disponible');
+        await cache.put(OFFLINE_URL, response);
+      })
       .then(() => self.skipWaiting()),
   );
 });

@@ -389,7 +389,7 @@
       "exportFor": "Meine Daten exportieren: {company}",
       "delete": "Meine Daten löschen",
       "deleteFor": "Meine Daten löschen: {company}",
-      "confirm": "Ihre gespeicherten Daten bei {company} (Name, E-Mail, Telefon, Zustimmung) werden unwiderruflich gelöscht. Ihre früheren Reservierungen bleiben ohne Namen erhalten.",
+      "confirm": "Ihre gespeicherten Daten bei {company} (Name, E-Mail, Telefon, Zustimmung) werden unwiderruflich gelöscht. Ihre früheren Reservierungen bleiben ohne Namen erhalten. Ihr Zugangskonto wird nicht gelöscht.",
       "confirmYes": "Ja, löschen",
       "confirmNo": "Nein, zurück",
       "done": "Daten gelöscht."

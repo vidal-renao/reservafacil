@@ -2,8 +2,8 @@
 --
 -- · Exportar y anonimizar los datos personales de una persona en una empresa: lo hace el owner sobre una persona de SU empresa
 --   o el propio cliente (con cuenta) sobre sus datos. «Persona» = las fichas de la empresa con el mismo email, teléfono o cuenta.
--- · Anonimizar conserva las reservas (historial anónimo) y la auditoría, y borra el contacto, el consentimiento, la cuenta
---   asociada, los enlaces personales, los avisos y los SMS guardados. Borra la referencia de actor (private.actor_refs): el
+-- · Anonimizar conserva las reservas (historial anónimo) y la auditoría, y borra el contacto, el consentimiento, el vínculo con la
+--   cuenta (la cuenta de acceso auth.users NO se borra), los enlaces personales, los avisos y los SMS guardados. Borra la referencia de actor (private.actor_refs): el
 --   identificador opaco que queda en la auditoría y en las reservas deja de poder resolverse.
 -- · No se anonimiza mientras haya una reserva futura confirmada ni avisos sin enviar: antes hay que cancelarla y el cliente debe
 --   recibir su aviso (después de anonimizar ya no hay a dónde enviarlo).

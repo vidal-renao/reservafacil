@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import {
@@ -104,15 +105,21 @@ test('REQ-029: el owner exporta los datos de una persona en un archivo JSON, sin
   const { readFileSync } = await import('node:fs');
   const raw = readFileSync(path, 'utf8');
   const data = JSON.parse(raw) as { ok: boolean; customers: { name: string; email: string; phone: string }[]; bookings: unknown[]; messages: unknown[] };
-  expect(data.ok).toBe(true);
+  expect(data).not.toHaveProperty('ok');
   expect(data.customers).toHaveLength(1);
   expect(data.customers[0]).toMatchObject({ name: 'Eva Exporta', email, phone: '+41791119002' });
   expect(data.bookings).toHaveLength(1);
   expect(raw).not.toContain('Otra Persona');
-  expect(raw).not.toContain('token-exporta');
+  expect(raw).not.toContain(createHash('sha256').update('token-exporta').digest('hex'));
+  expect(raw).not.toMatch(/token/i);
   // Queda en la auditoría, atribuido al owner.
   const audit = await sql<{ n: number }[]>`select count(*)::int as n from public.audit_log where company_id = ${s.company.id} and action = 'customer.exported' and actor_ref is not null`;
   expect(audit[0]?.n).toBe(1);
+  // La descarga nunca se cachea ni se interpreta como otra cosa.
+  const again = await s.page.request.get(download.url());
+  expect(again.headers()['cache-control']).toBe('no-store');
+  expect(again.headers()['x-content-type-options']).toBe('nosniff');
+  expect(again.headers()['content-type']).toContain('application/json');
 });
 
 test('REQ-029: anonimizar pide confirmación, se niega mientras haya reservas futuras y, una vez canceladas, borra el contacto y conserva el historial', async ({ browser }) => {
