@@ -77,7 +77,8 @@
     "noBookings": "Todavía no tienes reservas.",
     "unverified": "Tu correo aún no está confirmado. Solo verás tus reservas cuando lo confirmes.",
     "details": "Detalles",
-    "detailsFor": "Detalles: {service}, {when}"
+    "detailsFor": "Detalles: {service}, {when}",
+    "myData": "Mis datos"
   },
   "onboarding": {
     "title": "Configura tu salón",
@@ -161,7 +162,8 @@
       "services": "Servicios",
       "schedule": "Horarios",
       "profile": "Perfil del salón",
-      "team": "Equipo"
+      "team": "Equipo",
+      "customers": "Clientes"
     },
     "ownerOnly": "Esta zona es solo para propietarios.",
     "saved": "Guardado.",
@@ -256,7 +258,8 @@
       "confirmReassign": "¿Pasar la reserva de {name} ({when}) a {employee}? Se informa al cliente del cambio.",
       "confirmReassignYes": "Sí, reasignar",
       "channelEmail": "correo",
-      "channelSms": "SMS"
+      "channelSms": "SMS",
+      "deletedCustomer": "Cliente eliminado"
     },
     "newBooking": {
       "title": "Nueva reserva",
@@ -345,6 +348,56 @@
       "cancellation": "{company}: tu reserva {service} el {when} se ha cancelado.",
       "reminder": "Recordatorio {company}: {service} el {when}.",
       "phone": "Tel.: {phone}"
+    }
+  },
+  "privacy": {
+    "customers": {
+      "title": "Clientes",
+      "search": "Buscar",
+      "searchHint": "Nombre, correo o teléfono",
+      "searchSubmit": "Buscar",
+      "list": "Personas",
+      "none": "No se ha encontrado a nadie.",
+      "bookings": "{count, plural, one {# reserva} other {# reservas}}",
+      "details": "Detalles",
+      "detailsFor": "Detalles: {name}",
+      "anonymized": "Datos anonimizados."
+    },
+    "detail": {
+      "title": "Datos del cliente",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "consent": "Consentimiento de SMS",
+      "yes": "Sí",
+      "no": "No",
+      "bookings": "Reservas",
+      "export": "Exportar datos",
+      "anonymize": "Anonimizar datos",
+      "back": "Volver a la lista",
+      "alreadyAnonymized": "Los datos de esta persona ya están anonimizados.",
+      "confirm": "Todos los datos de esta persona en tu salón (nombre, correo, teléfono, consentimiento y mensajes guardados) se anonimizarán de forma irreversible. Las reservas se conservan sin nombre.",
+      "confirmYes": "Sí, anonimizar",
+      "confirmNo": "No, volver"
+    },
+    "mine": {
+      "title": "Mis datos",
+      "intro": "Aquí puedes exportar o borrar los datos que un salón guarda sobre ti con la dirección de tu cuenta.",
+      "none": "Ningún salón guarda datos de cliente con la dirección de tu cuenta.",
+      "unverified": "Tu correo aún no está confirmado, así que no se pueden asociar datos.",
+      "export": "Exportar mis datos",
+      "exportFor": "Exportar mis datos: {company}",
+      "delete": "Borrar mis datos",
+      "deleteFor": "Borrar mis datos: {company}",
+      "confirm": "Tus datos guardados en {company} (nombre, correo, teléfono, consentimiento) se borrarán de forma irreversible. Tus reservas anteriores se conservan sin nombre.",
+      "confirmYes": "Sí, borrar",
+      "confirmNo": "No, volver",
+      "done": "Datos borrados."
+    },
+    "errors": {
+      "future": "Aún hay reservas futuras. Cancélalas primero.",
+      "pending": "Aún hay avisos en camino (por ejemplo, de una cancelación). Inténtalo de nuevo en unos minutos.",
+      "notFound": "No encontrado o sin permiso."
     }
   }
 }

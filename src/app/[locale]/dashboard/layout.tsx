@@ -17,6 +17,7 @@ export default async function DashboardLayout({ children, params }: { children: 
           <Link href="/dashboard/calendar">{t('calendar')}</Link>
           <Link href="/dashboard/schedule">{t('schedule')}</Link>
           <Link href="/dashboard/services">{t('services')}</Link>
+          <Link href="/dashboard/customers">{t('customers')}</Link>
           <Link href="/dashboard/profile">{t('profile')}</Link>
           <Link href="/dashboard">{t('team')}</Link>
         </nav>

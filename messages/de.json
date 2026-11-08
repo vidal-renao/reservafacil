@@ -77,7 +77,8 @@
     "noBookings": "Sie haben noch keine Reservierungen.",
     "unverified": "Ihre E-Mail-Adresse ist noch nicht bestätigt. Erst danach sehen Sie Ihre Reservierungen.",
     "details": "Details",
-    "detailsFor": "Details: {service}, {when}"
+    "detailsFor": "Details: {service}, {when}",
+    "myData": "Meine Daten"
   },
   "onboarding": {
     "title": "Salon einrichten",
@@ -161,7 +162,8 @@
       "services": "Leistungen",
       "schedule": "Arbeitszeiten",
       "profile": "Salonprofil",
-      "team": "Team"
+      "team": "Team",
+      "customers": "Kunden"
     },
     "ownerOnly": "Dieser Bereich ist nur für Inhaber:innen.",
     "saved": "Gespeichert.",
@@ -256,7 +258,8 @@
       "confirmReassign": "Reservierung von {name} ({when}) an {employee} übergeben? Der Kunde wird über die Änderung informiert.",
       "confirmReassignYes": "Ja, neu zuweisen",
       "channelEmail": "E-Mail",
-      "channelSms": "SMS"
+      "channelSms": "SMS",
+      "deletedCustomer": "Gelöschter Kunde"
     },
     "newBooking": {
       "title": "Neue Reservierung",
@@ -345,6 +348,56 @@
       "cancellation": "{company}: Ihre Reservierung {service} am {when} wurde storniert.",
       "reminder": "Erinnerung {company}: {service} am {when}.",
       "phone": "Tel.: {phone}"
+    }
+  },
+  "privacy": {
+    "customers": {
+      "title": "Kunden",
+      "search": "Suche",
+      "searchHint": "Name, E-Mail oder Telefon",
+      "searchSubmit": "Suchen",
+      "list": "Personen",
+      "none": "Keine Personen gefunden.",
+      "bookings": "{count, plural, one {# Reservierung} other {# Reservierungen}}",
+      "details": "Details",
+      "detailsFor": "Details: {name}",
+      "anonymized": "Daten anonymisiert."
+    },
+    "detail": {
+      "title": "Kundendaten",
+      "name": "Name",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "consent": "SMS-Zustimmung",
+      "yes": "Ja",
+      "no": "Nein",
+      "bookings": "Reservierungen",
+      "export": "Daten exportieren",
+      "anonymize": "Daten anonymisieren",
+      "back": "Zurück zur Liste",
+      "alreadyAnonymized": "Die Daten dieser Person sind bereits anonymisiert.",
+      "confirm": "Alle Daten dieser Person in Ihrem Salon (Name, E-Mail, Telefon, Zustimmung und gespeicherte Nachrichten) werden unwiderruflich anonymisiert. Die Reservierungen bleiben ohne Namen erhalten.",
+      "confirmYes": "Ja, anonymisieren",
+      "confirmNo": "Nein, zurück"
+    },
+    "mine": {
+      "title": "Meine Daten",
+      "intro": "Hier können Sie die Daten exportieren oder löschen, die ein Salon unter Ihrer Konto-Adresse über Sie gespeichert hat.",
+      "none": "Zu Ihrer Konto-Adresse sind bei keinem Salon Kundendaten gespeichert.",
+      "unverified": "Ihre E-Mail-Adresse ist noch nicht bestätigt, daher können keine Daten zugeordnet werden.",
+      "export": "Meine Daten exportieren",
+      "exportFor": "Meine Daten exportieren: {company}",
+      "delete": "Meine Daten löschen",
+      "deleteFor": "Meine Daten löschen: {company}",
+      "confirm": "Ihre gespeicherten Daten bei {company} (Name, E-Mail, Telefon, Zustimmung) werden unwiderruflich gelöscht. Ihre früheren Reservierungen bleiben ohne Namen erhalten.",
+      "confirmYes": "Ja, löschen",
+      "confirmNo": "Nein, zurück",
+      "done": "Daten gelöscht."
+    },
+    "errors": {
+      "future": "Es gibt noch künftige Reservierungen. Bitte stornieren Sie sie zuerst.",
+      "pending": "Es sind noch Benachrichtigungen unterwegs (zum Beispiel zu einer Stornierung). Bitte versuchen Sie es in einigen Minuten erneut.",
+      "notFound": "Nicht gefunden oder keine Berechtigung."
     }
   }
 }

@@ -15,6 +15,15 @@ const acceptCompanyResult = result.extend({ company_id: z.uuid().nullish() });
 const acceptStaffResult = result.extend({ company_id: z.uuid().nullish() });
 const createInvitationResult = result.extend({ token: z.string().nullish(), expires_at: z.string().nullish() });
 const deactivateResult = result.extend({ future_bookings: z.number().int().nullish() });
+const rightsResult = result.extend({ anonymized: z.number().int().nullish() });
+const exportResult = z.looseObject({ ok: z.boolean(), code: z.string().nullish() });
+const peopleResult = result.extend({
+  people: z
+    .array(z.object({ id: z.uuid(), name: z.string(), email: z.string().nullable(), phone: z.string().nullable(), bookings: z.number().int(), last_booking: z.string().nullable() }))
+    .nullish(),
+});
+const customerCompanies = z.array(z.object({ company_id: z.uuid(), company_name: z.string(), slug: z.string(), bookings: z.number().int() }));
+
 const claimedRow = z.object({ id: z.uuid(), channel: z.enum(['email', 'sms']), kind: z.enum(['confirmation', 'reminder', 'cancellation', 'rescheduled']), payload: z.unknown() });
 
 const bookingByTokenResult = result.extend({
@@ -77,6 +86,37 @@ export function userRpc(client: SupabaseServerClient) {
       const response = await client.rpc('my_bookings');
       if (response.error) throw new Error('my_bookings falló');
       return z.array(myBookingRow).parse(response.data);
+    },
+    /** Derechos sobre los datos (REQ-029). El owner actúa sobre una persona de SU empresa; el cliente, sobre sus propias fichas. */
+    async listCustomerPeople(companyId: string, query: string | null) {
+      const response = await client.rpc('list_customer_people', { p_company: companyId, p_query: query });
+      if (response.error) throw new Error('list_customer_people falló');
+      return peopleResult.parse(response.data);
+    },
+    async exportCustomerData(companyId: string, customerId: string) {
+      const response = await client.rpc('export_customer_data', { p_company: companyId, p_customer: customerId });
+      if (response.error) throw new Error('export_customer_data falló');
+      return exportResult.parse(response.data);
+    },
+    async anonymizeCustomer(companyId: string, customerId: string) {
+      const response = await client.rpc('anonymize_customer', { p_company: companyId, p_customer: customerId });
+      if (response.error) throw new Error('anonymize_customer falló');
+      return rightsResult.parse(response.data);
+    },
+    async myCustomerCompanies() {
+      const response = await client.rpc('my_customer_companies');
+      if (response.error) throw new Error('my_customer_companies falló');
+      return customerCompanies.parse(response.data);
+    },
+    async exportMyData(companyId: string) {
+      const response = await client.rpc('export_my_data', { p_company: companyId });
+      if (response.error) throw new Error('export_my_data falló');
+      return exportResult.parse(response.data);
+    },
+    async anonymizeMyData(companyId: string) {
+      const response = await client.rpc('anonymize_my_data', { p_company: companyId });
+      if (response.error) throw new Error('anonymize_my_data falló');
+      return rightsResult.parse(response.data);
     },
     /** Cancelación por el salón (owner o empleado asignado), sin límite de tiempo. */
     async cancelAsStaff(bookingId: string) {

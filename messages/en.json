@@ -77,7 +77,8 @@
     "noBookings": "You have no bookings yet.",
     "unverified": "Your email address is not confirmed yet. You will see your bookings only after confirming it.",
     "details": "Details",
-    "detailsFor": "Details: {service}, {when}"
+    "detailsFor": "Details: {service}, {when}",
+    "myData": "My data"
   },
   "onboarding": {
     "title": "Set up your salon",
@@ -161,7 +162,8 @@
       "services": "Services",
       "schedule": "Working hours",
       "profile": "Salon profile",
-      "team": "Team"
+      "team": "Team",
+      "customers": "Customers"
     },
     "ownerOnly": "This area is for owners only.",
     "saved": "Saved.",
@@ -256,7 +258,8 @@
       "confirmReassign": "Hand the booking of {name} ({when}) over to {employee}? The customer is informed of the change.",
       "confirmReassignYes": "Yes, reassign",
       "channelEmail": "email",
-      "channelSms": "SMS"
+      "channelSms": "SMS",
+      "deletedCustomer": "Deleted customer"
     },
     "newBooking": {
       "title": "New booking",
@@ -345,6 +348,56 @@
       "cancellation": "{company}: your booking {service} on {when} was cancelled.",
       "reminder": "Reminder {company}: {service} on {when}.",
       "phone": "Tel.: {phone}"
+    }
+  },
+  "privacy": {
+    "customers": {
+      "title": "Customers",
+      "search": "Search",
+      "searchHint": "Name, email or phone",
+      "searchSubmit": "Search",
+      "list": "People",
+      "none": "No people found.",
+      "bookings": "{count, plural, one {# booking} other {# bookings}}",
+      "details": "Details",
+      "detailsFor": "Details: {name}",
+      "anonymized": "Data anonymised."
+    },
+    "detail": {
+      "title": "Customer data",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "consent": "SMS consent",
+      "yes": "Yes",
+      "no": "No",
+      "bookings": "Bookings",
+      "export": "Export data",
+      "anonymize": "Anonymise data",
+      "back": "Back to the list",
+      "alreadyAnonymized": "This person’s data has already been anonymised.",
+      "confirm": "All data of this person at your salon (name, email, phone, consent and stored messages) will be irreversibly anonymised. The bookings are kept without a name.",
+      "confirmYes": "Yes, anonymise",
+      "confirmNo": "No, go back"
+    },
+    "mine": {
+      "title": "My data",
+      "intro": "Here you can export or delete the data a salon has stored about you under your account address.",
+      "none": "No salon has customer data stored under your account address.",
+      "unverified": "Your email address is not confirmed yet, so no data can be matched.",
+      "export": "Export my data",
+      "exportFor": "Export my data: {company}",
+      "delete": "Delete my data",
+      "deleteFor": "Delete my data: {company}",
+      "confirm": "Your stored data at {company} (name, email, phone, consent) will be irreversibly deleted. Your earlier bookings are kept without a name.",
+      "confirmYes": "Yes, delete",
+      "confirmNo": "No, go back",
+      "done": "Data deleted."
+    },
+    "errors": {
+      "future": "There are still upcoming bookings. Please cancel them first.",
+      "pending": "Notifications are still on their way (for example about a cancellation). Please try again in a few minutes.",
+      "notFound": "Not found or not allowed."
     }
   }
 }

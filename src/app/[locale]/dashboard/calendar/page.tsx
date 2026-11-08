@@ -19,7 +19,7 @@ const bookingRow = z.object({
 });
 const employeeRow = z.object({ id: z.uuid(), display_name: z.string(), active: z.boolean() });
 const serviceRow = z.object({ id: z.uuid(), name: z.string() });
-const customerRow = z.object({ id: z.uuid(), name: z.string(), email: z.string().nullable(), phone: z.string().nullable(), sms_consent: z.boolean() });
+const customerRow = z.object({ id: z.uuid(), name: z.string(), email: z.string().nullable(), phone: z.string().nullable(), sms_consent: z.boolean(), anonymized_at: z.string().nullable() });
 const assignmentRow = z.object({ employee_id: z.uuid(), service_id: z.uuid() });
 
 type View = 'day' | 'week' | 'upcoming';
@@ -120,7 +120,7 @@ export default async function CalendarPage({ params, searchParams }: { params: P
   let customersFailed = false;
   // En trozos: la lista de identificadores va en la dirección de la petición y una lista larga la superaría.
   for (let i = 0; i < customerIds.length; i += 100) {
-    const { data, error } = await m.supabase.from('customers').select('id, name, email, phone, sms_consent').in('id', customerIds.slice(i, i + 100));
+    const { data, error } = await m.supabase.from('customers').select('id, name, email, phone, sms_consent, anonymized_at').in('id', customerIds.slice(i, i + 100));
     if (error) customersFailed = true;
     for (const customer of z.array(customerRow).catch([]).parse(data)) customers.set(customer.id, customer);
   }
@@ -145,7 +145,7 @@ export default async function CalendarPage({ params, searchParams }: { params: P
     const { data: cancelled } = await m.supabase.from('bookings').select('customer_id').eq('id', cancelledId.data).eq('status', 'cancelled').maybeSingle();
     const parsed = z.object({ customer_id: z.uuid() }).safeParse(cancelled);
     if (parsed.success) {
-      const { data } = await m.supabase.from('customers').select('id, name, email, phone, sms_consent').eq('id', parsed.data.customer_id).maybeSingle();
+      const { data } = await m.supabase.from('customers').select('id, name, email, phone, sms_consent, anonymized_at').eq('id', parsed.data.customer_id).maybeSingle();
       const customer = customerRow.safeParse(data);
       if (customer.success) {
         const contact = [customer.data.phone, customer.data.email].filter(Boolean).join(' · ');
@@ -317,7 +317,7 @@ export default async function CalendarPage({ params, searchParams }: { params: P
               <li key={booking.id}>
                 {index === 0 ? <h2>{dayHeading(day, locale)}</h2> : null}
                 <p>
-                  <strong>{label}</strong> · {services.get(booking.service_id) ?? ''} · {employeeName.get(booking.employee_id) ?? ''} · {customer?.name ?? t('calendar.customer')}
+                  <strong>{label}</strong> · {services.get(booking.service_id) ?? ''} · {employeeName.get(booking.employee_id) ?? ''} · {customer?.anonymized_at ? t('calendar.deletedCustomer') : (customer?.name ?? t('calendar.customer'))}
                 </p>
                 {customer && (customer.phone || customer.email) ? <p className="hint">{[customer.phone, customer.email].filter(Boolean).join(' · ')}</p> : null}
                 <p>

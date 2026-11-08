@@ -37,6 +37,9 @@ export default async function AccountPage({ params, searchParams }: { params: Pr
           {b('changed')}
         </p>
       ) : null}
+      <p>
+        <Link href="/account/data">{t('myData')}</Link>
+      </p>
       <h2>{t('bookings')}</h2>
       {bookings.length === 0 ? (
         <p>{t('noBookings')}</p>
