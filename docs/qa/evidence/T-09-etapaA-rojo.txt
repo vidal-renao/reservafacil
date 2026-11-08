@@ -1,0 +1,3 @@
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/18_privacy.test.sql:71: ERROR:  function "public.export_customer_data(uuid,uuid)" does not exist
+Failed 69/69 subtests 
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/18_privacy.test.sql (Wstat: 768 (exited 3) Tests: 0 Failed: 0)
