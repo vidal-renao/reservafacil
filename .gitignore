@@ -16,3 +16,4 @@ supabase/.branches/
 test-results-perf/
 .tmp-schema-tests/
 deploy/.env.production
+.vercel
