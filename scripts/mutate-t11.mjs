@@ -61,7 +61,7 @@ const fileMutations = [
   ['F1', 'el texto del enlace no se codifica', 'src/lib/whatsapp-link.ts', 'encodeURIComponent(text)', 'text', unit],
   ['F2', 'un 0 inicial no se convierte en +41', 'src/lib/whatsapp-link.ts', 'else if (/^0[0-9]+$/.test(phone)) phone = `+41${phone.slice(1)}`;', '', unit],
   ['F3', 'el número no se valida (cualquier cosa pasa)', 'src/lib/whatsapp-link.ts', 'return INTERNATIONAL.test(phone) ? phone : null;', 'return phone === "" ? null : phone;', unit],
-  ['F4', 'el enlace apunta a otro destino (api.whatsapp.com)', 'src/lib/whatsapp-link.ts', 'https://wa.me/', 'https://api.whatsapp.com/send/?phone=', unit],
+  ['F4', 'el enlace apunta a otro destino (api.whatsapp.com)', 'src/lib/whatsapp-link.ts', '`https://wa.me/${', '`https://api.whatsapp.com/send/?phone=${', unit],
   ['F5', 'el perfil guarda el número tal como se escribe (sin normalizar)', 'src/lib/panel-schemas.ts', 'const phone = normalizeWhatsappPhone(value);', 'const phone = value;', e2e('el owner guarda el número')],
   ['F6', 'la página pública muestra el botón sin número (usa uno fijo)', 'src/app/[locale]/[slug]/page.tsx', 'const whatsappHref = company.whatsapp_phone\n    ? whatsappUrl(company.whatsapp_phone,', 'const whatsappHref = true\n    ? whatsappUrl(company.whatsapp_phone ?? "+41790000000",', e2e('sin número no hay botón')],
   ['F7', 'el employee ve y puede editar el número (la pantalla no exige owner)', 'src/app/[locale]/dashboard/profile/page.tsx', 'if (!m.isOwner) {', 'if (false) {', e2e('un employee no puede')],

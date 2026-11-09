@@ -1,0 +1,13 @@
+M1	detectada	el perfil público no devuelve el número
+M2	detectada	el perfil público devuelve además el slug interno de la empresa (dato nuevo expuesto)
+M3	detectada	sin la restricción de formato del número
+M4	detectada	cualquier miembro (employee) puede editar la empresa
+F1	detectada	el texto del enlace no se codifica
+F2	detectada	un 0 inicial no se convierte en +41
+F3	detectada	el número no se valida (cualquier cosa pasa)
+F4	detectada	el enlace apunta a otro destino (api.whatsapp.com) [repetida tras corregir que la mutación tocaba un comentario]
+F5	detectada	el perfil guarda el número tal como se escribe (sin normalizar)
+F6	detectada	la página pública muestra el botón sin número (usa uno fijo)
+F7	detectada	el employee ve y puede editar el número (la pantalla no exige owner)
+
+11 de 11 detectadas

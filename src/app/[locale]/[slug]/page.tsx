@@ -51,7 +51,7 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
       </dl>
       {whatsappHref ? (
         <p>
-          <a className="button secondary" href={whatsappHref}>
+          <a className="button secondary" href={whatsappHref} rel="noopener noreferrer">
             {t('whatsapp')}
           </a>
         </p>

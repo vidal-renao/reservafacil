@@ -3,6 +3,7 @@
 **Estado:** Approved por el propietario el 2026-11-07 («aprobado todo»), con las decisiones de la sección 4 tal como se recomendaron. No forma parte de SPEC-001 ni del plan de la fase 2: es un cambio de alcance con su propio calendario (sección 7).
 **Aplazada (2026-11-07):** el propietario decidió que el MVP va por la vía gratuita y no activa servicios de pago de terceros todavía. Los niveles B y C (WhatsApp Business API, que cobra por mensaje) y todas sus fases quedan **después del MVP**. En el MVP solo entra el nivel A, el enlace `wa.me`, que no usa la API ni cuesta nada.
 **Límite de la aprobación:** no autoriza el proveedor real, gastos ni despliegue. La fase 3 sigue exigiendo autorización expresa (constitución 9) y revisión legal.
+**Plan (2026-11-09):** aprobado por el propietario el 2026-11-09 (`docs/plan/002-whatsapp-plan.md`). Nivel A (T-11) implementado; F1 y F2 (T-12 y T-13) con proveedor simulado; la F3 sigue sin autorizar. Las tarifas oficiales de Meta (consultadas el 2026-11-09) corrigen la sección 2: los mensajes de servicio tienen 1.000 gratis al mes por número desde el 1-oct-2026 y las plantillas de utilidad son de pago.
 **Fecha:** 2026-11-07
 **Origen:** petición del propietario en chat el 2026-11-07: «implementamos por WhatsApp para hacer la reserva».
 **Autor:** coordinator. Sin revisión independiente.
