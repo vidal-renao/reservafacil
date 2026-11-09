@@ -2,6 +2,23 @@
 
 **Estado:** preparado el 2026-11-09 tras la autorización expresa del propietario («pasar a producción»; hosting: Vercel + Supabase en la nube; email: Resend). Este documento es el registro de lo que se hizo y de lo que queda a cargo del propietario. **No contiene ningún secreto**: las claves viven solo en el entorno de Vercel y en el panel de Supabase.
 
+## 0. Estado real del despliegue (actualizado el 2026-11-09)
+
+| Paso | Estado |
+|---|---|
+| Repositorio privado `vidal-renao/reservafacil` en GitHub, rama principal `main` | **Hecho** |
+| Esquema propio en Supabase (proyecto `upuhppsbolpdpaighzfq`, región Zúrich): `reservafacil` y `reservafacil_private`, 12 tablas con RLS forzada, 61 funciones, 3 trabajos de `pg_cron` con prefijo | **Hecho y comprobado** (sección 3) |
+| Exponer el esquema `reservafacil` en la API de Supabase | **Pendiente: lo hace el propietario** (panel, Project Settings > API > Exposed schemas) |
+| Proyecto de Vercel y despliegue | **Bloqueado**: la conexión de Vercel de esta sesión recibe `403 forbidden` al crear proyectos. Hace falta que el propietario inicie sesión en la CLI de Vercel (`vercel login`) o cree el proyecto desde el panel |
+| Variables de entorno, planificador del despachador, Auth y correo | Pendientes (secciones 2, 3 y 4) |
+
+**Por qué un esquema propio:** el plan gratuito de Supabase limita a dos proyectos, y los dos ya están ocupados por otras aplicaciones del propietario (cada una en sus propios esquemas). ReservaFácil usa el proyecto con menos datos (`upuhppsbolpdpaighzfq`, 41 MB y 6 usuarios) con sus propios esquemas, como las demás. `scripts/build-schema-sql.mjs` genera `deploy/supabase/*.sql` a partir de las migraciones (`public` pasa a `reservafacil`, `private` a `reservafacil_private`, los trabajos de cron se prefijan y se quita el único cambio de privilegios global); las 976 pruebas pgTAP traducidas pasan contra esos esquemas en local. La aplicación usa `SUPABASE_DB_SCHEMA=reservafacil`.
+
+**Lo que implica compartir proyecto (decídelo con conocimiento):**
+- **Auth es común a todo el proyecto:** los usuarios (`auth.users`), la confirmación de email, la longitud de contraseña, las plantillas de correo, el SMTP y las URL permitidas son del proyecto entero. Una cuenta de otra aplicación puede iniciar sesión en ReservaFácil (no ve nada: sin membresía no hay acceso a ninguna empresa) y cambiar las plantillas de `confirmation`/`recovery` a las de ReservaFácil afectaría a los correos de las demás aplicaciones del proyecto. Hay que revisarlo antes de tocar la configuración de Auth.
+- **La clave `service_role` es común a todo el proyecto** (da acceso a todos los esquemas). Es preferible una clave secreta propia (API Keys > Create new secret key, nombre `reservafacil`): `scripts/write-env-production.mjs` la usa si existe.
+- **Copias de seguridad, pausa por inactividad y límites** son los del proyecto compartido y su plan.
+
 ## 1. Componentes
 
 | Pieza | Dónde | Notas |
