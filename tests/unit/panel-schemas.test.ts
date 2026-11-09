@@ -55,7 +55,7 @@ describe('servicio (REQ-006)', () => {
 
 describe('perfil de la empresa (REQ-032)', () => {
   it('nombre obligatorio; dirección y teléfono opcionales', () => {
-    expect(profileSchema.parse({ name: ' Salón ', address: '', phone: '' })).toEqual({ name: 'Salón', address: null, phone: null });
+    expect(profileSchema.parse({ name: ' Salón ', address: '', phone: '' })).toEqual({ name: 'Salón', address: null, phone: null, whatsapp: null });
     expect(profileSchema.safeParse({ name: '', address: 'x', phone: '' }).success).toBe(false);
   });
 
@@ -63,6 +63,16 @@ describe('perfil de la empresa (REQ-032)', () => {
     expect(profileSchema.safeParse({ name: 'S', address: '', phone: '+41 44 123 45 67' }).success).toBe(true);
     expect(profileSchema.safeParse({ name: 'S', address: '', phone: '<script>' }).success).toBe(false);
     expect(profileSchema.safeParse({ name: 'S', address: '', phone: '1'.repeat(41) }).success).toBe(false);
+  });
+
+  it('número de WhatsApp del salón (SPEC-002): vacío o ausente = sin botón; si no, se guarda en formato internacional', () => {
+    expect(profileSchema.parse({ name: 'S', address: '', phone: '' }).whatsapp).toBeNull();
+    expect(profileSchema.parse({ name: 'S', address: '', phone: '', whatsapp: '   ' }).whatsapp).toBeNull();
+    expect(profileSchema.parse({ name: 'S', address: '', phone: '', whatsapp: '079 123 45 67' }).whatsapp).toBe('+41791234567');
+    expect(profileSchema.parse({ name: 'S', address: '', phone: '', whatsapp: '+34 612 345 678' }).whatsapp).toBe('+34612345678');
+    for (const bad of ['wa.me/41791234567', '<script>', '12345', '+'.concat('1'.repeat(16)), '1'.repeat(41)]) {
+      expect(profileSchema.safeParse({ name: 'S', address: '', phone: '', whatsapp: bad }).success, bad).toBe(false);
+    }
   });
 
   it('ignora el horizonte de reserva: no se edita desde la aplicación (D-4)', () => {

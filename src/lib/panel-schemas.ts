@@ -48,6 +48,7 @@ export const profileSchema = z.object({
     .string()
     .trim()
     .max(40)
+    .default('')
     .transform((value, ctx) => {
       if (value === '') return null;
       const phone = normalizeWhatsappPhone(value);
