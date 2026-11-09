@@ -27,6 +27,7 @@
     "error": "El correo o la contraseña no son correctos.",
     "forgot": "¿Has olvidado la contraseña?",
     "noAccount": "¿Aún no tienes cuenta?",
+    "confirmed": "Tu correo está confirmado. Ahora inicia sesión con tu contraseña.",
     "linkError": "El enlace no es válido o ha caducado. Solicita uno nuevo."
   },
   "signup": {
@@ -44,6 +45,7 @@
   },
   "reset": {
     "title": "Establecer una contraseña nueva",
+    "forAccount": "Estás cambiando la contraseña de la cuenta {email}. Si esa dirección no es tuya, cancela y cierra sesión.",
     "newPassword": "Contraseña nueva",
     "submit": "Guardar contraseña",
     "done": "Tu contraseña se ha cambiado.",

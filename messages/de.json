@@ -27,6 +27,7 @@
     "error": "E-Mail oder Passwort sind nicht korrekt.",
     "forgot": "Passwort vergessen?",
     "noAccount": "Noch kein Konto?",
+    "confirmed": "Ihre Konto-Adresse ist bestätigt. Melden Sie sich jetzt mit Ihrem Passwort an.",
     "linkError": "Der Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an."
   },
   "signup": {
@@ -44,6 +45,7 @@
   },
   "reset": {
     "title": "Neues Passwort festlegen",
+    "forAccount": "Sie ändern das Passwort des Kontos {email}. Gehört diese Adresse nicht Ihnen, brechen Sie ab und melden Sie sich ab.",
     "newPassword": "Neues Passwort",
     "submit": "Passwort speichern",
     "done": "Ihr Passwort wurde geändert.",

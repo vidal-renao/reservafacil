@@ -89,6 +89,26 @@ test('A-02: el ataque completo con un token_hash VÁLIDO del atacante no deja a 
   await expect(page).toHaveURL(/\/de\/login/);
 });
 
+test('R-02 (T-10): el enlace de confirmación del atacante, abierto por la víctima, no abre ninguna sesión (login CSRF)', async ({ page }) => {
+  const attacker = uniqueEmail('atacante-csrf');
+  const own = await fetch(`${SUPABASE_URL}/auth/v1/signup?redirect_to=${encodeURIComponent('http://localhost:3100/auth/confirm?next=/de/account')}`, {
+    method: 'POST',
+    headers: { apikey: ANON_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: attacker, password: PASSWORD }),
+  });
+  expect(own.ok).toBe(true);
+  const attackerLink = (await waitForMail(attacker, 'ReservaFácil')).links.find((href) => href.includes('/auth/confirm')) ?? '';
+  expect(attackerLink).toBeTruthy();
+
+  // La víctima, sin sesión, abre el enlace que le mandó el atacante: la cuenta del atacante queda confirmada pero la víctima no entra.
+  await page.goto(attackerLink);
+  await expect(page).toHaveURL(/\/de\/login\?confirmed=1/);
+  await page.goto('/de/account');
+  await expect(page).toHaveURL(/\/de\/login/);
+  await page.goto('/de/dashboard');
+  await expect(page).toHaveURL(/\/de\/login/);
+});
+
 test('A-07: «mis reservas» de un owner no lista las reservas de los clientes del salón', async ({ page }) => {
   const email = uniqueEmail('owner-cuenta');
   const ownerId = await createUser(email);

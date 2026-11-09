@@ -85,13 +85,14 @@ test('REQ-031: registro, verificación por email, inicio de sesión y cierre de 
   await login(page, email, PASSWORD);
   await expect(page).toHaveURL(/\/de\/login\?error=1$/);
 
+  // Confirmar la cuenta NO abre sesión (login CSRF, T-10): se vuelve al inicio de sesión con un aviso y se entra con la contraseña.
   await page.goto(link ?? '');
-  await expect(page).toHaveURL(/\/de\/account$/);
-  await expect(page.getByText(email)).toBeVisible();
-
-  await page.getByRole('button', { name: 'Abmelden' }).click();
-  await expect(page).toHaveURL(/\/de\/login$/);
+  await expect(page).toHaveURL(/\/de\/login\?confirmed=1/);
+  await expect(page.getByRole('status')).toContainText('bestätigt');
+  await page.goto('/de/account');
+  await expect(page).toHaveURL(/\/de\/login/);
   await login(page, email, PASSWORD);
+  await expect(page.getByText(email)).toBeVisible();
   await expect(page).toHaveURL(/\/de\/account$/);
 });
 

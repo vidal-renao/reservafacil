@@ -4,7 +4,7 @@ import en from '../../../messages/en.json';
 import es from '../../../messages/es.json';
 import type { EmailMessage } from '../email';
 import { formatDateTime } from '../format';
-import { LOCALES, type Locale } from '../locales';
+import { asLocale, LOCALES, type Locale } from '../locales';
 
 // Redacta los avisos (email y SMS) en el idioma del cliente a partir de lo que devuelve claim_notifications. Todo texto que
 // viene de la base de datos (nombre del salón, servicio, empleado) se escapa en el HTML.
@@ -41,7 +41,7 @@ export function formatWhen(iso: string, locale: Locale): string {
 }
 
 export function bookingLink(appUrl: string, locale: Locale, token: string): string {
-  return `${appUrl.replace(/\/+$/, '')}/${locale}/booking/${encodeURIComponent(token)}`;
+  return `${appUrl.replace(/\/+$/, '')}/${asLocale(locale)}/booking/${encodeURIComponent(token)}`;
 }
 
 export function composeEmail(kind: Exclude<NotificationKind, 'reminder'>, payload: NotificationPayload, appUrl: string): EmailMessage {

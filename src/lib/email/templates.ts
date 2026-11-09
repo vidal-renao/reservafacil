@@ -1,7 +1,7 @@
 import de from '../../../messages/de.json';
 import en from '../../../messages/en.json';
 import es from '../../../messages/es.json';
-import type { Locale } from '../locales';
+import { asLocale, type Locale } from '../locales';
 import type { EmailMessage } from './index';
 
 const MESSAGES = { de, en, es } as const;
@@ -29,7 +29,7 @@ function build(to: string, subject: string, body: string, cta: string, link: str
 }
 
 export function staffInvitationEmail(locale: Locale, params: { to: string; company: string; link: string }): EmailMessage {
-  const m = MESSAGES[locale].email;
+  const m = MESSAGES[asLocale(locale)].email;
   return build(
     params.to,
     fill(m.staffInvite.subject, { company: params.company }),
@@ -40,7 +40,7 @@ export function staffInvitationEmail(locale: Locale, params: { to: string; compa
 }
 
 export function bookingLinkEmail(locale: Locale, params: { to: string; company: string; link: string }): EmailMessage {
-  const m = MESSAGES[locale].email;
+  const m = MESSAGES[asLocale(locale)].email;
   return build(
     params.to,
     fill(m.bookingLink.subject, { company: params.company }),

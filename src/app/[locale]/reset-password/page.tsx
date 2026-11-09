@@ -28,6 +28,7 @@ export default async function ResetPasswordPage({ params, searchParams }: { para
               {t('invalid')}
             </p>
           ) : null}
+          <p>{t('forAccount', { email: user.email ?? '' })}</p>
           <form action={resetPasswordAction.bind(null, locale)}>
             <label>
               {t('newPassword')}

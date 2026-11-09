@@ -27,6 +27,7 @@
     "error": "The email or password is not correct.",
     "forgot": "Forgot your password?",
     "noAccount": "No account yet?",
+    "confirmed": "Your email address is confirmed. Now log in with your password.",
     "linkError": "The link is invalid or has expired. Please request a new one."
   },
   "signup": {
@@ -44,6 +45,7 @@
   },
   "reset": {
     "title": "Set a new password",
+    "forAccount": "You are changing the password of the account {email}. If this is not your address, stop and log out.",
     "newPassword": "New password",
     "submit": "Save password",
     "done": "Your password has been changed.",

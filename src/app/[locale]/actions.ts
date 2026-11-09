@@ -2,12 +2,12 @@
 
 import { redirect as nextRedirect } from 'next/navigation';
 import { z } from 'zod';
-import { redirect } from '@/i18n/navigation';
+import { goer } from '@/lib/go';
 import { getCurrentUser, isEmailVerified } from '@/lib/auth';
 import { sendEmail } from '@/lib/email';
 import { staffInvitationEmail } from '@/lib/email/templates';
 import { getEnv } from '@/lib/env';
-import type { Locale } from '@/lib/locales';
+import { asLocale, type Locale } from '@/lib/locales';
 import { serviceRpc, userRpc } from '@/lib/rpc';
 import { safeNextPath } from '@/lib/safe-redirect';
 import {
@@ -27,12 +27,6 @@ const field = (form: FormData, name: string): string => {
   return typeof value === 'string' ? value : '';
 };
 
-// Redirecciones que no vuelven (tipo never): así TypeScript estrecha los tipos sin aserciones.
-type Go = (path: string, query?: Record<string, string>) => never;
-const goer =
-  (locale: Locale): Go =>
-  (path, query) =>
-    redirect({ href: query ? { pathname: path, query } : path, locale });
 
 // --- Acceso ------------------------------------------------------------------------------------------------------
 
@@ -94,7 +88,7 @@ export async function forgotPasswordAction(locale: Locale, form: FormData): Prom
   if (parsed.success) {
     const supabase = await createSupabaseServerClient();
     await supabase.auth.resetPasswordForEmail(parsed.data.email, {
-      redirectTo: `${getEnv().APP_URL}/auth/confirm?next=${encodeURIComponent(`/${locale}/reset-password`)}`,
+      redirectTo: `${getEnv().APP_URL}/auth/confirm?next=${encodeURIComponent(`/${asLocale(locale)}/reset-password`)}`,
     });
   }
   // Siempre la misma respuesta, exista o no la cuenta.
@@ -110,6 +104,8 @@ export async function resetPasswordAction(locale: Locale, form: FormData): Promi
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) return go('/reset-password', { status: 'invalid' });
+  // Cambiar la contraseña cierra las demás sesiones de la cuenta (un dispositivo ajeno no se queda dentro).
+  await supabase.auth.signOut({ scope: 'others' });
   return go('/reset-password', { status: 'done' });
 }
 
@@ -171,7 +167,7 @@ export async function inviteStaffAction(locale: Locale, companyId: string, form:
       staffInvitationEmail(locale, {
         to: parsed.data.email,
         company: companyName.success ? companyName.data.name : '',
-        link: `${getEnv().APP_URL}/${locale}/staff-invite/${res.token}`,
+        link: `${getEnv().APP_URL}/${asLocale(locale)}/staff-invite/${res.token}`,
       }),
     );
   } catch {

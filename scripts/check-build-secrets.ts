@@ -47,7 +47,7 @@ function main(): number {
   // Además de los secretos, la clave anónima y la URL de Supabase no deben llegar al navegador: la aplicación no tiene
   // cliente de navegador, y quien las tuviera podría consultar la API pública de Auth (que permite distinguir cuentas
   // existentes) sin pasar por la aplicación. Si T-07 necesita un cliente de navegador, esta comprobación se revisa a propósito.
-  for (const name of ['SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_DB_URL', 'NEXT_PUBLIC_SUPABASE_ANON_KEY', 'NEXT_PUBLIC_SUPABASE_URL', 'JOBS_SECRET']) {
+  for (const name of ['SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_DB_URL', 'NEXT_PUBLIC_SUPABASE_ANON_KEY', 'NEXT_PUBLIC_SUPABASE_URL', 'JOBS_SECRET', 'CRON_SECRET']) {
     const value = env[name];
     if (value) secrets[name] = value;
   }

@@ -26,5 +26,14 @@ export async function GET(request: NextRequest) {
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.verifyOtp({ type: parsed.data.type, token_hash: parsed.data.token_hash });
   if (error) return failure;
+  if (parsed.data.type === 'signup') {
+    // Confirmar la cuenta NO abre sesión: con un enlace ajeno (de la cuenta de un atacante) la víctima quedaría dentro de la
+    // cuenta del atacante (login CSRF, revisión de seguridad de T-10). Quien confirma entra después con su contraseña.
+    await supabase.auth.signOut();
+    const target = new URL(`/${locale}/login`, APP_URL);
+    target.searchParams.set('confirmed', '1');
+    if (!next.endsWith('/login')) target.searchParams.set('next', next);
+    return NextResponse.redirect(target);
+  }
   return NextResponse.redirect(new URL(next, APP_URL));
 }
