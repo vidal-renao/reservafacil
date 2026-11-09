@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-08T21:26:28.658Z",
+  "date": "2026-11-09T08:36:26.314Z",
   "lighthouse": "13.6.0",
   "runsPerPage": 5,
   "report": {
@@ -7,13 +7,13 @@
       "runs": [
         {
           "scores": {
-            "performance": 0.94,
+            "performance": 0.95,
             "accessibility": 1,
             "best-practices": 0.96,
             "seo": 1
           },
-          "lcpMs": 800.5730000000001,
-          "tbtMs": 279.3567499999999,
+          "lcpMs": 799.386,
+          "tbtMs": 264,
           "cls": 0
         },
         {
@@ -23,8 +23,166 @@
             "best-practices": 0.96,
             "seo": 1
           },
-          "lcpMs": 772.6089999999999,
-          "tbtMs": 241.34775000000013,
+          "lcpMs": 767.597,
+          "tbtMs": 237.20150000000024,
+          "cls": 0
+        },
+        {
+          "scores": {
+            "performance": 0.99,
+            "accessibility": 1,
+            "best-practices": 0.96,
+            "seo": 1
+          },
+          "lcpMs": 764.729,
+          "tbtMs": 134.99999999999977,
+          "cls": 0
+        },
+        {
+          "scores": {
+            "performance": 0.94,
+            "accessibility": 1,
+            "best-practices": 0.96,
+            "seo": 1
+          },
+          "lcpMs": 766.923,
+          "tbtMs": 274.26925000000006,
+          "cls": 0
+        },
+        {
+          "scores": {
+            "performance": 0.93,
+            "accessibility": 1,
+            "best-practices": 0.96,
+            "seo": 1
+          },
+          "lcpMs": 765.836,
+          "tbtMs": 307.9999999999998,
+          "cls": 0
+        }
+      ],
+      "median": {
+        "performance": 0.95,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1,
+        "lcpMs": 766.923,
+        "tbtMs": 264,
+        "cls": 0
+      }
+    },
+    "perfil_del_salon": {
+      "runs": [
+        {
+          "scores": {
+            "performance": 0.97,
+            "accessibility": 1,
+            "best-practices": 0.96,
+            "seo": 1
+          },
+          "lcpMs": 693.81365,
+          "tbtMs": 182.09317499999997,
+          "cls": 0
+        },
+        {
+          "scores": {
+            "performance": 0.95,
+            "accessibility": 1,
+            "best-practices": 0.96,
+            "seo": 1
+          },
+          "lcpMs": 696.767,
+          "tbtMs": 254,
+          "cls": 0
+        },
+        {
+          "scores": {
+            "performance": 0.91,
+            "accessibility": 1,
+            "best-practices": 0.96,
+            "seo": 1
+          },
+          "lcpMs": 718.882,
+          "tbtMs": 367.9999999999999,
+          "cls": 0
+        },
+        {
+          "scores": {
+            "performance": 0.98,
+            "accessibility": 1,
+            "best-practices": 0.96,
+            "seo": 1
+          },
+          "lcpMs": 705.653,
+          "tbtMs": 157.6735000000001,
+          "cls": 0
+        },
+        {
+          "scores": {
+            "performance": 0.91,
+            "accessibility": 1,
+            "best-practices": 0.96,
+            "seo": 1
+          },
+          "lcpMs": 773.1022,
+          "tbtMs": 388.4489000000001,
+          "cls": 0
+        }
+      ],
+      "median": {
+        "performance": 0.95,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1,
+        "lcpMs": 705.653,
+        "tbtMs": 254,
+        "cls": 0
+      }
+    },
+    "reservar": {
+      "runs": [
+        {
+          "scores": {
+            "performance": 0.99,
+            "accessibility": 1,
+            "best-practices": 0.96,
+            "seo": 1
+          },
+          "lcpMs": 741.7642,
+          "tbtMs": 115.11790000000019,
+          "cls": 0
+        },
+        {
+          "scores": {
+            "performance": 0.96,
+            "accessibility": 1,
+            "best-practices": 0.96,
+            "seo": 1
+          },
+          "lcpMs": 712.591,
+          "tbtMs": 218.20449999999983,
+          "cls": 0
+        },
+        {
+          "scores": {
+            "performance": 0.94,
+            "accessibility": 1,
+            "best-practices": 0.96,
+            "seo": 1
+          },
+          "lcpMs": 743.4559,
+          "tbtMs": 281.27205000000015,
+          "cls": 0
+        },
+        {
+          "scores": {
+            "performance": 0.96,
+            "accessibility": 1,
+            "best-practices": 0.96,
+            "seo": 1
+          },
+          "lcpMs": 693.912,
+          "tbtMs": 214.04399999999987,
           "cls": 0
         },
         {
@@ -34,166 +192,8 @@
             "best-practices": 0.96,
             "seo": 1
           },
-          "lcpMs": 777.816,
-          "tbtMs": 206.54600000000005,
-          "cls": 0
-        },
-        {
-          "scores": {
-            "performance": 0.91,
-            "accessibility": 1,
-            "best-practices": 0.96,
-            "seo": 1
-          },
-          "lcpMs": 773.6500000000001,
-          "tbtMs": 365.17499999999995,
-          "cls": 0
-        },
-        {
-          "scores": {
-            "performance": 0.9,
-            "accessibility": 1,
-            "best-practices": 0.96,
-            "seo": 1
-          },
-          "lcpMs": 786.9590000000001,
-          "tbtMs": 425.78075,
-          "cls": 0
-        }
-      ],
-      "median": {
-        "performance": 0.94,
-        "accessibility": 1,
-        "best-practices": 0.96,
-        "seo": 1,
-        "lcpMs": 777.816,
-        "tbtMs": 279.3567499999999,
-        "cls": 0
-      }
-    },
-    "perfil_del_salon": {
-      "runs": [
-        {
-          "scores": {
-            "performance": 0.99,
-            "accessibility": 1,
-            "best-practices": 0.96,
-            "seo": 1
-          },
-          "lcpMs": 699.79,
-          "tbtMs": 131,
-          "cls": 0
-        },
-        {
-          "scores": {
-            "performance": 0.84,
-            "accessibility": 1,
-            "best-practices": 0.96,
-            "seo": 1
-          },
-          "lcpMs": 636.975,
-          "tbtMs": 640.9999999999997,
-          "cls": 0
-        },
-        {
-          "scores": {
-            "performance": 0.98,
-            "accessibility": 1,
-            "best-practices": 0.96,
-            "seo": 1
-          },
-          "lcpMs": 707.895,
-          "tbtMs": 178.5525,
-          "cls": 0
-        },
-        {
-          "scores": {
-            "performance": 0.9,
-            "accessibility": 1,
-            "best-practices": 0.96,
-            "seo": 1
-          },
-          "lcpMs": 722.832,
-          "tbtMs": 423.50000000000034,
-          "cls": 0
-        },
-        {
-          "scores": {
-            "performance": 0.9,
-            "accessibility": 1,
-            "best-practices": 0.96,
-            "seo": 1
-          },
-          "lcpMs": 732.073,
-          "tbtMs": 430.0000000000002,
-          "cls": 0
-        }
-      ],
-      "median": {
-        "performance": 0.9,
-        "accessibility": 1,
-        "best-practices": 0.96,
-        "seo": 1,
-        "lcpMs": 707.895,
-        "tbtMs": 423.50000000000034,
-        "cls": 0
-      }
-    },
-    "reservar": {
-      "runs": [
-        {
-          "scores": {
-            "performance": 0.95,
-            "accessibility": 1,
-            "best-practices": 0.96,
-            "seo": 1
-          },
-          "lcpMs": 720.125,
-          "tbtMs": 259.5,
-          "cls": 0
-        },
-        {
-          "scores": {
-            "performance": 0.98,
-            "accessibility": 1,
-            "best-practices": 0.96,
-            "seo": 1
-          },
-          "lcpMs": 701.13,
-          "tbtMs": 160.93500000000017,
-          "cls": 0
-        },
-        {
-          "scores": {
-            "performance": 0.96,
-            "accessibility": 1,
-            "best-practices": 0.96,
-            "seo": 1
-          },
-          "lcpMs": 715.667,
-          "tbtMs": 211.66650000000004,
-          "cls": 0
-        },
-        {
-          "scores": {
-            "performance": 0.93,
-            "accessibility": 1,
-            "best-practices": 0.96,
-            "seo": 1
-          },
-          "lcpMs": 776.689,
-          "tbtMs": 318,
-          "cls": 0
-        },
-        {
-          "scores": {
-            "performance": 0.96,
-            "accessibility": 1,
-            "best-practices": 0.96,
-            "seo": 1
-          },
-          "lcpMs": 775.465,
-          "tbtMs": 244.26750000000038,
+          "lcpMs": 745.039,
+          "tbtMs": 204.00000000000023,
           "cls": 0
         }
       ],
@@ -202,8 +202,8 @@
         "accessibility": 1,
         "best-practices": 0.96,
         "seo": 1,
-        "lcpMs": 720.125,
-        "tbtMs": 244.26750000000038,
+        "lcpMs": 741.7642,
+        "tbtMs": 214.04399999999987,
         "cls": 0
       }
     },
@@ -211,35 +211,13 @@
       "runs": [
         {
           "scores": {
-            "performance": 0.93,
+            "performance": 0.94,
             "accessibility": 1,
             "best-practices": 0.96,
             "seo": 1
           },
-          "lcpMs": 766.145,
-          "tbtMs": 330.92750000000024,
-          "cls": 0
-        },
-        {
-          "scores": {
-            "performance": 0.93,
-            "accessibility": 1,
-            "best-practices": 0.96,
-            "seo": 1
-          },
-          "lcpMs": 784.0899999999999,
-          "tbtMs": 322.4324999999999,
-          "cls": 0
-        },
-        {
-          "scores": {
-            "performance": 0.84,
-            "accessibility": 1,
-            "best-practices": 0.96,
-            "seo": 1
-          },
-          "lcpMs": 810.031,
-          "tbtMs": 644.5,
+          "lcpMs": 765.098,
+          "tbtMs": 287.451,
           "cls": 0
         },
         {
@@ -249,8 +227,30 @@
             "best-practices": 0.96,
             "seo": 1
           },
-          "lcpMs": 772.1110000000001,
-          "tbtMs": 364.44450000000006,
+          "lcpMs": 772.9725,
+          "tbtMs": 374.01374999999985,
+          "cls": 0
+        },
+        {
+          "scores": {
+            "performance": 0.99,
+            "accessibility": 1,
+            "best-practices": 0.96,
+            "seo": 1
+          },
+          "lcpMs": 762.5730000000001,
+          "tbtMs": 146.35675000000015,
+          "cls": 0
+        },
+        {
+          "scores": {
+            "performance": 0.98,
+            "accessibility": 1,
+            "best-practices": 0.96,
+            "seo": 1
+          },
+          "lcpMs": 763.906,
+          "tbtMs": 170.07050000000004,
           "cls": 0
         },
         {
@@ -260,18 +260,18 @@
             "best-practices": 0.96,
             "seo": 1
           },
-          "lcpMs": 780.076,
-          "tbtMs": 304.443,
+          "lcpMs": 767.192,
+          "tbtMs": 310.904,
           "cls": 0
         }
       ],
       "median": {
-        "performance": 0.93,
+        "performance": 0.94,
         "accessibility": 1,
         "best-practices": 0.96,
         "seo": 1,
-        "lcpMs": 780.076,
-        "tbtMs": 330.92750000000024,
+        "lcpMs": 765.098,
+        "tbtMs": 287.451,
         "cls": 0
       }
     }
