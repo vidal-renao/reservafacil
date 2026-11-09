@@ -13,6 +13,7 @@ Auditoría y aprobación de T-01 a T-06 ordenadas por el propietario en chat el 
 | T-05 Acceso y cuentas | 586 pgTAP, 54 E2E, revisión aplicada | Sí, con cambio | Página intermedia en los enlaces de confirmación (abajo); A-16 y la clave de Server Actions siguen Pending |
 | T-06 Panel del salón | 633 pgTAP, 88 E2E, revisión aplicada | Sí, con cambio | Confirmación al cancelar y reasignar (abajo); REQ-016 y enlace de reserva interna Pending en T-08 |
 | T-09 Idiomas, PWA y derechos | 889 pgTAP, 240 unitarias, 39 integración, 140 E2E, 35 de 39 mutaciones, revisión aplicada, verify EXIT 0 | Sí (2026-11-08) | Plazos de retención (24 meses / 90 días) y la interpretación de REQ-029 aceptados tal como están en ADR-0008; revisión legal, copias de seguridad y CI siguen Pending/Unknown |
+| T-10 Verificación final | 966 pgTAP, 240 unitarias, 39 integración, 144 E2E, 11 de 11 mutaciones de permisos, revisión de seguridad aplicada, verify EXIT 0 | Sí (2026-11-09) | NFR-003 casi cumplido (Performance 0,94 a 0,96), a repetir en entorno limpio; R-03 (tope de emails por destinatario) bloquea el email real; CI, revisión legal y los Unknown de la puerta 3 siguen abiertos |
 
 ## Decisiones del propietario (2026-11-07)
 
