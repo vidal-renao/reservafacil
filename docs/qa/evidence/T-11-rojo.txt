@@ -1,0 +1,19 @@
+Connecting to local database...
+psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/21_whatsapp_link.test.sql:28: ERROR:  column "whatsapp_phone" does not exist
+LINE 1: select is((select whatsapp_phone from public.companies where...
+                          ^
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/21_whatsapp_link.test.sql .. 
+# Failed test 1: "companies tiene whatsapp_phone"
+Dubious, test returned 3 (wstat 768, 0x300)
+Failed 11/11 subtests 
+
+Test Summary Report
+-------------------
+/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/21_whatsapp_link.test.sql (Wstat: 768 (exited 3) Tests: 1 Failed: 1)
+  Failed test:  1
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 11 tests but ran 1.
+Files=1, Tests=1,  0 wallclock secs ( 0.03 usr  0.03 sys +  0.06 cusr  0.01 csys =  0.13 CPU)
+Result: FAIL
+error running container: exit 1
+Try rerunning the command with --debug to troubleshoot the error.

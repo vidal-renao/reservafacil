@@ -132,12 +132,12 @@ export async function saveProfileAction(locale: Locale, form: FormData): Promise
   const go = goer(locale);
   const m = await requireMembership(locale, '/dashboard/profile');
   if (!m?.isOwner) return go('/dashboard/profile', { error: 'notfound' });
-  const parsed = profileSchema.safeParse({ name: field(form, 'name'), address: field(form, 'address'), phone: field(form, 'phone') });
+  const parsed = profileSchema.safeParse({ name: field(form, 'name'), address: field(form, 'address'), phone: field(form, 'phone'), whatsapp: field(form, 'whatsapp') });
   if (!parsed.success) return go('/dashboard/profile', { error: 'invalid' });
-  // Solo estas tres columnas: el horizonte de reserva (D-4) no se edita desde la aplicación.
+  // Solo estas columnas: el horizonte de reserva (D-4) no se edita desde la aplicación.
   const { data, error } = await m.supabase
     .from('companies')
-    .update({ name: parsed.data.name, address: parsed.data.address, phone: parsed.data.phone })
+    .update({ name: parsed.data.name, address: parsed.data.address, phone: parsed.data.phone, whatsapp_phone: parsed.data.whatsapp })
     .eq('id', m.companyId)
     .select('id');
   if (error) return go('/dashboard/profile', { error: 'invalid' });

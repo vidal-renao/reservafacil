@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { first, pageLocale, type SearchParams } from '@/lib/page';
 import { requireMembership } from '@/lib/membership';
 
-const companyRow = z.object({ name: z.string(), address: z.string().nullable(), phone: z.string().nullable() });
+const companyRow = z.object({ name: z.string(), address: z.string().nullable(), phone: z.string().nullable(), whatsapp_phone: z.string().nullable() });
 
 export default async function ProfilePage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: SearchParams }) {
   const locale = await pageLocale(params);
@@ -33,9 +33,9 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
     );
   }
 
-  const { data } = await m.supabase.from('companies').select('name, address, phone').eq('id', m.companyId).maybeSingle();
+  const { data } = await m.supabase.from('companies').select('name, address, phone, whatsapp_phone').eq('id', m.companyId).maybeSingle();
   const company = companyRow.safeParse(data);
-  const current = company.success ? company.data : { name: m.companyName, address: null, phone: null };
+  const current = company.success ? company.data : { name: m.companyName, address: null, phone: null, whatsapp_phone: null };
 
   return (
     <>
@@ -54,6 +54,13 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
           {t('profile.phone')}
           <input name="phone" type="tel" defaultValue={current.phone ?? ''} maxLength={40} autoComplete="tel" />
         </label>
+        <label>
+          {t('profile.whatsapp')}
+          <input name="whatsapp" type="tel" defaultValue={current.whatsapp_phone ?? ''} maxLength={40} autoComplete="off" aria-describedby="whatsapp-hint" />
+        </label>
+        <p id="whatsapp-hint" className="hint">
+          {t('profile.whatsappHint')}
+        </p>
         <button type="submit">{t('profile.save')}</button>
       </form>
       <p>

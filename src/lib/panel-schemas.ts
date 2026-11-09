@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { localToUtc, parseTime } from './zurich';
+import { normalizeWhatsappPhone } from './whatsapp-link';
 
 // Esquemas de las entradas del panel del salón (constitución 4). Los formularios envían texto: aquí se convierte y se valida.
 // Zod ignora los campos desconocidos, así que un campo añadido a mano (por ejemplo el horizonte de reserva) no llega a la acción.
@@ -42,6 +43,20 @@ export const profileSchema = z.object({
     .trim()
     .transform((value) => (value === '' ? null : value))
     .pipe(z.string().regex(/^[0-9+()/.\- ]{5,40}$/).nullable()),
+  // Número de WhatsApp del salón (SPEC-002, nivel A): vacío = sin botón; si no, se guarda en formato internacional.
+  whatsapp: z
+    .string()
+    .trim()
+    .max(40)
+    .transform((value, ctx) => {
+      if (value === '') return null;
+      const phone = normalizeWhatsappPhone(value);
+      if (phone === null) {
+        ctx.addIssue({ code: 'custom', message: 'whatsapp_invalid' });
+        return z.NEVER;
+      }
+      return phone;
+    }),
 });
 
 const time = z

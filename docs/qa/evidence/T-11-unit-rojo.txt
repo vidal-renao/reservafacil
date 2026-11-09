@@ -1,0 +1,24 @@
+
+ RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+
+ ❯ |unit| tests/unit/whatsapp-link.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/whatsapp-link.test.ts [ tests/unit/whatsapp-link.test.ts ]
+Error: Cannot find package '@/lib/whatsapp-link' imported from C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/tests/unit/whatsapp-link.test.ts
+ ❯ tests/unit/whatsapp-link.test.ts:2:1
+      1| import { describe, expect, it } from 'vitest';
+      2| import { normalizeWhatsappPhone, whatsappUrl } from '@/lib/whatsapp-li…
+       | ^
+      3|
+      4| // SPEC-002 nivel A: el número del salón se guarda en formato internac…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  09:50:18
+   Duration  414ms (worker 95%, environment 5%)
+

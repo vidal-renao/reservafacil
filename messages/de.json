@@ -195,6 +195,8 @@
       "address": "Adresse",
       "phone": "Telefon",
       "save": "Profil speichern",
+      "whatsapp": "WhatsApp-Nummer",
+      "whatsappHint": "Optional, mit Landesvorwahl (zum Beispiel +41 79 123 45 67). Mit Nummer erscheint auf der öffentlichen Seite der Button „Per WhatsApp reservieren“; leer lassen blendet ihn aus.",
       "view": "Öffentliche Seite ansehen"
     },
     "schedule": {
@@ -293,7 +295,9 @@
     "address": "Adresse",
     "phone": "Telefon",
     "reserve": "Reservieren",
-    "reserveFor": "Reservieren: {service}"
+    "reserveFor": "Reservieren: {service}",
+    "whatsapp": "Per WhatsApp reservieren",
+    "whatsappMessage": "Hallo, ich möchte bei {name} einen Termin buchen: {url}"
   },
   "book": {
     "title": "Termin buchen",

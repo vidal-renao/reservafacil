@@ -59,7 +59,7 @@ const staffResult = result.extend({ staff: z.array(z.object({ id: z.uuid(), name
 const publicProfileResult = result.extend({
   company_id: z.uuid().nullish(),
   horizon_days: z.number().int().nullish(),
-  company: z.object({ name: z.string(), address: z.string().nullable(), phone: z.string().nullable() }).nullish(),
+  company: z.object({ name: z.string(), address: z.string().nullable(), phone: z.string().nullable(), whatsapp_phone: z.string().nullable() }).nullish(),
   services: z
     .array(z.object({ id: z.uuid(), name: z.string(), duration_min: z.number().int(), price_chf: z.union([z.number(), z.string()]).nullable() }))
     .nullish(),

@@ -195,6 +195,8 @@
       "address": "Dirección",
       "phone": "Teléfono",
       "save": "Guardar perfil",
+      "whatsapp": "Número de WhatsApp",
+      "whatsappHint": "Opcional, con prefijo del país (por ejemplo +41 79 123 45 67). Con número, la página pública muestra el botón «Reservar por WhatsApp»; déjalo vacío para ocultarlo.",
       "view": "Ver la página pública"
     },
     "schedule": {
@@ -293,7 +295,9 @@
     "address": "Dirección",
     "phone": "Teléfono",
     "reserve": "Reservar",
-    "reserveFor": "Reservar: {service}"
+    "reserveFor": "Reservar: {service}",
+    "whatsapp": "Reservar por WhatsApp",
+    "whatsappMessage": "Hola, quisiera reservar una cita en {name}: {url}"
   },
   "book": {
     "title": "Reservar cita",

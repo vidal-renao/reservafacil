@@ -1,8 +1,10 @@
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
+import { getEnv } from '@/lib/env';
 import { pageLocale } from '@/lib/page';
 import { serviceRpc } from '@/lib/rpc';
+import { whatsappUrl } from '@/lib/whatsapp-link';
 
 // Perfil público de una empresa (REQ-032): nombre, dirección, teléfono y servicios activos que alguien puede realizar.
 // Se lee desde el servidor con la función concedida solo a service_role; no sale ningún identificador interno de la empresa.
@@ -24,6 +26,10 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
   const t = await getTranslations({ locale, namespace: 'public' });
   const { company } = profile;
   const services = profile.services ?? [];
+  // Botón «Reservar por WhatsApp» (SPEC-002, nivel A): enlace wa.me con un mensaje preparado; la reserva sigue en la web.
+  const whatsappHref = company.whatsapp_phone
+    ? whatsappUrl(company.whatsapp_phone, t('whatsappMessage', { name: company.name, url: `${getEnv().APP_URL}/${locale}/${slug}` }))
+    : null;
   const phoneHref = company.phone ? `tel:${company.phone.replace(/[^0-9+]/g, '')}` : null;
 
   return (
@@ -43,6 +49,13 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
           </>
         ) : null}
       </dl>
+      {whatsappHref ? (
+        <p>
+          <a className="button secondary" href={whatsappHref}>
+            {t('whatsapp')}
+          </a>
+        </p>
+      ) : null}
 
       <h2>{t('services')}</h2>
       {services.length === 0 ? (

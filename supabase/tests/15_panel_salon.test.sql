@@ -205,7 +205,7 @@ select is((select v->'company'->>'address' from p), 'Calle 1, Zürich', 'direcci
 select is((select v->'company'->>'phone' from p), '+41 44 111 22 33', 'teléfono');
 select is((select jsonb_agg(s->>'name') from p, jsonb_array_elements(v->'services') s), '["Corte"]'::jsonb, 'solo los servicios activos con al menos un empleado disponible');
 select is((select (v->'services'->0->>'price_chf')::numeric from p), 40::numeric, 'precio informativo');
-select is((select array_agg(key order by key) from p, jsonb_object_keys(v->'company') key), array['address', 'name', 'phone'], 'la empresa no expone identificadores ni ajustes internos');
+select is((select array_agg(key order by key) from p, jsonb_object_keys(v->'company') key), array['address', 'name', 'phone', 'whatsapp_phone'], 'la empresa no expone identificadores ni ajustes internos');
 select is((select missing->>'code' from p), 'not_found', 'slug inexistente');
 select is((select nul->>'code' from p), 'not_found', 'slug nulo');
 
