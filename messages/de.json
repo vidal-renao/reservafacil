@@ -28,6 +28,7 @@
     "forgot": "Passwort vergessen?",
     "noAccount": "Noch kein Konto?",
     "confirmed": "Ihre Konto-Adresse ist bestätigt. Melden Sie sich jetzt mit Ihrem Passwort an.",
+    "confirmedMaybe": "Wenn der Link gültig war, ist Ihre Adresse bestätigt. Melden Sie sich an; falls das nicht klappt, fordern Sie die Bestätigung erneut an.",
     "linkError": "Der Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an."
   },
   "signup": {

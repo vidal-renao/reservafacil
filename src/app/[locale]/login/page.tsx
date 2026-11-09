@@ -24,6 +24,11 @@ export default async function LoginPage({ params, searchParams }: { params: Prom
           {t('confirmed')}
         </p>
       ) : null}
+      {first(query.confirmedMaybe) ? (
+        <p role="status" className="notice ok">
+          {t('confirmedMaybe')}
+        </p>
+      ) : null}
       {first(query.linkError) ? (
         <p role="alert" className="notice error">
           {t('linkError')}

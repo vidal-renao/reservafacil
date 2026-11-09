@@ -28,6 +28,7 @@
     "forgot": "Forgot your password?",
     "noAccount": "No account yet?",
     "confirmed": "Your email address is confirmed. Now log in with your password.",
+    "confirmedMaybe": "If the link was valid, your address is confirmed. Log in; if that does not work, sign up again to get a new confirmation.",
     "linkError": "The link is invalid or has expired. Please request a new one."
   },
   "signup": {

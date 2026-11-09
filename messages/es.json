@@ -28,6 +28,7 @@
     "forgot": "¿Has olvidado la contraseña?",
     "noAccount": "¿Aún no tienes cuenta?",
     "confirmed": "Tu correo está confirmado. Ahora inicia sesión con tu contraseña.",
+    "confirmedMaybe": "Si el enlace era válido, tu correo está confirmado. Inicia sesión; si no funciona, vuelve a registrarte para recibir otra confirmación.",
     "linkError": "El enlace no es válido o ha caducado. Solicita uno nuevo."
   },
   "signup": {
