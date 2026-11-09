@@ -82,10 +82,14 @@ describe('perfil de la empresa (REQ-032)', () => {
 });
 
 describe('horario semanal (REQ-008)', () => {
-  const ok = { employeeId: id, weekday: '1', start: '09:00', end: '12:00' };
+  const ok = { employeeId: id, weekdays: ['1'], start: '09:00', end: '12:00' };
 
   it('acepta un tramo válido', () => {
-    expect(scheduleSchema.parse(ok)).toEqual({ employeeId: id, weekday: 1, startMin: 540, endMin: 720 });
+    expect(scheduleSchema.parse(ok)).toEqual({ employeeId: id, weekdays: [1], startMin: 540, endMin: 720 });
+  });
+
+  it('acepta varios días a la vez, sin repetidos y en orden', () => {
+    expect(scheduleSchema.parse({ ...ok, weekdays: ['5', '1', '3', '1'] }).weekdays).toEqual([1, 3, 5]);
   });
 
   it('24:00 es un final válido', () => {
@@ -93,7 +97,8 @@ describe('horario semanal (REQ-008)', () => {
   });
 
   it.each([
-    { weekday: '0' }, { weekday: '8' }, { weekday: 'x' }, { weekday: '' },
+    { weekdays: [] }, { weekdays: ['0'] }, { weekdays: ['8'] }, { weekdays: ['x'] }, { weekdays: [''] }, { weekdays: ['1', 'x'] },
+    { weekdays: ['1', '2', '3', '4', '5', '6', '7', '1'] }, { weekdays: [1] }, { weekdays: '1' },
     { start: '12:00', end: '09:00' }, { start: '09:00', end: '09:00' }, { start: '9:00' }, { end: '25:00' }, { start: '24:00', end: '24:00' },
     { employeeId: 'no-uuid' },
   ])('rechaza %j', (patch) => {

@@ -168,19 +168,22 @@ export async function addScheduleAction(locale: Locale, form: FormData): Promise
   const back = employeeParam(form);
   const parsed = scheduleSchema.safeParse({
     employeeId: field(form, 'employeeId'),
-    weekday: field(form, 'weekday'),
+    weekdays: form.getAll('weekday'),
     start: field(form, 'start'),
     end: field(form, 'end'),
   });
   if (!parsed.success) return go(SCHEDULE, { ...back, error: 'invalid' });
   if (!(await mayManage(m, parsed.data.employeeId))) return go(SCHEDULE, { ...back, error: 'notfound' });
-  const { error } = await m.supabase.from('weekly_schedules').insert({
-    company_id: m.companyId,
-    employee_id: parsed.data.employeeId,
-    weekday: parsed.data.weekday,
-    start_min: parsed.data.startMin,
-    end_min: parsed.data.endMin,
-  });
+  // Una sola inserción con todas las filas: es una única sentencia, así que o se guardan todos los días o ninguno.
+  const { error } = await m.supabase.from('weekly_schedules').insert(
+    parsed.data.weekdays.map((weekday) => ({
+      company_id: m.companyId,
+      employee_id: parsed.data.employeeId,
+      weekday,
+      start_min: parsed.data.startMin,
+      end_min: parsed.data.endMin,
+    })),
+  );
   // 23P01: restricción EXCLUDE (tramo solapado). 42501 / 23503: RLS o empleado de otra empresa.
   if (error?.code === '23P01') return go(SCHEDULE, { ...back, error: 'overlap' });
   if (error?.code === '42501' || error?.code === '23503') return go(SCHEDULE, { ...back, error: 'notfound' });

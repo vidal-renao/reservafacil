@@ -139,16 +139,15 @@ export default async function SchedulePage({ params, searchParams }: { params: P
 
       <form action={addScheduleAction.bind(null, locale)}>
         <input type="hidden" name="employeeId" value={selected.id} />
-        <label>
-          {t('schedule.weekday')}
-          <select name="weekday" defaultValue="1">
-            {[1, 2, 3, 4, 5, 6, 7].map((weekday) => (
-              <option key={weekday} value={weekday}>
-                {weekdayName(weekday)}
-              </option>
-            ))}
-          </select>
-        </label>
+        <fieldset>
+          <legend>{t('schedule.weekdays')}</legend>
+          {[1, 2, 3, 4, 5, 6, 7].map((weekday) => (
+            <label key={weekday} className="check">
+              <input type="checkbox" name="weekday" value={weekday} defaultChecked={weekday === 1} />
+              {weekdayName(weekday)}
+            </label>
+          ))}
+        </fieldset>
         <label>
           {t('schedule.from')}
           <input name="start" type="time" step={300} defaultValue="09:00" required />

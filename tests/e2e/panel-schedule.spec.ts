@@ -42,10 +42,11 @@ async function loosen(form: Locator): Promise<void> {
 const scheduleForm = (page: Page) => page.locator('form', { has: page.getByRole('button', { name: 'Zeitraum hinzufügen' }) });
 const absenceForm = (page: Page) => page.locator('form', { has: page.getByRole('button', { name: 'Abwesenheit eintragen' }) });
 
-async function addSlot(page: Page, weekday: string, from: string, to: string): Promise<void> {
+async function addSlot(page: Page, weekdays: string | string[], from: string, to: string): Promise<void> {
   const form = scheduleForm(page);
   await loosen(form);
-  await form.getByLabel('Wochentag').selectOption({ label: weekday });
+  for (const box of await form.getByRole('checkbox').all()) await box.uncheck();
+  for (const weekday of [weekdays].flat()) await form.getByRole('checkbox', { name: weekday, exact: true }).check();
   await form.getByLabel('Von', { exact: true }).fill(from);
   await form.getByLabel('Bis', { exact: true }).fill(to);
   await form.getByRole('button', { name: 'Zeitraum hinzufügen' }).click();
@@ -91,6 +92,32 @@ test('REQ-008: se rechazan los tramos solapados con un mensaje claro y los tramo
   await expect(page.getByRole('status').filter({ hasText: 'Gespeichert' })).toBeVisible();
   count = await sql<{ n: number }[]>`select count(*)::int as n from public.weekly_schedules where employee_id = ${ownerEmployeeId}`;
   expect(count[0]?.n).toBe(2);
+});
+
+test('REQ-008: el mismo tramo se añade a varios días de una vez', async ({ browser }) => {
+  const { page, ownerEmployeeId } = await owner(browser);
+  await page.goto('/de/dashboard/schedule');
+  await addSlot(page, ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'], '09:00', '18:00');
+  await expect(page.getByRole('status').filter({ hasText: 'Gespeichert' })).toBeVisible();
+  const rows = await sql<{ weekday: number; start_min: number; end_min: number }[]>`
+    select weekday, start_min, end_min from public.weekly_schedules where employee_id = ${ownerEmployeeId} order by weekday`;
+  expect(rows).toEqual([1, 2, 3, 4, 5].map((weekday) => ({ weekday, start_min: 540, end_min: 1080 })));
+  await expect(page.getByRole('list', { name: 'Wochenplan' }).getByText('Freitag 09:00–18:00').first()).toBeVisible();
+});
+
+test('REQ-008: si uno de los días se solapa no se guarda ninguno; sin ningún día marcado se rechaza', async ({ browser }) => {
+  const { page, company, ownerEmployeeId } = await owner(browser);
+  await addSchedule(company.id, ownerEmployeeId, 2, 540, 720);
+  await page.goto('/de/dashboard/schedule');
+  await addSlot(page, ['Montag', 'Dienstag', 'Mittwoch'], '11:00', '13:00');
+  await expect(page.getByRole('alert').filter({ hasText: 'überschneidet' })).toBeVisible();
+  const count = () => sql<{ n: number }[]>`select count(*)::int as n from public.weekly_schedules where employee_id = ${ownerEmployeeId}`;
+  expect((await count())[0]?.n).toBe(1);
+
+  await page.goto('/de/dashboard/schedule');
+  await addSlot(page, [], '09:00', '12:00');
+  await expect(page.getByRole('alert').filter({ hasText: 'Bitte Eingaben prüfen' })).toBeVisible();
+  expect((await count())[0]?.n).toBe(1);
 });
 
 test('REQ-008: un tramo con el final antes del inicio o con horas inválidas se rechaza en el servidor', async ({ browser }) => {

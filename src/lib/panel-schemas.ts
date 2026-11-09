@@ -68,10 +68,12 @@ const time = z
 export const scheduleSchema = z
   .object({
     employeeId: z.uuid(),
-    weekday: z
-      .string()
-      .regex(/^[1-7]$/)
-      .transform(Number),
+    // Varios días con el mismo tramo: sin repetidos y en orden. Máximo 7 para no aceptar listas infladas.
+    weekdays: z
+      .array(z.string().regex(/^[1-7]$/).transform(Number))
+      .min(1)
+      .max(7)
+      .transform((days) => [...new Set(days)].sort((a, b) => a - b)),
     start: time,
     end: time,
   })
@@ -82,7 +84,7 @@ export const scheduleSchema = z
       ctx.addIssue({ code: 'custom', message: 'El final debe ser posterior al inicio' });
       return z.NEVER;
     }
-    return { employeeId: value.employeeId, weekday: value.weekday, startMin, endMin };
+    return { employeeId: value.employeeId, weekdays: value.weekdays, startMin, endMin };
   });
 
 const dateField = z.string().trim();
