@@ -34,3 +34,8 @@ T-08 envía los avisos de la reserva (REQ-017 a REQ-021, REQ-016): confirmación
 - El mensaje del panel («se avisa por correo + SMS») se calcula con el estado actual del cliente, no con lo encolado.
 - Un SMS se corta a 320 caracteres.
 - **Revisión legal del texto del consentimiento: Pending** (la especificación no certifica el cumplimiento de la nDSG).
+
+## Cambios tras la revisión de seguridad de T-10
+
+- **R-01:** las cancelaciones están exentas del tope de SMS (decisión 9) porque avisan de un cambio en una reserva que ya existe y se suponía que cancela el salón. Reservando con el teléfono de un tercero y cancelando con el enlace se podían enviar SMS sin tope. Ahora **una cancelación hecha por el propio cliente no envía SMS** (ya lo ve en pantalla); la del salón sí, sin tope. El email de cancelación se mantiene (REQ-020).
+- **R-03 (declarado, bloquea el email real):** no hay tope de emails por destinatario y día. Hoy los correos van al buzón local; antes de un proveedor real hay que añadirlo.

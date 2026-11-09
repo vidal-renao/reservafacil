@@ -71,3 +71,10 @@ La interfaz de T-06 y T-07 reutiliza este envoltorio y estas rutas. Cualquier fu
   compara el texto y la URL.
 - **La confirmación de cuenta es un `GET` que consume el token**, vulnerable a los escáneres de enlaces del correo.
 - El proxy no pasa la cookie refrescada a la petición en curso.
+
+## Cambios tras la revisión de seguridad de T-10
+
+- **Confirmar la cuenta no abre sesión** (R-02, login CSRF): con el enlace de confirmación de la cuenta de un atacante, la víctima quedaba dentro de esa cuenta y sus reservas y datos acababan en ella. `/auth/confirm` ahora confirma, cierra cualquier sesión y lleva al inicio de sesión. La recuperación de contraseña sigue abriendo sesión (hace falta para cambiarla): residual declarado en la sección 8 de la especificación.
+- **Cambiar la contraseña cierra las demás sesiones** (R-04).
+- **`service_role` ya no escribe en las tablas de `public`** (decisión 3, R-13): la imagen de Supabase se lo concedía por defecto y solo estaba retirado en `bookings` y `customers`; lo comprueba una prueba de catálogo (`20_security_review`).
+- El idioma que llega como argumento de una Server Action se valida (`asLocale`) antes de usarlo en redirecciones, enlaces y plantillas (R-08).

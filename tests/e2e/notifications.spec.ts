@@ -145,7 +145,7 @@ test('REQ-005/017/020: reservar envía el email con un enlace que abre la reserv
   expect(statuses).toEqual([{ channel: 'email', status: 'sent' }, { channel: 'sms', status: 'sent' }]);
 });
 
-test('REQ-016/020: cuando el cliente cancela con su enlace recibe el email y el SMS de cancelación', async ({ browser }) => {
+test('REQ-016/020: cuando el cliente cancela con su enlace recibe el email de cancelación y no un SMS (R-01 de T-10)', async ({ browser }) => {
   const s = await salon();
   const email = uniqueEmail('cancela');
   const customerId = await customerWith(s.company.id, { email, phone: newPhone(), consent: true });
@@ -158,11 +158,12 @@ test('REQ-016/020: cuando el cliente cancela con su enlace recibe el email y el 
 
   const mail = await waitForMail(email, 'Reservierung storniert');
   expect(mail.html).not.toContain('/booking/'); // nada que cambiar: sin enlace
-  const sms = await waitFor(async () => {
-    const rows = await smsOf(id, 'cancellation');
-    return rows.length > 0 ? rows : undefined;
-  }, 'el SMS de cancelación');
-  expect(sms[0]?.body).toContain('storniert');
+  // Quien cancela ya lo ve en pantalla: no se le manda un SMS (reservar con el teléfono de un tercero y cancelar en bucle
+  // enviaría SMS sin tope; las cancelaciones están exentas del límite). Se espera a que el despachador procese la cola.
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+  expect(await smsOf(id, 'cancellation')).toHaveLength(0);
+  const queued = await sql<{ n: number }[]>`select count(*)::int as n from public.notification_outbox where booking_id = ${id} and kind = 'cancellation' and channel = 'sms'`;
+  expect(queued[0]?.n).toBe(0);
   // La confirmación pendiente de esa reserva ya no tiene sentido y no se envía.
   const confirmation = await sql<{ status: string; last_error: string | null }[]>`select status, last_error from public.notification_outbox where booking_id = ${id} and kind = 'confirmation' order by channel`;
   expect(confirmation.every((r) => r.status === 'skipped' && r.last_error === 'obsolete')).toBe(true);

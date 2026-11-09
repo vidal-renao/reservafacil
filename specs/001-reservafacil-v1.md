@@ -267,6 +267,11 @@ No bloquea la construcción local, pero sí el despliegue:
 - Confirmar los plazos de retención (24 meses para fichas de cliente, 90 días para avisos cerrados; ADR-0008) y la interpretación de REQ-029 (el owner y el propio cliente con cuenta). Revisión legal de ambos. Las copias de seguridad del proveedor no están cubiertas por la anonimización: Unknown hasta elegir proveedor.
 - Decidir si la retención debe tener en cuenta la actividad de la cuenta (hoy una cuenta sin reservas en 24 meses se desliga de su ficha) y si la exportación pasa de GET a POST.
 - Decidir si cancelar y reasignar piden confirmación (hoy son un clic) y comprobar con datos reales el recorte a 500 reservas del calendario.
+- Seguridad (revisión independiente de T-10): añadir `Strict-Transport-Security` y una CSP completa con nonces cuando se elija el despliegue (R-11); activar `secure_password_change` de Auth o pedir la contraseña actual para cambiarla fuera de un enlace de recuperación (R-04); repetir la comprobación de que Next valida el origen de las Server Actions detrás del proxy elegido y fijar `serverActions.allowedOrigins` si hace falta (R-14).
+- **Bloquea el email real:** no hay tope de emails por destinatario y día (R-03): reservar y cancelar con el email de un tercero envía correos a ese tercero al ritmo del límite por IP. Añadir el tope (con HMAC) antes de configurar un proveedor de email real.
+- **Recuperación de contraseña:** abrir el enlace de recuperación de otra persona deja la sesión de esa cuenta en el navegador (login CSRF; la confirmación de cuenta ya no abre sesión). La pantalla muestra la cuenta que se va a cambiar; ligar el enlace al navegador que lo pidió (cookie de un solo uso o PKCE) queda propuesto y haría que el enlace no sirva desde otro dispositivo (R-02).
+- Rendimiento: repetir Lighthouse móvil en una máquina sin carga y en el entorno elegido; en el entorno de desarrollo las medianas de Performance variaron entre 0,90 y 0,96 (NFR-003).
+- Instalar la PWA en un Android y un iPhone reales y comprobar el comportamiento sin conexión (REQ-023).
 
 ## 9. Fase posterior
 

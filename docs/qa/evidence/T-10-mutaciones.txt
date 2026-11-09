@@ -1,0 +1,13 @@
+M1	detectada	cancel_as_staff: cualquier miembro cancela cualquier reserva de la empresa (employee ajeno)
+M2	detectada	cancel_as_staff: cualquiera cancela (sin comprobar pertenencia)
+M3	detectada	book_internal: un employee reserva para otro empleado
+M4	detectada	book_internal: sin comprobar permisos
+M5	detectada	employee_serves_customer: el empleado ve a todos los clientes
+M6	detectada	cancelar con 12 h: el cliente cancela dentro de las 12 h
+M7	detectada	enqueue_notifications: SMS de cancelación aunque cancele el cliente (R-01)
+P1	detectada	bookings_select: el employee ve todas las reservas de la empresa
+P2	detectada	services_insert: un employee crea servicios
+P3	detectada	weekly_schedules_insert: un employee crea horarios de otro
+P4	detectada	customers_select: cualquiera ve a los clientes de la empresa
+
+11 de 11 detectadas

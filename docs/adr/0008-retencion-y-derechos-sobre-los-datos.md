@@ -46,3 +46,10 @@ REQ-029 pide poder exportar y eliminar los datos personales de un cliente de una
 - La retención automática cuenta la «última reserva» de **cada ficha**; una persona con fichas nuevas conserva las nuevas y pierde las antiguas.
 - **Copias de seguridad:** no se cubren. **Unknown** hasta elegir el proveedor y su política.
 - No hay registro de «derecho ejercido» visible para el cliente más allá de la auditoría del salón.
+
+## Declarado tras la revisión de seguridad de T-10
+
+- **R-05:** quien reserva como invitado con el email de otra persona puede, mientras la reserva esté confirmada y futura, impedir que esa persona anonimice sus datos (`has_future_bookings`); la persona puede cancelarlas desde su cuenta.
+- **R-06:** la exportación propia incluye las fichas de invitado creadas por otra persona con el email verificado del usuario (con su teléfono y SMS). Aceptado: es lo que la empresa guarda bajo ese email; propuesto limitarlo a los datos de la reserva.
+- **R-07:** retirar el consentimiento de SMS desde un enlace afecta a todas las fichas de la empresa con ese teléfono; solo retira (el sentido seguro).
+- **R-10:** `private.rate_limit_hits` guarda SHA-256 sin sal de la IP y del teléfono (2 días); propuesto HMAC con un secreto del servidor.
