@@ -47,7 +47,7 @@ select cron.schedule(
 );
 ```
 
-3. Crear la primera empresa: la alta es por invitación (REQ-001). `scripts/create-company-invitation.mjs` se niega a ejecutarse contra una base que no sea local, así que en producción la invitación se inserta por SQL con el mismo formato: se genera un token de 256 bits en local, en la base solo se guarda su SHA-256 (`private.company_invitations`) y el enlace `APP_URL/<idioma>/onboarding/<token>` se entrega una sola vez al dueño del salón (caduca a los 7 días y es de un solo uso).
+3. Crear la primera empresa: la alta es por invitación (REQ-001). `scripts/create-company-invitation.mjs` se niega a ejecutarse contra una base que no sea local; para producción tiene el modo `--print-sql`, que no se conecta a ninguna base: `node scripts/create-company-invitation.mjs --print-sql --app-url https://TU-DOMINIO`. Genera un token de 256 bits, imprime el `insert` con solo su SHA-256 para ejecutarlo en el SQL de Supabase (`private.company_invitations`) y el enlace de alta, que se muestra una sola vez y se entrega al dueño del salón (caduca a los 7 días y es de un solo uso).
 
 ## 4. Auth (panel de Supabase, Authentication)
 

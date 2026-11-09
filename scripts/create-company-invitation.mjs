@@ -21,6 +21,24 @@ function option(name) {
   return index === -1 ? undefined : process.argv[index + 1];
 }
 
+// Modo producción: no se conecta a ninguna base de datos. Genera el token, imprime el SQL (solo con el hash SHA-256) para ejecutarlo
+// en el proyecto de Supabase y el enlace de alta, que se muestra una sola vez.
+//   node scripts/create-company-invitation.mjs --print-sql --app-url https://tu-dominio [--days 7]
+if (process.argv.includes('--print-sql')) {
+  const appUrlArg = option('--app-url');
+  if (!appUrlArg || !/^https:\/\/[^/\s]+$/.test(appUrlArg)) fail('--app-url debe ser una dirección https sin barra final');
+  const daysText = option('--days') ?? '7';
+  if (!/^\d+$/.test(daysText) || Number(daysText) < 1 || Number(daysText) > 30) fail('--days debe ser un entero entre 1 y 30');
+  const printedToken = randomBytes(32).toString('base64url');
+  const printedHash = createHash('sha256').update(printedToken, 'utf8').digest('hex');
+  console.log('-- Ejecutar en el SQL del proyecto de producción (solo guarda el hash del token):');
+  console.log(`insert into private.company_invitations (token_hash, expires_at) values (decode('${printedHash}', 'hex'), now() + interval '${daysText} days');`);
+  console.log(`
+Enlace de alta (se muestra una sola vez; entrégalo al dueño del salón):
+${appUrlArg}/de/onboarding/${printedToken}`);
+  process.exit(0);
+}
+
 try {
   process.loadEnvFile('.env.local');
 } catch (error) {
