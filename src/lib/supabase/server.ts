@@ -3,6 +3,7 @@ import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 import { getEnv } from '../env';
 import { sessionCookieOptions } from './cookies';
+import { dbSchema } from './schema';
 
 /**
  * Cliente de Supabase con la sesión del usuario (cookies). Usa la clave anónima, así que todo pasa por RLS.
@@ -12,6 +13,7 @@ export async function createSupabaseServerClient() {
   const env = getEnv();
   const store = await cookies();
   return createServerClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+    db: { schema: dbSchema() },
     cookies: {
       getAll: () => store.getAll(),
       setAll: (list) => {
