@@ -60,6 +60,8 @@ export const profileSchema = z.object({
     }),
 });
 
+export const selfEmployeeSchema = z.object({ displayName: z.string().trim().min(1).max(80) });
+
 const time = z
   .string()
   .trim()

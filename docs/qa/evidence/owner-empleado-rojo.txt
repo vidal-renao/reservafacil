@@ -1,0 +1,11 @@
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 66 passed (70)
+   Start at  18:39:22
+   Duration  1.53s (import 72%, transform 18%, tests 8%, worker 2%)
+
+[WebServer] Failed to type check.
+[WebServer] 
+
+Error: Process from config.webServer was not able to start. Exit code: 1
+
