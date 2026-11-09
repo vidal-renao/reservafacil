@@ -55,3 +55,4 @@
 - Reglas de cancelación distintas para clientes habituales y nuevos.
 
 Ver `docs/adr/` y `specs/001-reservafacil-v1.md`.
+- **Planificada (SPEC-002, iniciada el 2026-11-09):** `docs/plan/002-whatsapp-plan.md` en la rama `plan/002-whatsapp`, **pendiente de tu aprobación (puerta 2)**: T-11 enlace `wa.me`, T-12 núcleo del chat, T-13 gestión, T-14 verificación, todo con proveedor simulado y sin coste; F3 (proveedor real) fuera. F0: las tarifas oficiales de Meta cambian D-W2 (mensajes de servicio: 1.000 gratis al mes desde el 1-oct-2026; plantillas de utilidad de pago); importe para Suiza Unknown.
