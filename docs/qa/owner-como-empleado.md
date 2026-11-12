@@ -24,11 +24,9 @@ Sin mutaciones: la fuerza de las E2E no está demostrada con ellas.
 
 ## Evidencia
 
-`evidence/owner-empleado-verify.txt`, sobre el commit `e6bf435`:
+`evidence/owner-empleado-verify-v4.txt`: **una sola pasada limpia** de `scripts/verify.ps1` sobre el código de `e6bf435` (los commits posteriores solo añaden documentación), con la base local recién reiniciada y la máquina sin otras tareas. Las diez etapas en PASS: 281 unitarias, 39 de integración, 976 pgTAP, 155 E2E (5 de esta función) y secretos del build.
 
-- Primer intento: Node cayó con `3221226505` (entorno de Windows) en integración y E2E, y dejó una empresa de prueba `nt-*` en la base local.
-- Segundo intento: 281 unitarias, 39 de integración, 155 E2E y secretos en verde. pgTAP falló en 3 aserciones de 976 que cuentan filas globales, por esa empresa sobrante.
-- Se reinició solo la base local y pgTAP repetido: 976 en verde. **No es una única pasada limpia de todas las etapas.**
+Historial honesto de los intentos anteriores (`owner-empleado-verify*.txt`): caída de Node en Windows (`3221226505`); una pasada con pgTAP afectado por restos de esa caída; un E2E de invitaciones que falló una vez por tiempo de espera y pasó 8 de 8 repetido; y un servidor de pruebas caído a mitad mientras corrían otras compilaciones. Ninguna fue un fallo de la función.
 
 ## Pendiente
 
