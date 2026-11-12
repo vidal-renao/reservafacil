@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
-import { deactivateEmployeeAction, inviteStaffAction } from '@/app/[locale]/actions';
+import { addSelfAsEmployeeAction, deactivateEmployeeAction, inviteStaffAction } from '@/app/[locale]/actions';
 import { Link, redirect } from '@/i18n/navigation';
 import { getCurrentUser } from '@/lib/auth';
 import { first, formatDateTime, pageLocale, type SearchParams } from '@/lib/page';
@@ -68,6 +68,8 @@ export default async function DashboardPage({ params, searchParams }: { params: 
   const invite = first(query.invite);
   const deactivated = first(query.deactivated);
   const deactivate = first(query.deactivate);
+  const self = first(query.self);
+  const canAddSelf = isOwner && !employees.some((employee) => employee.user_id === user.id);
 
   return (
     <>
@@ -95,6 +97,17 @@ export default async function DashboardPage({ params, searchParams }: { params: 
         </p>
       ) : null}
 
+      {self === 'added' ? (
+        <p role="status" className="notice ok">
+          {t('selfAdded')}
+        </p>
+      ) : null}
+      {self === 'error' ? (
+        <p role="alert" className="notice error">
+          {t('selfError')}
+        </p>
+      ) : null}
+
       <h2>{t('team')}</h2>
       <ul className="plain">
         {employees.map((employee) => (
@@ -115,6 +128,17 @@ export default async function DashboardPage({ params, searchParams }: { params: 
           </li>
         ))}
       </ul>
+
+      {canAddSelf ? (
+        <form action={addSelfAsEmployeeAction.bind(null, locale, membership.company_id)}>
+          <label>
+            {t('selfName')}
+            <input name="displayName" required maxLength={80} autoComplete="name" />
+          </label>
+          <span className="hint">{t('selfHint')}</span>
+          <button type="submit">{t('selfSubmit')}</button>
+        </form>
+      ) : null}
 
       {isOwner ? (
         <>

@@ -20,6 +20,7 @@ import {
   resetPasswordSchema,
   signupSchema,
 } from '@/lib/schemas';
+import { selfEmployeeSchema } from '@/lib/panel-schemas';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 const field = (form: FormData, name: string): string => {
@@ -174,6 +175,21 @@ export async function inviteStaffAction(locale: Locale, companyId: string, form:
     return back('error');
   }
   return back('sent');
+}
+
+export async function addSelfAsEmployeeAction(locale: Locale, companyId: string, form: FormData): Promise<void> {
+  const go = goer(locale);
+  const user = await getCurrentUser();
+  if (!user) return go('/login');
+  const parsed = selfEmployeeSchema.safeParse({ displayName: field(form, 'displayName') });
+  if (!parsed.success || !z.uuid().safeParse(companyId).success) return go('/dashboard', { self: 'error' });
+  // La cuenta sale de la sesión, no del formulario; RLS (employees_insert) exige que sea owner de esa empresa.
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.from('employees').insert({ company_id: companyId, user_id: user.id, display_name: parsed.data.displayName });
+  // 23505: ya tiene ficha (doble envío). No se duplica ni se cambia: la pantalla ya muestra la que existe.
+  if (error?.code === '23505') return go('/dashboard');
+  if (error) return go('/dashboard', { self: 'error' });
+  return go('/dashboard', { self: 'added' });
 }
 
 export async function deactivateEmployeeAction(locale: Locale, employeeId: string): Promise<void> {
