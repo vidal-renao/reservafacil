@@ -8,6 +8,7 @@ import {
   profileSchema,
   reassignSchema,
   scheduleSchema,
+  selfEmployeeSchema,
   serviceSchema,
 } from '../../src/lib/panel-schemas';
 
@@ -103,6 +104,16 @@ describe('horario semanal (REQ-008)', () => {
     { employeeId: 'no-uuid' },
   ])('rechaza %j', (patch) => {
     expect(scheduleSchema.safeParse({ ...ok, ...patch }).success).toBe(false);
+  });
+});
+
+describe('ficha de empleado del owner', () => {
+  it('recorta el nombre', () => {
+    expect(selfEmployeeSchema.parse({ displayName: '  Vidal ' })).toEqual({ displayName: 'Vidal' });
+  });
+
+  it.each(['', '   ', 'x'.repeat(81)])('rechaza %j', (displayName) => {
+    expect(selfEmployeeSchema.safeParse({ displayName }).success).toBe(false);
   });
 });
 
