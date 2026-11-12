@@ -38,7 +38,7 @@ export default async function AccountPage({ params, searchParams }: { params: Pr
         </p>
       ) : null}
       <p>
-        <Link href="/account/data">{t('myData')}</Link>
+        <Link href="/account/data" className="button secondary">{t('myData')}</Link>
       </p>
       <h2>{t('bookings')}</h2>
       {bookings.length === 0 ? (

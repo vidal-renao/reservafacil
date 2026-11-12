@@ -1,1 +1,35 @@
-/* T-17: auth (se rellena en su pieza) */
+/* T-17 pieza D: acceso (login, registro, contraseña, invitaciones, onboarding) y «Mi cuenta» */
+.auth-page {
+  max-width: 28rem;
+  margin: var(--space-6) auto;
+  min-width: 0;
+}
+.auth-page form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  padding: var(--space-6);
+  margin: var(--space-4) 0;
+  max-width: none;
+}
+.auth-page form button {
+  justify-content: center;
+  width: 100%;
+}
+.auth-page > p,
+.auth-page > div > p {
+  margin: var(--space-3) 0;
+}
+.auth-page p a {
+  display: inline-block;
+  padding: var(--space-2) 0;
+}
+.account-page a.button {
+  text-decoration: none;
+}
+.account-page ul.plain li a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
