@@ -63,7 +63,7 @@ export async function SlotPicker(props: SlotPickerProps) {
   return (
     <>
       {staff.length > 1 || allowAny ? (
-        <nav aria-label={t('staff')} className="subnav">
+        <nav aria-label={t('staff')} className="tabs">
           {allowAny ? (
             <Link href={href({ employee: 'any', day: undefined })} aria-current={state.employee === 'any' ? 'true' : undefined}>
               {t('anyStaff')}
@@ -77,7 +77,7 @@ export async function SlotPicker(props: SlotPickerProps) {
         </nav>
       ) : null}
 
-      <nav aria-label={monthLabel} className="subnav month-nav">
+      <nav aria-label={monthLabel} className="pager month-nav">
         {prev >= monthOf(today) ? <Link href={href({ month: prev, day: undefined })}>{t('prevMonth')}</Link> : null}
         <strong>{monthLabel}</strong>
         {next <= monthOf(lastBookable) ? <Link href={href({ month: next, day: undefined })}>{t('nextMonth')}</Link> : null}

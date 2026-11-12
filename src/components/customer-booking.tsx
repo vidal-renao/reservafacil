@@ -104,7 +104,7 @@ export async function CustomerBookingView({ locale, ctx, query }: { locale: Loca
         </p>
       ) : null}
 
-      <dl>
+      <dl className="summary">
         <dt>{t('salon')}</dt>
         <dd>{booking.company.name}</dd>
         <dt>{t('service')}</dt>

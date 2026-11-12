@@ -1,1 +1,45 @@
-/* T-17: public (se rellena en su pieza) */
+/* T-17 pieza C: perfil del salón, reserva y gestión por enlace */
+.public-page {
+  /* T-16 asigna el color del salón en --brand; por defecto es el acento. */
+  --accent: var(--brand);
+  min-width: 0;
+}
+.public-page dl.salon-info,
+.public-page dl.summary,
+.public-page form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  padding: var(--space-4);
+  margin: var(--space-4) 0;
+}
+.public-page dl.salon-info,
+.public-page dl.summary {
+  max-width: 28rem;
+}
+.public-page .service-info {
+  display: grid;
+  gap: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+.public-page ul.plain:not(.slots) li {
+  align-items: center;
+}
+.public-page ul.slots li {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+}
+.public-page .actions {
+  margin: var(--space-4) 0;
+}
+@media (max-width: 480px) {
+  .public-page ul.plain:not(.slots) li {
+    align-items: stretch;
+  }
+  .public-page ul.plain:not(.slots) li > a.button {
+    justify-content: center;
+  }
+}

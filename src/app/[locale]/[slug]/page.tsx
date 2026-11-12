@@ -35,7 +35,7 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
   return (
     <>
       <h1>{company.name}</h1>
-      <dl>
+      <dl className="salon-info">
         {company.address ? (
           <>
             <dt>{t('address')}</dt>
@@ -64,7 +64,7 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
         <ul className="plain">
           {services.map((service) => (
             <li key={service.id}>
-              <span>
+              <span className="service-info">
                 {service.name} · {t('minutes', { count: service.duration_min })}
                 {service.price_chf === null ? '' : ` · CHF ${Number(service.price_chf).toFixed(2)}`}
               </span>
