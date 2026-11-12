@@ -20,7 +20,7 @@ function block(source: string, start: RegExp): string {
 
 function tokens(body: string): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const m of body.matchAll(/--([a-z-]+)\s*:\s*([^;]+);/g)) out[m[1]] = m[2].trim();
+  for (const m of body.matchAll(/--([a-z-]+)\s*:\s*([^;]+);/g)) out[m[1] ?? ''] = (m[2] ?? '').trim();
   return out;
 }
 
@@ -29,15 +29,17 @@ const light = tokens(block(css, /(^|\n):root\s*\{/));
 const dark = tokens(block(darkBlock, /:root\s*\{/));
 
 function lum(hex: string): number {
-  const c = [1, 3, 5].map((i) => {
+  const c: number[] = [1, 3, 5].map((i) => {
     const v = parseInt(hex.slice(i, i + 2), 16) / 255;
     return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  const [r = 0, g = 0, b = 0] = c;
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 function ratio(a: string, b: string): number {
-  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
-  return (x + 0.05) / (y + 0.05);
+  const hi = Math.max(lum(a), lum(b));
+  const lo = Math.min(lum(a), lum(b));
+  return (hi + 0.05) / (lo + 0.05);
 }
 
 const EXPECTED: Record<string, [string, string]> = {
@@ -71,6 +73,7 @@ const PAIRS: Array<[string, string, number]> = [
   ['accent-fg', 'accent-hover', 4.5],
   ['accent', 'accent-soft', 4.5],
   ['danger', 'danger-soft', 4.5],
+  ['danger-fg', 'danger', 4.5],
   ['ok', 'ok-soft', 4.5],
   ['warn', 'warn-soft', 4.5],
   ['border-strong', 'surface', 3],
@@ -91,10 +94,10 @@ describe('tokens de diseño (CA-1)', () => {
       });
       for (const [a, b, min] of PAIRS) {
         it(`--${a} sobre --${b} >= ${min}:1`, () => {
-          const hover = a === 'accent-fg' && b === 'accent-hover';
+          const fg = theme[a];
           const bg = theme[b];
-          expect(bg, `--${b}`).toBeDefined();
-          expect(ratio(theme[a], bg), hover ? 'hover' : '').toBeGreaterThanOrEqual(min);
+          if (!fg || !bg) throw new Error(`falta --${a} o --${b}`);
+          expect(ratio(fg, bg)).toBeGreaterThanOrEqual(min);
         });
       }
     });

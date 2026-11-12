@@ -9,16 +9,20 @@
     <title>ReservaFácil · offline</title>
     <style>
       :root {
-        --bg: #ffffff;
+        --bg: #f5f6f8;
         --fg: #14181f;
+        --border: #d5dae1;
+        --accent-hover: #094a8c;
         --muted: #4a5568;
         --accent: #0b5cad;
         --accent-fg: #ffffff;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #11151b;
+          --bg: #0f1318;
           --fg: #f1f4f8;
+          --border: #2c343f;
+          --accent-hover: #a3cdf8;
           --muted: #b6c0cd;
           --accent: #7ab8f5;
           --accent-fg: #0b1a2b;
@@ -50,16 +54,22 @@
       section + section {
         margin-top: 2rem;
         padding-top: 1.5rem;
-        border-top: 1px solid var(--muted);
+        border-top: 1px solid var(--border);
       }
       button {
         font: inherit;
-        padding: 0.55rem 1rem;
+        font-weight: 600;
+        min-height: 44px;
+        padding: 0.55rem 1.1rem;
         border: 1px solid var(--accent);
-        border-radius: 0.25rem;
+        border-radius: 6px;
         background: var(--accent);
         color: var(--accent-fg);
         cursor: pointer;
+      }
+      button:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
       }
       button:focus-visible {
         outline: 3px solid var(--accent);
