@@ -1,6 +1,6 @@
 # SPEC-003: Buzón de avisos en la app y correo con la imagen del salón
 
-**Estado:** Draft, pendiente de aprobación del propietario (puerta 1). No autoriza construir ni desplegar.
+**Estado:** Approved por delegación (2026-11-12). Las cuatro decisiones de la sección 4 las tomó el coordinador con la recomendación indicada, por la delegación del propietario («hasta no terminar o salvo algo que deba yo tomar una decisión no me preguntes»). Son reversibles. T-16 (subida de archivos) exige revisión independiente antes de desplegar.
 **Fecha:** 2026-11-09
 **Origen:** petición del propietario en chat el 2026-11-09, tras la primera prueba real de reserva: «que haya como un buzón, aunque los mensajes vayan al correo de Gmail, que exista la manera de verlos en la app; además, en el mail quiero el logo de la empresa, un poco personalizado».
 **Autor:** coordinator. Sin revisión independiente.

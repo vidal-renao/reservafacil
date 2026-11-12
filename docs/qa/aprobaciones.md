@@ -61,3 +61,12 @@ Mientras tanto **no se abre T-08**. Si alguna condición falla, T-07 vuelve a es
 - T-07 está en curso y no ha tenido revisión independiente.
 - La CI sigue **Pending** hasta que el repositorio esté en GitHub y pase allí.
 - Siguen **Unknown**: el segfault de PostgreSQL local con funciones sin `EXECUTE`, y que la API pública de Auth distinga cuentas existentes. Ambos hay que comprobarlos en el servicio real antes de la puerta 3.
+
+## Delegación de la ejecución del MVP (2026-11-12)
+
+Palabras del propietario en chat: «Ahora quiero que termines con lo que falta pero además quiero que hagas esto: ahora quiero que me des un plan para que este proyecto seas tú el orquestador y crees tus subagentes, ya sabes el objetivo del proyecto, no quiero estar siempre pendiente, organízalo y hasta no terminar o salvo algo que deba yo tomar una decisión no me preguntes, audita tus resultados y haz un MVP óptimo, los embeddings no los hacemos por API sino por base de datos Supabase».
+
+- El coordinador decide las puertas 1 a 3, el merge a `main` y los despliegues según `docs/plan/003-orquestacion-mvp.md`.
+- Siguen siendo del propietario las decisiones de la sección 3 de ese plan (dinero, ajustes del Supabase compartido, datos de producción destructivos, textos legales, dominio, alcance, seguridad sin arreglo y parada por 3 fallos).
+- SPEC-003 queda aprobada por delegación con las recomendaciones de su sección 4.
+- Embeddings: ADR-0009.

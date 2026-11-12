@@ -95,3 +95,11 @@ Lo que en local está en `supabase/config.toml` hay que repetirlo en el proyecto
 - Tope de emails por destinatario (R-03): hay límite por IP, pero no por destinatario; un tercero puede recibir correos de reservas hechas con su email.
 - CSP completa y HSTS (sección 8 de la especificación).
 - Copias de seguridad y recuperación: dependen del plan de Supabase.
+
+## 8. Incidente: `APP_URL` apuntaba a una web ajena (2026-11-12)
+
+- **Qué pasó:** `APP_URL` de producción era `https://reservafacil.vercel.app`, una aplicación de otra persona («Reserva fácil»), no el alias real `https://reservafacil-sigma.vercel.app`. Todos los enlaces construidos con `APP_URL` llevaban allí: gestionar la reserva (con el token en la dirección), confirmar cuenta, recuperar contraseña e invitaciones.
+- **Cómo se vio:** el propietario no pudo modificar ni cancelar desde el correo, y la base de datos no registraba nada.
+- **Arreglo:** `APP_URL=https://reservafacil-sigma.vercel.app` en Vercel (Production) y nuevo despliegue. **Verified:** `GET /auth/confirm` redirige a `https://reservafacil-sigma.vercel.app/de/login?linkError=1`.
+- **Alcance:** solo reservas de prueba del propietario. El token de la reserva del 16/11 pudo llegar al servidor ajeno; esa reserva de prueba debe cancelarse desde el panel.
+- **Prevención:** comprobar tras cada cambio de variables que `/auth/confirm` redirige al alias correcto (añadido a las comprobaciones posteriores al despliegue).

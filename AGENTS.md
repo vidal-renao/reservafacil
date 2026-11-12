@@ -38,6 +38,8 @@ Los roles son contratos de trabajo, no agentes en ejecución. Si un rol no exist
 - Ciclo TDD: prueba, fallo esperado, implementación, `verify`, refactor.
 - Si una prueba falla 3 veces por la misma causa, detén la tarea e informa.
 - Sin merge a `main` ni despliegue sin autorización.
+- `verify.ps1`, E2E, pgTAP, `db reset`, migraciones de producción y despliegues: solo el coordinador, de uno en uno (comparten base de datos y puertos).
+- Embeddings: solo dentro de Supabase, sin API externa (ADR-0009).
 - Informa con Verified, Implemented, Proposed, Pending y Unknown.
 
 ## Definition of done
