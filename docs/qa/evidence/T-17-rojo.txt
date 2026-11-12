@@ -1,0 +1,174 @@
+
+> reservafacil@0.0.0 test:unit
+> vitest run --project unit design-tokens
+
+
+ RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/rf-t17
+
+ ❯ |unit| tests/unit/design-tokens.test.ts (30 tests | 22 failed) 73ms
+   ❯ tokens de diseño (CA-1) (30)
+     ❯ claro (15)
+       × define todos los tokens con el valor del plan 29ms
+       × --fg sobre --surface >= 4.5:1 4ms
+       × --muted sobre --surface >= 4.5:1 1ms
+       × --accent sobre --surface >= 4.5:1 1ms
+       × --accent-fg sobre --accent-hover >= 4.5:1 1ms
+       × --accent sobre --accent-soft >= 4.5:1 1ms
+       × --danger sobre --danger-soft >= 4.5:1 1ms
+       × --ok sobre --ok-soft >= 4.5:1 1ms
+       × --warn sobre --warn-soft >= 4.5:1 1ms
+       × --border-strong sobre --surface >= 3:1 1ms
+       × --border-strong sobre --bg >= 3:1 2ms
+     ❯ oscuro (15)
+       × define todos los tokens con el valor del plan 2ms
+       × --fg sobre --surface >= 4.5:1 1ms
+       × --muted sobre --surface >= 4.5:1 1ms
+       × --accent sobre --surface >= 4.5:1 1ms
+       × --accent-fg sobre --accent-hover >= 4.5:1 0ms
+       × --accent sobre --accent-soft >= 4.5:1 0ms
+       × --danger sobre --danger-soft >= 4.5:1 0ms
+       × --ok sobre --ok-soft >= 4.5:1 1ms
+       × --warn sobre --warn-soft >= 4.5:1 1ms
+       × --border-strong sobre --surface >= 3:1 1ms
+       × --border-strong sobre --bg >= 3:1 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > claro > define todos los tokens con el valor del plan
+AssertionError: --bg: expected '#ffffff' to be '#f5f6f8' // Object.is equality
+
+Expected: "#f5f6f8"
+Received: "#ffffff"
+
+ ❯ tests/unit/design-tokens.test.ts:88:46
+     86|       it('define todos los tokens con el valor del plan', () => {
+     87|         for (const [token, values] of Object.entries(EXPECTED)) {
+     88|           expect(theme[token], `--${token}`).toBe(values[mode]);
+       |                                              ^
+     89|         }
+     90|         expect(light.brand).toBe('var(--accent)');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > claro > --fg sobre --surface >= 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > claro > --muted sobre --surface >= 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > claro > --accent sobre --surface >= 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > claro > --border-strong sobre --surface >= 3:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > oscuro > --fg sobre --surface >= 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > oscuro > --muted sobre --surface >= 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > oscuro > --accent sobre --surface >= 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > oscuro > --border-strong sobre --surface >= 3:1
+AssertionError: --surface: expected undefined to be defined
+ ❯ tests/unit/design-tokens.test.ts:96:32
+     94|           const hover = a === 'accent-fg' && b === 'accent-hover';
+     95|           const bg = theme[b];
+     96|           expect(bg, `--${b}`).toBeDefined();
+       |                                ^
+     97|           expect(ratio(theme[a], bg), hover ? 'hover' : '').toBeGreate…
+     98|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > claro > --accent-fg sobre --accent-hover >= 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > oscuro > --accent-fg sobre --accent-hover >= 4.5:1
+AssertionError: --accent-hover: expected undefined to be defined
+ ❯ tests/unit/design-tokens.test.ts:96:32
+     94|           const hover = a === 'accent-fg' && b === 'accent-hover';
+     95|           const bg = theme[b];
+     96|           expect(bg, `--${b}`).toBeDefined();
+       |                                ^
+     97|           expect(ratio(theme[a], bg), hover ? 'hover' : '').toBeGreate…
+     98|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > claro > --accent sobre --accent-soft >= 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > oscuro > --accent sobre --accent-soft >= 4.5:1
+AssertionError: --accent-soft: expected undefined to be defined
+ ❯ tests/unit/design-tokens.test.ts:96:32
+     94|           const hover = a === 'accent-fg' && b === 'accent-hover';
+     95|           const bg = theme[b];
+     96|           expect(bg, `--${b}`).toBeDefined();
+       |                                ^
+     97|           expect(ratio(theme[a], bg), hover ? 'hover' : '').toBeGreate…
+     98|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > claro > --danger sobre --danger-soft >= 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > oscuro > --danger sobre --danger-soft >= 4.5:1
+AssertionError: --danger-soft: expected undefined to be defined
+ ❯ tests/unit/design-tokens.test.ts:96:32
+     94|           const hover = a === 'accent-fg' && b === 'accent-hover';
+     95|           const bg = theme[b];
+     96|           expect(bg, `--${b}`).toBeDefined();
+       |                                ^
+     97|           expect(ratio(theme[a], bg), hover ? 'hover' : '').toBeGreate…
+     98|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > claro > --ok sobre --ok-soft >= 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > oscuro > --ok sobre --ok-soft >= 4.5:1
+AssertionError: --ok-soft: expected undefined to be defined
+ ❯ tests/unit/design-tokens.test.ts:96:32
+     94|           const hover = a === 'accent-fg' && b === 'accent-hover';
+     95|           const bg = theme[b];
+     96|           expect(bg, `--${b}`).toBeDefined();
+       |                                ^
+     97|           expect(ratio(theme[a], bg), hover ? 'hover' : '').toBeGreate…
+     98|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > claro > --warn sobre --warn-soft >= 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > oscuro > --warn sobre --warn-soft >= 4.5:1
+AssertionError: --warn-soft: expected undefined to be defined
+ ❯ tests/unit/design-tokens.test.ts:96:32
+     94|           const hover = a === 'accent-fg' && b === 'accent-hover';
+     95|           const bg = theme[b];
+     96|           expect(bg, `--${b}`).toBeDefined();
+       |                                ^
+     97|           expect(ratio(theme[a], bg), hover ? 'hover' : '').toBeGreate…
+     98|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > claro > --border-strong sobre --bg >= 3:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > oscuro > --border-strong sobre --bg >= 3:1
+TypeError: Cannot read properties of undefined (reading 'slice')
+ ❯ tests/unit/design-tokens.test.ts:33:28
+     31| function lum(hex: string): number {
+     32|   const c = [1, 3, 5].map((i) => {
+     33|     const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+       |                            ^
+     34|     return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+     35|   });
+ ❯ lum tests/unit/design-tokens.test.ts:32:23
+ ❯ ratio tests/unit/design-tokens.test.ts:39:19
+ ❯ tests/unit/design-tokens.test.ts:97:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > tokens de diseño (CA-1) > oscuro > define todos los tokens con el valor del plan
+AssertionError: --bg: expected '#11151b' to be '#0f1318' // Object.is equality
+
+Expected: "#0f1318"
+Received: "#11151b"
+
+ ❯ tests/unit/design-tokens.test.ts:88:46
+     86|       it('define todos los tokens con el valor del plan', () => {
+     87|         for (const [token, values] of Object.entries(EXPECTED)) {
+     88|           expect(theme[token], `--${token}`).toBe(values[mode]);
+       |                                              ^
+     89|         }
+     90|         expect(light.brand).toBe('var(--accent)');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  22 failed | 8 passed (30)
+   Start at  15:45:21
+   Duration  2.78s (transform 44%, tests 25%, import 22%, worker 8%, environment 1%)
+
