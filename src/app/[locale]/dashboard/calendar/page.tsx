@@ -241,8 +241,10 @@ export default async function CalendarPage({ params, searchParams }: { params: P
           <p role="alert" className="notice error">
             {t('calendar.confirmCancel', { name: customers.get(confirmCancel.customer_id)?.name ?? t('calendar.customer'), when: `${clock(confirmCancel.range.start)}–${clock(confirmCancel.range.end)}` })}
           </p>
-          <SubmitButton>{t('calendar.confirmYes')}</SubmitButton>
-          <Link href={link({})}>{t('calendar.confirmNo')}</Link>
+          <div className="actions">
+            <SubmitButton variant="danger">{t('calendar.confirmYes')}</SubmitButton>
+            <Link href={link({})}>{t('calendar.confirmNo')}</Link>
+          </div>
         </form>
       ) : null}
       {confirmReassign && reassignTarget ? (
@@ -257,12 +259,14 @@ export default async function CalendarPage({ params, searchParams }: { params: P
               employee: reassignTarget.display_name,
             })}
           </p>
-          <SubmitButton>{t('calendar.confirmReassignYes')}</SubmitButton>
-          <Link href={link({})}>{t('calendar.confirmNo')}</Link>
+          <div className="actions">
+            <SubmitButton>{t('calendar.confirmReassignYes')}</SubmitButton>
+            <Link href={link({})}>{t('calendar.confirmNo')}</Link>
+          </div>
         </form>
       ) : null}
 
-      <nav aria-label={t('calendar.views')} className="subnav">
+      <nav aria-label={t('calendar.views')} className="tabs">
         {VIEWS.map((v) => (
           <Link key={v} href={{ pathname: '/dashboard/calendar', query: { view: v, date, ...(scope && m.isOwner ? { employee: scope } : {}) } }} aria-current={v === view ? 'page' : undefined}>
             {t(`calendar.${v}`)}
@@ -271,7 +275,7 @@ export default async function CalendarPage({ params, searchParams }: { params: P
         <Link href="/dashboard/calendar/new">{t('calendar.newBooking')}</Link>
       </nav>
 
-      <form method="get" action={`/${locale}/dashboard/calendar`}>
+      <form method="get" action={`/${locale}/dashboard/calendar`} className="toolbar">
         <input type="hidden" name="view" value={view} />
         {m.isOwner ? (
           <label>
@@ -298,7 +302,7 @@ export default async function CalendarPage({ params, searchParams }: { params: P
       </form>
 
       {view !== 'upcoming' ? (
-        <p className="subnav">
+        <p className="pager">
           <Link href={link({ date: addDays(date, -step) })}>{t('calendar.prev')}</Link>
           <Link href={link({ date: todayLocal() })}>{t('calendar.today')}</Link>
           <Link href={link({ date: addDays(date, step) })}>{t('calendar.next')}</Link>

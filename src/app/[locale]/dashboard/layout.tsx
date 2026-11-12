@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { Link } from '@/i18n/navigation';
+import { DashboardNav, type DashboardNavEntry } from '@/components/dashboard-nav';
 import { getCurrentUser } from '@/lib/auth';
 import { pageLocale } from '@/lib/page';
 
@@ -10,19 +10,19 @@ export default async function DashboardLayout({ children, params }: { children: 
   const locale = await pageLocale(params);
   const t = await getTranslations({ locale, namespace: 'panel.nav' });
   const user = await getCurrentUser();
+  // Una entrada por línea: para añadir una sección (p. ej. «Avisos», con `badge`) basta con una línea más.
+  const entries: DashboardNavEntry[] = [
+    { href: '/dashboard/calendar', label: t('calendar') },
+    { href: '/dashboard/schedule', label: t('schedule') },
+    { href: '/dashboard/services', label: t('services') },
+    { href: '/dashboard/customers', label: t('customers') },
+    { href: '/dashboard/profile', label: t('profile') },
+    { href: '/dashboard', label: t('team') },
+  ];
   return (
-    <>
-      {user ? (
-        <nav aria-label={t('label')} className="subnav">
-          <Link href="/dashboard/calendar">{t('calendar')}</Link>
-          <Link href="/dashboard/schedule">{t('schedule')}</Link>
-          <Link href="/dashboard/services">{t('services')}</Link>
-          <Link href="/dashboard/customers">{t('customers')}</Link>
-          <Link href="/dashboard/profile">{t('profile')}</Link>
-          <Link href="/dashboard">{t('team')}</Link>
-        </nav>
-      ) : null}
-      {children}
-    </>
+    <div className="panel-shell">
+      {user ? <DashboardNav label={t('label')} entries={entries} /> : null}
+      <div className="panel-content">{children}</div>
+    </div>
   );
 }
