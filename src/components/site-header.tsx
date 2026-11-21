@@ -10,7 +10,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
   const user = await getCurrentUser();
   return (
     <header className="site-header">
-      <Link href="/">{t('appName')}</Link>
+      <Link href="/" className="brand">{t('appName')}</Link>
       <nav aria-label={t('appName')}>
         {user ? (
           <>

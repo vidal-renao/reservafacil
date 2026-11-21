@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   icons: { apple: '/icons/icon-192.png' },
 };
 
-export const viewport: Viewport = { themeColor: '#0b5cad' };
+export const viewport: Viewport = { themeColor: '#0f5c5c' };
 
 export function generateStaticParams(): { locale: string }[] {
   return LOCALES.map((locale) => ({ locale }));

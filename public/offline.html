@@ -4,24 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#0b5cad" />
+    <meta name="theme-color" content="#0f5c5c" />
     <meta name="robots" content="noindex" />
     <title>ReservaFácil · offline</title>
     <style>
       :root {
-        --bg: #ffffff;
-        --fg: #14181f;
-        --muted: #4a5568;
-        --accent: #0b5cad;
+        --bg: #f4f6f5;
+        --fg: #1c2224;
+        --muted: #4d5a5e;
+        --accent: #0f5c5c;
         --accent-fg: #ffffff;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #11151b;
-          --fg: #f1f4f8;
-          --muted: #b6c0cd;
-          --accent: #7ab8f5;
-          --accent-fg: #0b1a2b;
+          --bg: #101415;
+          --fg: #eef3f2;
+          --muted: #aab8b6;
+          --accent: #6fc3bf;
+          --accent-fg: #0c1a1a;
         }
       }
       * {
@@ -56,7 +56,8 @@
         font: inherit;
         padding: 0.55rem 1rem;
         border: 1px solid var(--accent);
-        border-radius: 0.25rem;
+        border-radius: 6px;
+        min-height: 44px;
         background: var(--accent);
         color: var(--accent-fg);
         cursor: pointer;
@@ -64,6 +65,10 @@
       button:focus-visible {
         outline: 3px solid var(--accent);
         outline-offset: 2px;
+      }
+      @media (forced-colors: active) {
+        button { border-color: ButtonText; }
+        button:focus-visible { outline-color: Highlight; }
       }
       [hidden] {
         display: none;
