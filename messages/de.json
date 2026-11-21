@@ -41,8 +41,8 @@
   },
   "forgot": {
     "title": "Passwort zurücksetzen",
-    "submit": "Link senden",
-    "sent": "Wenn ein Konto zu dieser E-Mail existiert, haben wir einen Link zum Zurücksetzen geschickt."
+    "submit": "Hilfe beim Administrator anfordern",
+    "requested": "Ihre Anfrage wurde empfangen. Der Administrator erstellt ein temporäres Passwort und übermittelt es privat."
   },
   "reset": {
     "title": "Neues Passwort festlegen",
@@ -56,6 +56,13 @@
   "dashboard": {
     "title": "Salon-Bereich",
     "noCompany": "Ihr Konto gehört zu keinem Salon. Hier sind keine Salondaten sichtbar.",
+    "recoveryTitle": "Temporäres Passwort",
+    "recoveryHint": "Erstellen Sie ein temporäres Passwort und übermitteln Sie es manuell. Es wird nur einmal angezeigt.",
+    "recoveryEmail": "E-Mail des Kontos",
+    "recoverySubmit": "Temporäres Passwort erstellen",
+    "recoveryGenerated": "Temporäres Passwort für {email}: {password}. Kopieren und privat übermitteln.",
+    "recoveryNotFound": "Für diese E-Mail wurde kein Konto gefunden.",
+    "recoveryError": "Das Passwort konnte nicht geändert werden. Bitte versuchen Sie es erneut.",
     "company": "Salon",
     "role": "Rolle",
     "roleOwner": "Inhaber",

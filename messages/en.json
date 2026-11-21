@@ -41,8 +41,8 @@
   },
   "forgot": {
     "title": "Reset password",
-    "submit": "Send link",
-    "sent": "If an account exists for this email, we have sent a link to reset the password."
+    "submit": "Ask the administrator for help",
+    "requested": "Your request was received. The administrator will create a temporary password and send it to you privately."
   },
   "reset": {
     "title": "Set a new password",
@@ -56,6 +56,13 @@
   "dashboard": {
     "title": "Salon area",
     "noCompany": "Your account does not belong to any salon. No salon data is visible here.",
+    "recoveryTitle": "Temporary password",
+    "recoveryHint": "Generate a temporary password and send it manually. It is shown only once.",
+    "recoveryEmail": "Account email",
+    "recoverySubmit": "Generate temporary password",
+    "recoveryGenerated": "Temporary password for {email}: {password}. Copy it and send it privately.",
+    "recoveryNotFound": "No account was found for this email.",
+    "recoveryError": "The password could not be changed. Please try again.",
     "company": "Salon",
     "role": "Role",
     "roleOwner": "Owner",

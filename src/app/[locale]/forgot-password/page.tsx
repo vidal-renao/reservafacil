@@ -11,9 +11,9 @@ export default async function ForgotPasswordPage({ params, searchParams }: { par
   return (
     <>
       <h1>{t('title')}</h1>
-      {first(query.status) === 'sent' ? (
+      {first(query.status) === 'requested' ? (
         <p role="status" className="notice ok">
-          {t('sent')}
+          {t('requested')}
         </p>
       ) : (
         <form action={forgotPasswordAction.bind(null, locale)}>

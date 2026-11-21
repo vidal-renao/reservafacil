@@ -85,15 +85,10 @@ export async function signupAction(locale: Locale, form: FormData): Promise<void
 }
 
 export async function forgotPasswordAction(locale: Locale, form: FormData): Promise<void> {
+  await Promise.resolve();
   const parsed = forgotSchema.safeParse({ email: field(form, 'email'), locale });
-  if (parsed.success) {
-    const supabase = await createSupabaseServerClient();
-    await supabase.auth.resetPasswordForEmail(parsed.data.email, {
-      redirectTo: `${getEnv().APP_URL}/auth/confirm?next=${encodeURIComponent(`/${asLocale(locale)}/reset-password`)}`,
-    });
-  }
-  // Siempre la misma respuesta, exista o no la cuenta.
-  return goer(locale)('/forgot-password', { status: 'sent' });
+  // Desarrollo sin SMTP: el owner genera y entrega la contraseña temporal desde el panel.
+  return goer(locale)('/forgot-password', { status: parsed.success ? 'requested' : 'invalid' });
 }
 
 export async function resetPasswordAction(locale: Locale, form: FormData): Promise<void> {

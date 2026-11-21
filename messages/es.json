@@ -41,8 +41,8 @@
   },
   "forgot": {
     "title": "Restablecer contraseña",
-    "submit": "Enviar enlace",
-    "sent": "Si existe una cuenta con este correo, te hemos enviado un enlace para restablecer la contraseña."
+    "submit": "Solicitar ayuda al administrador",
+    "requested": "Hemos recibido tu solicitud. El administrador generará una contraseña temporal y te la entregará por un canal privado."
   },
   "reset": {
     "title": "Establecer una contraseña nueva",
@@ -73,6 +73,13 @@
     "selfHint": "¿Atiendes tú también en el salón? Así podrás recibir reservas.",
     "selfSubmit": "Añadirme como empleado",
     "selfAdded": "Ya figuras como empleado. Ahora asigna tus servicios y tu horario.",
+    "recoveryTitle": "Contraseña temporal",
+    "recoveryHint": "Genera una contraseña temporal para enviarla manualmente al usuario. Se muestra una sola vez.",
+    "recoveryEmail": "Correo de la cuenta",
+    "recoverySubmit": "Generar contraseña temporal",
+    "recoveryGenerated": "Contraseña temporal para {email}: {password}. Cópiala y entrégala al usuario por un canal privado.",
+    "recoveryNotFound": "No se ha encontrado una cuenta con ese correo.",
+    "recoveryError": "No se ha podido cambiar la contraseña. Inténtalo de nuevo.",
     "selfError": "No se ha podido hacer. Revisa el nombre.",
     "inviteSent": "Invitación enviada.",
     "inviteError": "No se ha podido enviar la invitación. Revisa el correo.",
