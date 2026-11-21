@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "subnav_unchanged": true,
+    "offline_content_unchanged": true,
+    "header_only_class": true,
+    "sw_only_version": true,
+    "protected_files_unchanged": true,
+    "no_generated_content": true,
+    "built_product_matches_workspace": true
+  },
+  "sha256": {
+    "src/app/globals.css": "2e926f21cb8fd43f3e675110a52d24138df43d00008f239cfd974a12c595c80f",
+    "src/styles/panel.css": "f118aad38a82c3705aaeb1288bcfc28e1678ccb81ffcc0e549168fc26d7ce735",
+    "src/styles/public.css": "f118aad38a82c3705aaeb1288bcfc28e1678ccb81ffcc0e549168fc26d7ce735",
+    "src/styles/auth.css": "f118aad38a82c3705aaeb1288bcfc28e1678ccb81ffcc0e549168fc26d7ce735",
+    "src/components/site-header.tsx": "a91d733b42ee2c87192b833ec7b2361efef3439a77a8b5a81170fb28b9b09e2b",
+    "src/app/[locale]/layout.tsx": "28ff7e5417fd200120a78f5cc42b15118eeb61b7c1503958ac0f4331de68a7cc",
+    "src/app/manifest.ts": "a52f0badd805adb0a1cd370856331df58faf49f19eb7162586951e8c154eaa62",
+    "src/app/icons/[name]/route.tsx": "d05787ebcf208427dbd6c68ee50cca679c130bf565909417c67a381574c25936",
+    "public/offline.html": "d0f6be216ae9b3f6c6dce756dae7609cdbcd25ca7881c6d05bf999250a9964ae",
+    "public/sw.js": "72e59d2b2b782df455c534cee1bf0611de76438b7aa7bec3cb60e049af6d1a61",
+    "tests/unit/design-tokens.test.ts": "db92fbc7babfc1e8d0b7e196ae3e386344722688d855ae742e0c03b12ca01414"
+  }
+}

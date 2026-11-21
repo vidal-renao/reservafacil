@@ -1,0 +1,64 @@
+{"target":"C:\\Users\\Admin\\Documents\\VIDAL ECOSYSTEM\\reservafacil\\test-results\\t17a-app","mode":"build","database":"loopback placeholders; no database","realDelivery":false}
+▲ Next.js 16.4.5 (Turbopack)
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles:
+   * C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\test-results\t17a-app\package-lock.json
+
+✓ Running next.config.ts took 785ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.2s
+  Running TypeScript ...
+  Finished TypeScript in 10.1s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/49) ...
+  Generating static pages using 7 workers (12/49)
+  Generating static pages using 7 workers (24/49)
+  Generating static pages using 7 workers (36/49)
+✓ Generating static pages using 7 workers (49/49) in 2.8s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├ ƒ /[locale]
+├ ƒ /[locale]/[slug]
+├ ƒ /[locale]/[slug]/book
+├ ƒ /[locale]/account
+├ ƒ /[locale]/account/[bookingId]
+├ ƒ /[locale]/account/[bookingId]/change
+├ ƒ /[locale]/account/data
+├ ƒ /[locale]/account/data/[companyId]/export
+├ ƒ /[locale]/booking/[token]
+├ ƒ /[locale]/booking/[token]/change
+├ ƒ /[locale]/dashboard
+├ ƒ /[locale]/dashboard/calendar
+├ ƒ /[locale]/dashboard/calendar/new
+├ ƒ /[locale]/dashboard/customers
+├ ƒ /[locale]/dashboard/customers/[id]
+├ ƒ /[locale]/dashboard/customers/[id]/export
+├ ƒ /[locale]/dashboard/profile
+├ ƒ /[locale]/dashboard/schedule
+├ ƒ /[locale]/dashboard/services
+├ ƒ /[locale]/forgot-password
+├ ƒ /[locale]/login
+├ ƒ /[locale]/onboarding/[token]
+├ ƒ /[locale]/reset-password
+├ ƒ /[locale]/signup
+├ ƒ /[locale]/staff-invite/[token]
+├ ƒ /api/jobs/dispatch
+├ ƒ /auth/confirm
+├   /icons/[name]
+│ ├ ● /icons/icon-192.png
+│ ├ ● /icons/icon-512.png
+│ └ ● /icons/icon-maskable-512.png
+└ ○ /manifest.webmanifest
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand

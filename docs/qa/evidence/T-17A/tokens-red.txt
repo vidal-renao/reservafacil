@@ -1,0 +1,201 @@
+
+> reservafacil@0.0.0 test:unit
+> vitest run --project unit tests/unit/design-tokens.test.ts
+
+
+ RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+
+ ❯ |unit| tests/unit/design-tokens.test.ts (33 tests | 24 failed) 41ms
+   ❯ T-17 A: contrato de tokens Agenda de citas (33)
+     × claro: valores aprobados y aliases 13ms
+     × claro: fg/surface ≥ 4.5:1 1ms
+     × claro: muted/surface ≥ 4.5:1 0ms
+     × claro: accent/surface ≥ 4.5:1 1ms
+     × claro: accent-fg/accent-hover ≥ 4.5:1 1ms
+     × claro: accent/accent-soft ≥ 4.5:1 0ms
+     × claro: danger/danger-soft ≥ 4.5:1 0ms
+     × claro: ok/ok-soft ≥ 4.5:1 0ms
+     × claro: warn/warn-soft ≥ 4.5:1 0ms
+     × claro: border-strong/surface ≥ 3:1 2ms
+     × claro: border-strong/bg ≥ 3:1 0ms
+     × oscuro: valores aprobados y aliases 1ms
+     × oscuro: fg/surface ≥ 4.5:1 0ms
+     × oscuro: muted/surface ≥ 4.5:1 0ms
+     × oscuro: accent/surface ≥ 4.5:1 0ms
+     × oscuro: accent-fg/accent-hover ≥ 4.5:1 0ms
+     × oscuro: accent/accent-soft ≥ 4.5:1 0ms
+     × oscuro: danger/danger-soft ≥ 4.5:1 1ms
+     × oscuro: ok/ok-soft ≥ 4.5:1 1ms
+     × oscuro: warn/warn-soft ≥ 4.5:1 1ms
+     × oscuro: border-strong/surface ≥ 3:1 1ms
+     × oscuro: border-strong/bg ≥ 3:1 0ms
+     × define escala, espaciado y radios sin fuentes externas 2ms
+     × mantiene colores PWA y offline coherentes y cambia la caché anterior 6ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > claro: valores aprobados y aliases
+AssertionError: bg: expected '#ffffff' to be '#f4f6f5' // Object.is equality
+
+Expected: "#f4f6f5"
+Received: "#ffffff"
+
+ ❯ tests/unit/design-tokens.test.ts:34:61
+     32|     const tokens = roots[index] ?? {};
+     33|     it(`${mode}: valores aprobados y aliases`, () => {
+     34|       names.forEach((name, i) => expect(tokens[name], name).toBe(palet…
+       |                                                             ^
+     35|       expect(tokens.border).toBe('var(--rule)');
+     36|       expect(tokens.brand).toBe('var(--accent)');
+ ❯ tests/unit/design-tokens.test.ts:34:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > claro: fg/surface ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > claro: muted/surface ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > claro: accent/surface ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > claro: accent-fg/accent-hover ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > claro: accent/accent-soft ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > claro: danger/danger-soft ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > claro: ok/ok-soft ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > oscuro: fg/surface ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > oscuro: muted/surface ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > oscuro: accent/surface ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > oscuro: accent-fg/accent-hover ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > oscuro: accent/accent-soft ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > oscuro: danger/danger-soft ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > oscuro: ok/ok-soft ≥ 4.5:1
+Error: Token de color ausente o inválido:
+ ❯ luminance tests/unit/design-tokens.test.ts:14:42
+     12| ];
+     13| function luminance(hex: string): number {
+     14|   if (!/^#[a-f\d]{6}$/i.test(hex)) throw new Error(`Token de color aus…
+       |                                          ^
+     15|   const channels = [1, 3, 5].map((offset) => {
+     16|     const value = parseInt(hex.slice(offset, offset + 2), 16) / 255;
+ ❯ contrast tests/unit/design-tokens.test.ts:22:31
+ ❯ tests/unit/design-tokens.test.ts:46:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > claro: warn/warn-soft ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > claro: border-strong/surface ≥ 3:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > claro: border-strong/bg ≥ 3:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > oscuro: warn/warn-soft ≥ 4.5:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > oscuro: border-strong/surface ≥ 3:1
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > oscuro: border-strong/bg ≥ 3:1
+Error: Token de color ausente o inválido:
+ ❯ luminance tests/unit/design-tokens.test.ts:14:42
+     12| ];
+     13| function luminance(hex: string): number {
+     14|   if (!/^#[a-f\d]{6}$/i.test(hex)) throw new Error(`Token de color aus…
+       |                                          ^
+     15|   const channels = [1, 3, 5].map((offset) => {
+     16|     const value = parseInt(hex.slice(offset, offset + 2), 16) / 255;
+ ❯ contrast tests/unit/design-tokens.test.ts:22:13
+ ❯ tests/unit/design-tokens.test.ts:46:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > oscuro: valores aprobados y aliases
+AssertionError: bg: expected '#11151b' to be '#101415' // Object.is equality
+
+Expected: "#101415"
+Received: "#11151b"
+
+ ❯ tests/unit/design-tokens.test.ts:34:61
+     32|     const tokens = roots[index] ?? {};
+     33|     it(`${mode}: valores aprobados y aliases`, () => {
+     34|       names.forEach((name, i) => expect(tokens[name], name).toBe(palet…
+       |                                                             ^
+     35|       expect(tokens.border).toBe('var(--rule)');
+     36|       expect(tokens.brand).toBe('var(--accent)');
+ ❯ tests/unit/design-tokens.test.ts:34:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > define escala, espaciado y radios sin fuentes externas
+AssertionError: expected undefined to be '0.875rem' // Object.is equality
+
+- Expected:
+"0.875rem"
+
++ Received:
+undefined
+
+ ❯ tests/unit/design-tokens.test.ts:52:251
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  |unit| tests/unit/design-tokens.test.ts > T-17 A: contrato de tokens Agenda de citas > mantiene colores PWA y offline coherentes y cambia la caché anterior
+AssertionError: expected 'import type { Metadata, Viewport } fr…' to contain '#0f5c5c'
+
+- Expected
++ Received
+
+- #0f5c5c
++ import type { Metadata, Viewport } from 'next';
++ import { NextIntlClientProvider } from 'next-intl';
++ import { getTranslations } from 'next-intl/server';
++ import type { ReactNode } from 'react';
++ import { ServiceWorker } from '@/components/service-worker';
++ import { SiteHeader } from '@/components/site-header';
++ import { LOCALES } from '@/lib/locales';
++ import { pageLocale } from '@/lib/page';
++ import '../globals.css';
++
++ export const metadata: Metadata = {
++   title: 'ReservaFácil',
++   description: 'Reservas online para peluquerías.',
++   icons: { apple: '/icons/icon-192.png' },
++ };
++
++ export const viewport: Viewport = { themeColor: '#0b5cad' };
++
++ export function generateStaticParams(): { locale: string }[] {
++   return LOCALES.map((locale) => ({ locale }));
++ }
++
++ export default async function LocaleLayout({
++   children,
++   params,
++ }: {
++   children: ReactNode;
++   params: Promise<{ locale: string }>;
++ }) {
++   const locale = await pageLocale(params);
++   const t = await getTranslations({ locale, namespace: 'common' });
++
++   return (
++     <html lang={locale}>
++       <body>
++         <ServiceWorker />
++         <NextIntlClientProvider>
++           <a className="skip-link" href="#main">
++             {t('skipToContent')}
++           </a>
++           <SiteHeader locale={locale} />
++           <main id="main">{children}</main>
++         </NextIntlClientProvider>
++       </body>
++     </html>
++   );
++ }
++
+
+ ❯ tests/unit/design-tokens.test.ts:60:149
+     58|   it('mantiene colores PWA y offline coherentes y cambia la caché ante…
+     59|     const offline = readFileSync('public/offline.html', 'utf8');
+     60|     for (const path of ['src/app/[locale]/layout.tsx', 'src/app/manife…
+       |                                                                                                                                                     ^
+     61|     expect(offline).toContain('name="theme-color" content="#0f5c5c"');
+     62|     const offlineRoots = [...offline.matchAll(/:root\s*\{([^}]+)\}/g)];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  24 failed | 9 passed (33)
+   Start at  12:19:18
+   Duration  2.01s (transform 41%, import 32%, tests 20%, worker 7%)

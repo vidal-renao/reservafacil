@@ -1,5 +1,11 @@
 # Trazabilidad REQ → tarea → prueba → evidencia
 
+## Actualización 2026-11-21 — fundamentos A
+
+La matriz histórica inferior no acredita la ejecución actual. NFR-001/002 y REQ-023 se complementan con A-01 a A-09, definidos en `../plan/tareas/T-17A-contrato.md`, y resultados nuevos en `T-17A.md`. REQ-026 tiene validación Zod presente también en acciones T-06/T-07; su texto histórico «faltan» no describe la presencia actual del código. La aprobación de plazos REQ-029 figura en aprobaciones; la revisión legal sigue pendiente. No se cierran controles remotos con esta actualización.
+
+---
+
 Creada en T-01. Cada tarea rellena sus filas con la prueba y el enlace a su evidencia. Vacío = no verificado.
 
 | ID | Requisito | Tarea | Prueba | Evidencia |

@@ -1,0 +1,432 @@
+[
+  {
+    "kind": "components",
+    "colorScheme": "light",
+    "width": 375,
+    "axe": 0,
+    "minHeight": 44,
+    "naturalTabStops": 36
+  },
+  {
+    "kind": "components",
+    "colorScheme": "light",
+    "width": 1280,
+    "axe": 0,
+    "minHeight": 44,
+    "naturalTabStops": 36
+  },
+  {
+    "kind": "components",
+    "colorScheme": "dark",
+    "width": 375,
+    "axe": 0,
+    "minHeight": 44,
+    "naturalTabStops": 36
+  },
+  {
+    "kind": "components",
+    "colorScheme": "dark",
+    "width": 1280,
+    "axe": 0,
+    "minHeight": 44,
+    "naturalTabStops": 36
+  },
+  {
+    "kind": "forced-colors/reduced-motion",
+    "passed": true
+  },
+  {
+    "kind": "PWA upgrade v2→v3",
+    "oldOffline": true,
+    "newOffline": true,
+    "oldCacheRemoved": true,
+    "cacheEntries": [
+      "/offline.html"
+    ],
+    "retryOnline": true
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de",
+    "colorScheme": "light",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de/login",
+    "colorScheme": "light",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de/signup",
+    "colorScheme": "light",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de/forgot-password",
+    "colorScheme": "light",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en",
+    "colorScheme": "light",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en/login",
+    "colorScheme": "light",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en/signup",
+    "colorScheme": "light",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en/forgot-password",
+    "colorScheme": "light",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es",
+    "colorScheme": "light",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es/login",
+    "colorScheme": "light",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es/signup",
+    "colorScheme": "light",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es/forgot-password",
+    "colorScheme": "light",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de",
+    "colorScheme": "light",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de/login",
+    "colorScheme": "light",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de/signup",
+    "colorScheme": "light",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de/forgot-password",
+    "colorScheme": "light",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en",
+    "colorScheme": "light",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en/login",
+    "colorScheme": "light",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en/signup",
+    "colorScheme": "light",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en/forgot-password",
+    "colorScheme": "light",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es",
+    "colorScheme": "light",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es/login",
+    "colorScheme": "light",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es/signup",
+    "colorScheme": "light",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es/forgot-password",
+    "colorScheme": "light",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de",
+    "colorScheme": "dark",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de/login",
+    "colorScheme": "dark",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de/signup",
+    "colorScheme": "dark",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de/forgot-password",
+    "colorScheme": "dark",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en",
+    "colorScheme": "dark",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en/login",
+    "colorScheme": "dark",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en/signup",
+    "colorScheme": "dark",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en/forgot-password",
+    "colorScheme": "dark",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es",
+    "colorScheme": "dark",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es/login",
+    "colorScheme": "dark",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es/signup",
+    "colorScheme": "dark",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es/forgot-password",
+    "colorScheme": "dark",
+    "width": 375,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de",
+    "colorScheme": "dark",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de/login",
+    "colorScheme": "dark",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de/signup",
+    "colorScheme": "dark",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/de/forgot-password",
+    "colorScheme": "dark",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en",
+    "colorScheme": "dark",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en/login",
+    "colorScheme": "dark",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en/signup",
+    "colorScheme": "dark",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/en/forgot-password",
+    "colorScheme": "dark",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es",
+    "colorScheme": "dark",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es/login",
+    "colorScheme": "dark",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es/signup",
+    "colorScheme": "dark",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  },
+  {
+    "kind": "actual Next page",
+    "path": "/es/forgot-password",
+    "colorScheme": "dark",
+    "width": 1280,
+    "status": 200,
+    "axe": 0
+  }
+]

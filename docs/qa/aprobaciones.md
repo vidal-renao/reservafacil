@@ -1,5 +1,11 @@
 # Registro de aprobaciones del propietario
 
+## Actualización 2026-11-21 — T-17 A
+
+El propietario autoriza implementar exclusivamente A con dirección Agenda de citas y tokens del prompt, más colores iconos/meta offline y actualización de caché. Autoriza validación aislada, build por el agente principal y documentación posterior como propuesta, sin despliegue ni cambios remotos. Contrato: `docs/plan/tareas/T-17A-contrato.md`. Plan recuperado de `35fcc69`; no se reabren decisiones aprobadas. La aprobación de implementación NO es aceptación final: ver `T-17A.md`. Los apartados antiguos «Sin aprobar todavía» describen su fecha, no revocan las aprobaciones posteriores. El plan SPEC-002 consta aprobado según MEMORY de `2943a76`; su cabecera propuesta es histórica.
+
+---
+
 Auditoría y aprobación de T-01 a T-06 ordenadas por el propietario en chat el 2026-11-07. Auditoría hecha leyendo `docs/qa/T-01.md` a `T-06.md`, los ADR y el historial de Git. **No se volvió a ejecutar `verify.ps1`** en esta auditoría: otra sesión usa el mismo Supabase local y los mismos puertos, y se confía en la evidencia registrada de cada tarea (verify limpio con EXIT 0 en cada una).
 
 ## Tareas

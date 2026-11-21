@@ -1,0 +1,22 @@
+
+> reservafacil@0.0.0 lint
+> eslint . --max-warnings 0
+
+
+C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\unit\design-tokens.test.ts
+   6:3    error  Unsafe return of a value of type `any`                                  @typescript-eslint/no-unsafe-return
+  32:11   error  Unsafe assignment of an `any` value                                     @typescript-eslint/no-unsafe-assignment
+  34:48   error  Unsafe member access [name] on an `any` value                           @typescript-eslint/no-unsafe-member-access
+  35:21   error  Unsafe member access .border on an `any` value                          @typescript-eslint/no-unsafe-member-access
+  36:21   error  Unsafe member access .brand on an `any` value                           @typescript-eslint/no-unsafe-member-access
+  46:25   error  Unsafe argument of type `any` assigned to a parameter of type `string`  @typescript-eslint/no-unsafe-argument
+  46:32   error  Unsafe member access [fg] on an `any` value                             @typescript-eslint/no-unsafe-member-access
+  46:43   error  Unsafe argument of type `any` assigned to a parameter of type `string`  @typescript-eslint/no-unsafe-argument
+  46:50   error  Unsafe member access [bg] on an `any` value                             @typescript-eslint/no-unsafe-member-access
+  51:11   error  Unsafe assignment of an `any` value                                     @typescript-eslint/no-unsafe-assignment
+  52:244  error  Unsafe member access [name] on an `any` value                           @typescript-eslint/no-unsafe-member-access
+  53:47   error  Unsafe member access [`space-${i}`] on an `any` value                   @typescript-eslint/no-unsafe-member-access
+  54:18   error  Unsafe member access ['font-salon'] on an `any` value                   @typescript-eslint/no-unsafe-member-access
+  65:125  error  Unsafe member access [name] on an `any` value                           @typescript-eslint/no-unsafe-member-access
+
+✖ 14 problems (14 errors, 0 warnings)
