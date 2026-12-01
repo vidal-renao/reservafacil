@@ -43,3 +43,9 @@
     justify-content: center;
   }
 }
+
+/* Agenda de citas: el nombre del salón en tipografía con serifa, como una agenda impresa. */
+.public-page h1 {
+  font-family: var(--font-salon);
+  letter-spacing: 0.01em;
+}

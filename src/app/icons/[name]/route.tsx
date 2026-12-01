@@ -31,7 +31,7 @@ export async function GET(_request: Request, context: { params: Promise<{ name: 
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#0b5cad',
+          background: '#0f5c5c',
           borderRadius: Math.round(size * radius),
           color: '#ffffff',
           fontSize: letter,

@@ -2,7 +2,7 @@
 // página «sin conexión» (que dice con claridad que no se pueden hacer reservas). No guarda ninguna otra página, imagen ni
 // respuesta: ni reservas, ni cuentas, ni enlaces personales, ni datos de nadie. Las peticiones que no son navegaciones pasan
 // tal cual al navegador.
-const CACHE = 'reservafacil-offline-v2';
+const CACHE = 'reservafacil-offline-v3';
 const OFFLINE_URL = '/offline.html';
 
 self.addEventListener('install', (event) => {
