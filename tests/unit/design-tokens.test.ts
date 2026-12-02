@@ -103,3 +103,26 @@ describe('tokens de diseño (CA-1)', () => {
     });
   }
 });
+
+describe('los colores repetidos fuera de globals.css coinciden con los tokens', () => {
+  const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
+  const [accentLight = '', accentDark = ''] = EXPECTED.accent ?? [];
+  const [bgLight = ''] = EXPECTED.bg ?? [];
+
+  it('themeColor, manifiesto e icono usan el acento claro', () => {
+    expect(read('src/app/[locale]/layout.tsx')).toContain(accentLight);
+    expect(read('src/app/manifest.ts')).toContain(`theme_color: '${accentLight}'`);
+    expect(read('src/app/manifest.ts')).toContain(`background_color: '${bgLight}'`);
+    expect(read('src/app/icons/[name]/route.tsx')).toContain(`background: '${accentLight}'`);
+  });
+
+  it('la página sin conexión usa todos los colores de los tokens, en claro y en oscuro', () => {
+    const offline = read('public/offline.html');
+    for (const token of ['bg', 'fg', 'border', 'accent-hover', 'muted', 'accent', 'accent-fg']) {
+      const [l = '', d = ''] = EXPECTED[token] ?? [];
+      expect(offline, `--${token} claro`).toContain(l);
+      expect(offline, `--${token} oscuro`).toContain(d);
+    }
+    expect(offline).toContain(accentDark);
+  });
+});
