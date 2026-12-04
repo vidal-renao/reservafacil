@@ -11,6 +11,9 @@ import { formatMinutes } from '@/lib/zurich';
 import { first, formatDateTime, pageLocale, type SearchParams } from '@/lib/page';
 import { requireMembership } from '@/lib/membership';
 import { parseRange } from '@/lib/ranges';
+import { schedulePrefill } from '@/lib/schedule-prefill';
+
+const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 
 const employeeRow = z.object({ id: z.uuid(), display_name: z.string() });
 const scheduleRow = z.object({ id: z.uuid(), weekday: z.number().int(), start_min: z.number().int(), end_min: z.number().int() });
@@ -74,6 +77,11 @@ export default async function SchedulePage({ params, searchParams }: { params: P
     })
     .sort((a, b) => a.range.start.getTime() - b.range.start.getTime());
 
+  // Días y horas del formulario: los enviados la última vez (validados de nuevo aquí) o lunes, 09:00 y 18:00.
+  const prefill = schedulePrefill(query);
+  const presetQuery = new URLSearchParams({ employee: selected.id, days: '1,2,3,4,5', start: prefill.start, end: prefill.end });
+  const presetHref = `/${locale}/dashboard/schedule?${presetQuery.toString()}#schedule-add-title`;
+
   const error = first(query.error);
   const affected = Number(first(query.affected));
 
@@ -117,89 +125,126 @@ export default async function SchedulePage({ params, searchParams }: { params: P
         <p>{selected.display_name}</p>
       )}
 
-      <h2>{t('schedule.weekly')}</h2>
-      {slots.length === 0 ? <p>{t('schedule.noneWeekly')}</p> : null}
-      <ul className="plain" aria-label={t('schedule.weekly')}>
-        {slots.map((slot) => {
-          const label = `${weekdayName(slot.weekday)} ${formatMinutes(slot.start_min)}–${formatMinutes(slot.end_min)}`;
-          return (
-            <li key={slot.id}>
-              <span>{label}</span>
-              <form action={deleteScheduleAction.bind(null, locale)}>
-                <input type="hidden" name="id" value={slot.id} />
-                <input type="hidden" name="employeeId" value={selected.id} />
-                <button type="submit" className="secondary">
-                  {t('schedule.remove')} <span className="sr-only">{label}</span>
-                </button>
-              </form>
-            </li>
-          );
-        })}
-      </ul>
+      <div className="schedule-layout">
+        <section className="schedule-card" aria-labelledby="schedule-weekly-title">
+          <h2 id="schedule-weekly-title">{t('schedule.weekly')}</h2>
+          {/* Una fila por día, de lunes (1) a domingo (7). El nombre del día va también, oculto, delante de cada tramo para
+              que el tramo se lea completo («Montag 09:00–12:00») fuera de su fila. */}
+          <ul className="schedule-week" aria-label={t('schedule.weekly')}>
+            {WEEKDAYS.map((weekday) => {
+              const day = weekdayName(weekday);
+              const daySlots = slots.filter((slot) => slot.weekday === weekday);
+              return (
+                <li key={weekday}>
+                  <span className="schedule-day-name">{day}</span>
+                  <div className="schedule-day-slots">
+                    {daySlots.length === 0 ? <span className="schedule-day-off">{t('schedule.dayOff')}</span> : null}
+                    {daySlots.map((slot) => {
+                      const range = `${formatMinutes(slot.start_min)}–${formatMinutes(slot.end_min)}`;
+                      const label = `${day} ${range}`;
+                      return (
+                        <div key={slot.id} className="schedule-slot">
+                          <span className="schedule-slot-time">
+                            <span className="sr-only">{`${day} `}</span>
+                            {range}
+                          </span>
+                          <form action={deleteScheduleAction.bind(null, locale)}>
+                            <input type="hidden" name="id" value={slot.id} />
+                            <input type="hidden" name="employeeId" value={selected.id} />
+                            <button type="submit" className="secondary">
+                              {t('schedule.remove')} <span className="sr-only">{label}</span>
+                            </button>
+                          </form>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
 
-      <form action={addScheduleAction.bind(null, locale)}>
-        <input type="hidden" name="employeeId" value={selected.id} />
-        <fieldset>
-          <legend>{t('schedule.weekdays')}</legend>
-          {[1, 2, 3, 4, 5, 6, 7].map((weekday) => (
-            <label key={weekday} className="check">
-              <input type="checkbox" name="weekday" value={weekday} defaultChecked={weekday === 1} />
-              {weekdayName(weekday)}
+        <section className="schedule-card" aria-labelledby="schedule-add-title">
+          <h2 id="schedule-add-title">{t('schedule.addTitle')}</h2>
+          {/* La clave fuerza un formulario nuevo cuando cambian los valores devueltos tras guardar: defaultValue no actualiza
+              un campo ya montado. */}
+          <form key={`${selected.id}|${prefill.weekdays.join(',')}|${prefill.start}|${prefill.end}`} action={addScheduleAction.bind(null, locale)}>
+            <input type="hidden" name="employeeId" value={selected.id} />
+            <fieldset className="schedule-days">
+              <legend>{t('schedule.weekdays')}</legend>
+              <div className="schedule-pills">
+                {WEEKDAYS.map((weekday) => (
+                  <label key={weekday} className="check schedule-pill">
+                    <input type="checkbox" name="weekday" value={weekday} defaultChecked={prefill.weekdays.includes(weekday)} />
+                    {weekdayName(weekday)}
+                  </label>
+                ))}
+              </div>
+              <a className="button secondary schedule-preset" href={presetHref}>
+                {t('schedule.presetWeekdays')}
+              </a>
+            </fieldset>
+            <div className="schedule-times">
+              <label>
+                {t('schedule.from')}
+                <input name="start" type="time" step={300} defaultValue={prefill.start} required />
+              </label>
+              <label>
+                {t('schedule.to')}
+                <input name="end" type="time" step={300} defaultValue={prefill.end} required />
+              </label>
+            </div>
+            <button type="submit">{t('schedule.add')}</button>
+          </form>
+        </section>
+      </div>
+
+      <section className="schedule-card schedule-absences" aria-labelledby="schedule-absences-title">
+        <h2 id="schedule-absences-title">{t('schedule.absences')}</h2>
+        {absences.length === 0 ? <p>{t('schedule.noneAbsences')}</p> : null}
+        <ul className="plain" aria-label={t('schedule.absences')}>
+          {absences.map(({ id, range }) => {
+            const label = `${formatDateTime(range.start.toISOString(), locale)} – ${formatDateTime(range.end.toISOString(), locale)}`;
+            return (
+              <li key={id}>
+                <span>{label}</span>
+                <form action={deleteAbsenceAction.bind(null, locale)}>
+                  <input type="hidden" name="id" value={id} />
+                  <input type="hidden" name="employeeId" value={selected.id} />
+                  <button type="submit" className="secondary">
+                    {t('schedule.remove')} <span className="sr-only">{label}</span>
+                  </button>
+                </form>
+              </li>
+            );
+          })}
+        </ul>
+
+        <form action={addAbsenceAction.bind(null, locale)}>
+          <input type="hidden" name="employeeId" value={selected.id} />
+          <div className="schedule-absence-fields">
+            <label>
+              {t('schedule.fromDate')}
+              <input name="fromDate" type="date" required />
             </label>
-          ))}
-        </fieldset>
-        <label>
-          {t('schedule.from')}
-          <input name="start" type="time" step={300} defaultValue="09:00" required />
-        </label>
-        <label>
-          {t('schedule.to')}
-          <input name="end" type="time" step={300} defaultValue="12:00" required />
-        </label>
-        <button type="submit">{t('schedule.add')}</button>
-      </form>
-
-      <h2>{t('schedule.absences')}</h2>
-      {absences.length === 0 ? <p>{t('schedule.noneAbsences')}</p> : null}
-      <ul className="plain" aria-label={t('schedule.absences')}>
-        {absences.map(({ id, range }) => {
-          const label = `${formatDateTime(range.start.toISOString(), locale)} – ${formatDateTime(range.end.toISOString(), locale)}`;
-          return (
-            <li key={id}>
-              <span>{label}</span>
-              <form action={deleteAbsenceAction.bind(null, locale)}>
-                <input type="hidden" name="id" value={id} />
-                <input type="hidden" name="employeeId" value={selected.id} />
-                <button type="submit" className="secondary">
-                  {t('schedule.remove')} <span className="sr-only">{label}</span>
-                </button>
-              </form>
-            </li>
-          );
-        })}
-      </ul>
-
-      <form action={addAbsenceAction.bind(null, locale)}>
-        <input type="hidden" name="employeeId" value={selected.id} />
-        <label>
-          {t('schedule.fromDate')}
-          <input name="fromDate" type="date" required />
-        </label>
-        <label>
-          {t('schedule.fromTime')}
-          <input name="fromTime" type="time" step={300} />
-        </label>
-        <label>
-          {t('schedule.toDate')}
-          <input name="toDate" type="date" required />
-        </label>
-        <label>
-          {t('schedule.toTime')}
-          <input name="toTime" type="time" step={300} />
-        </label>
-        <span className="hint">{t('schedule.absenceHint')}</span>
-        <button type="submit">{t('schedule.addAbsence')}</button>
-      </form>
+            <label>
+              {t('schedule.fromTime')}
+              <input name="fromTime" type="time" step={300} />
+            </label>
+            <label>
+              {t('schedule.toDate')}
+              <input name="toDate" type="date" required />
+            </label>
+            <label>
+              {t('schedule.toTime')}
+              <input name="toTime" type="time" step={300} />
+            </label>
+          </div>
+          <span className="hint">{t('schedule.absenceHint')}</span>
+          <button type="submit">{t('schedule.addAbsence')}</button>
+        </form>
+      </section>
     </>
   );
 }

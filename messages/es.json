@@ -227,6 +227,9 @@
       "affected": "Ausencia guardada. Atención: {count, plural, one {# reserva existente cae} other {# reservas existentes caen}} en este periodo y no {count, plural, one {se ha cancelado} other {se han cancelado}}. Revisa el calendario.",
       "noEmployee": "Tu cuenta no tiene ficha de empleado.",
       "weekdays": "Días de la semana",
+      "dayOff": "Libre",
+      "presetWeekdays": "Elegir lun–vie",
+      "addTitle": "Nuevo tramo",
       "checkFailed": "Ausencia guardada, pero ha fallado la comprobación de reservas afectadas. Revisa el calendario."
     },
     "calendar": {

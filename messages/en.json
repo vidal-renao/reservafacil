@@ -227,6 +227,9 @@
       "affected": "Absence saved. Note: {count, plural, one {# existing booking falls} other {# existing bookings fall}} in this period and {count, plural, one {was} other {were}} not cancelled. Please check the calendar.",
       "noEmployee": "There is no staff record for your account.",
       "weekdays": "Weekdays",
+      "dayOff": "Off",
+      "presetWeekdays": "Select Mon–Fri",
+      "addTitle": "New time slot",
       "checkFailed": "Absence saved, but checking for affected bookings failed. Please check the calendar."
     },
     "calendar": {
