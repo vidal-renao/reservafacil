@@ -105,6 +105,36 @@ test('REQ-008: el mismo tramo se añade a varios días de una vez', async ({ bro
   await expect(page.getByRole('list', { name: 'Wochenplan' }).getByText('Freitag 09:00–18:00').first()).toBeVisible();
 });
 
+test('REQ-008: vista semanal de lunes a domingo; «Bis» vale 18:00 por defecto y tras guardar se conservan días y horas', async ({ browser }) => {
+  const { page } = await owner(browser);
+  await page.goto('/de/dashboard/schedule');
+  const week = page.getByRole('list', { name: 'Wochenplan' });
+  const days = week.getByRole('listitem');
+  await expect(days).toHaveCount(7);
+  await expect(days.nth(0)).toContainText('Montag');
+  await expect(days.nth(6)).toContainText('Sonntag');
+  await expect(days.nth(2)).toContainText('Frei'); // día sin tramos
+  await expect(scheduleForm(page).getByLabel('Bis', { exact: true })).toHaveValue('18:00');
+
+  await addSlot(page, 'Mittwoch', '10:00', '17:30');
+  await expect(page.getByRole('status').filter({ hasText: 'Gespeichert' })).toBeVisible();
+  await expect(days.nth(2)).toContainText('Mittwoch');
+  await expect(days.nth(2)).toContainText('10:00–17:30');
+  await expect(days.nth(2)).not.toContainText('Frei');
+  await expect(days.nth(0)).toContainText('Frei');
+  // El formulario conserva lo enviado, no vuelve a «Montag» y «12:00».
+  const form = scheduleForm(page);
+  await expect(form.getByRole('checkbox', { name: 'Mittwoch', exact: true })).toBeChecked();
+  await expect(form.getByRole('checkbox', { name: 'Montag', exact: true })).not.toBeChecked();
+  await expect(form.getByLabel('Von', { exact: true })).toHaveValue('10:00');
+  await expect(form.getByLabel('Bis', { exact: true })).toHaveValue('17:30');
+
+  // Valores manipulados en la dirección: se ignoran y se usan los de por defecto.
+  await page.goto('/de/dashboard/schedule?days=9,x&start=25:00&end=08:00');
+  await expect(scheduleForm(page).getByLabel('Von', { exact: true })).toHaveValue('09:00');
+  await expect(scheduleForm(page).getByLabel('Bis', { exact: true })).toHaveValue('18:00');
+});
+
 test('REQ-008: si uno de los días se solapa no se guarda ninguno; sin ningún día marcado se rechaza', async ({ browser }) => {
   const { page, company, ownerEmployeeId } = await owner(browser);
   await addSchedule(company.id, ownerEmployeeId, 2, 540, 720);
