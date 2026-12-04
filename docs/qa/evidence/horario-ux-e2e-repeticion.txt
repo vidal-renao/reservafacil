@@ -1,0 +1,18 @@
+
+Running 14 tests using 1 worker
+
+[1/14] [chromium] › tests\e2e\a11y-sweep.spec.ts:43:1 › barrido de accesibilidad y 375 px: pantallas públicas y de invitación en DE, EN y ES
+[2/14] [chromium] › tests\e2e\a11y-sweep.spec.ts:76:1 › barrido de accesibilidad y 375 px: panel del salón (owner) y cuenta del cliente en DE, EN y ES
+[3/14] [chromium] › tests\e2e\a11y-sweep.spec.ts:115:1 › modo oscuro: pantallas representativas siguen cumpliendo axe (contraste)
+[4/14] [chromium] › tests\e2e\panel-schedule.spec.ts:55:1 › REQ-008: el owner añade y borra un tramo del horario semanal de un empleado
+[5/14] [chromium] › tests\e2e\panel-schedule.spec.ts:80:1 › REQ-008: se rechazan los tramos solapados con un mensaje claro y los tramos contiguos se permiten
+[6/14] [chromium] › tests\e2e\panel-schedule.spec.ts:97:1 › REQ-008: el mismo tramo se añade a varios días de una vez
+[7/14] [chromium] › tests\e2e\panel-schedule.spec.ts:108:1 › REQ-008: vista semanal de lunes a domingo; «Bis» vale 18:00 por defecto y tras guardar se conservan días y horas
+[8/14] [chromium] › tests\e2e\panel-schedule.spec.ts:138:1 › REQ-008: si uno de los días se solapa no se guarda ninguno; sin ningún día marcado se rechaza
+[9/14] [chromium] › tests\e2e\panel-schedule.spec.ts:153:1 › REQ-008: un tramo con el final antes del inicio o con horas inválidas se rechaza en el servidor
+[10/14] [chromium] › tests\e2e\panel-schedule.spec.ts:165:1 › REQ-008: un empleado gestiona solo lo suyo y no puede tocar el horario de otro
+[11/14] [chromium] › tests\e2e\panel-schedule.spec.ts:196:1 › REQ-008: una ausencia se guarda en hora de Zúrich y avisa de las reservas afectadas sin cancelarlas
+[12/14] [chromium] › tests\e2e\panel-schedule.spec.ts:224:1 › REQ-008: una ausencia sin reservas afectadas se guarda sin aviso; hora inexistente y rangos inválidos se rechazan
+[13/14] [chromium] › tests\e2e\panel-schedule.spec.ts:259:1 › REQ-008: borrar una ausencia; el owner de otra empresa no puede borrar la de esta
+[14/14] [chromium] › tests\e2e\panel-schedule.spec.ts:284:1 › la pantalla de horarios cumple axe y cabe en 375 px
+  14 passed (4.9m)

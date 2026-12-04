@@ -1,0 +1,122 @@
+
+Running 14 tests using 1 worker
+
+[1/14] [chromium] › tests\e2e\a11y-sweep.spec.ts:43:1 › barrido de accesibilidad y 375 px: pantallas públicas y de invitación en DE, EN y ES
+[2/14] [chromium] › tests\e2e\a11y-sweep.spec.ts:76:1 › barrido de accesibilidad y 375 px: panel del salón (owner) y cuenta del cliente en DE, EN y ES
+[3/14] [chromium] › tests\e2e\a11y-sweep.spec.ts:115:1 › modo oscuro: pantallas representativas siguen cumpliendo axe (contraste)
+[4/14] [chromium] › tests\e2e\panel-schedule.spec.ts:55:1 › REQ-008: el owner añade y borra un tramo del horario semanal de un empleado
+[5/14] [chromium] › tests\e2e\panel-schedule.spec.ts:80:1 › REQ-008: se rechazan los tramos solapados con un mensaje claro y los tramos contiguos se permiten
+[6/14] [chromium] › tests\e2e\panel-schedule.spec.ts:97:1 › REQ-008: el mismo tramo se añade a varios días de una vez
+[7/14] [chromium] › tests\e2e\panel-schedule.spec.ts:108:1 › REQ-008: vista semanal de lunes a domingo; «Bis» vale 18:00 por defecto y tras guardar se conservan días y horas
+[8/14] [chromium] › tests\e2e\panel-schedule.spec.ts:138:1 › REQ-008: si uno de los días se solapa no se guarda ninguno; sin ningún día marcado se rechaza
+[9/14] [chromium] › tests\e2e\panel-schedule.spec.ts:153:1 › REQ-008: un tramo con el final antes del inicio o con horas inválidas se rechaza en el servidor
+[10/14] [chromium] › tests\e2e\panel-schedule.spec.ts:165:1 › REQ-008: un empleado gestiona solo lo suyo y no puede tocar el horario de otro
+[11/14] [chromium] › tests\e2e\panel-schedule.spec.ts:196:1 › REQ-008: una ausencia se guarda en hora de Zúrich y avisa de las reservas afectadas sin cancelarlas
+[12/14] [chromium] › tests\e2e\panel-schedule.spec.ts:224:1 › REQ-008: una ausencia sin reservas afectadas se guarda sin aviso; hora inexistente y rangos inválidos se rechazan
+  1) [chromium] › tests\e2e\panel-schedule.spec.ts:224:1 › REQ-008: una ausencia sin reservas afectadas se guarda sin aviso; hora inexistente y rangos inválidos se rechazan 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: page.waitForURL: Test ended.
+    =========================== logs ===========================
+    waiting for navigation until "load"
+    ============================================================
+
+       at helpers\ui.ts:10
+
+       8 |   await page.getByLabel('Passwort').fill(password);
+       9 |   await page.getByRole('button', { name: 'Anmelden' }).click();
+    > 10 |   await page.waitForURL((url) => url.href !== loginUrl);
+         |              ^
+      11 | }
+      12 |
+        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\helpers\ui.ts:10:14)
+        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:30:3)
+        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:225:46
+
+    Error Context: test-results\panel-schedule-REQ-008-una-dc0fa-angos-inválidos-se-rechazan-chromium\error-context.md
+
+    Error Context: test-results\panel-schedule-REQ-008-una-dc0fa-angos-inválidos-se-rechazan-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\panel-schedule-REQ-008-una-dc0fa-angos-inválidos-se-rechazan-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\panel-schedule-REQ-008-una-dc0fa-angos-inválidos-se-rechazan-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[13/14] [chromium] › tests\e2e\panel-schedule.spec.ts:259:1 › REQ-008: borrar una ausencia; el owner de otra empresa no puede borrar la de esta
+  2) [chromium] › tests\e2e\panel-schedule.spec.ts:259:1 › REQ-008: borrar una ausencia; el owner de otra empresa no puede borrar la de esta 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3100/de/login
+    Call log:
+      - navigating to "http://localhost:3100/de/login", waiting until "load"
+
+
+       at helpers\ui.ts:5
+
+      3 | /** Inicia sesión y espera a que la acción del servidor termine (la URL cambia, sea a la cuenta o al error genérico). */
+      4 | export async function login(page: Page, email: string, password: string): Promise<void> {
+    > 5 |   await page.goto('/de/login');
+        |              ^
+      6 |   const loginUrl = page.url();
+      7 |   await page.getByLabel('E-Mail').fill(email);
+      8 |   await page.getByLabel('Passwort').fill(password);
+        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\helpers\ui.ts:5:14)
+        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:30:9)
+        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:260:13
+
+    Error Context: test-results\panel-schedule-REQ-008-bor-db2ba--no-puede-borrar-la-de-esta-chromium\error-context.md
+
+    Error Context: test-results\panel-schedule-REQ-008-bor-db2ba--no-puede-borrar-la-de-esta-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\panel-schedule-REQ-008-bor-db2ba--no-puede-borrar-la-de-esta-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\panel-schedule-REQ-008-bor-db2ba--no-puede-borrar-la-de-esta-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[14/14] [chromium] › tests\e2e\panel-schedule.spec.ts:284:1 › la pantalla de horarios cumple axe y cabe en 375 px
+  3) [chromium] › tests\e2e\panel-schedule.spec.ts:284:1 › la pantalla de horarios cumple axe y cabe en 375 px 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3100/de/login
+    Call log:
+      - navigating to "http://localhost:3100/de/login", waiting until "load"
+
+
+       at helpers\ui.ts:5
+
+      3 | /** Inicia sesión y espera a que la acción del servidor termine (la URL cambia, sea a la cuenta o al error genérico). */
+      4 | export async function login(page: Page, email: string, password: string): Promise<void> {
+    > 5 |   await page.goto('/de/login');
+        |              ^
+      6 |   const loginUrl = page.url();
+      7 |   await page.getByLabel('E-Mail').fill(email);
+      8 |   await page.getByLabel('Passwort').fill(password);
+        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\helpers\ui.ts:5:14)
+        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:30:9)
+        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:285:46
+
+    Error Context: test-results\panel-schedule-la-pantalla-d9560-cumple-axe-y-cabe-en-375-px-chromium\error-context.md
+
+    Error Context: test-results\panel-schedule-la-pantalla-d9560-cumple-axe-y-cabe-en-375-px-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\panel-schedule-la-pantalla-d9560-cumple-axe-y-cabe-en-375-px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\panel-schedule-la-pantalla-d9560-cumple-axe-y-cabe-en-375-px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  3 failed
+    [chromium] › tests\e2e\panel-schedule.spec.ts:224:1 › REQ-008: una ausencia sin reservas afectadas se guarda sin aviso; hora inexistente y rangos inválidos se rechazan 
+    [chromium] › tests\e2e\panel-schedule.spec.ts:259:1 › REQ-008: borrar una ausencia; el owner de otra empresa no puede borrar la de esta 
+    [chromium] › tests\e2e\panel-schedule.spec.ts:284:1 › la pantalla de horarios cumple axe y cabe en 375 px 
+  11 passed (6.4m)
