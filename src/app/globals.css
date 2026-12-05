@@ -131,6 +131,30 @@ main {
   padding: 1rem;
 }
 
+/* Pie discreto con la marca: texto atenuado sobre el fondo (contraste AA en claro y en oscuro), sin enlaces. */
+.site-footer {
+  max-width: 44rem;
+  margin: var(--space-8) auto 0;
+  padding: var(--space-4);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.site-footer p {
+  margin: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+.site-footer .brand-mark {
+  width: auto;
+  height: 18px;
+  flex: none;
+}
+
 h1,
 h2,
 h3 {
