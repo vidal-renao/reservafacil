@@ -3,7 +3,7 @@ import de from '../../../messages/de.json';
 import en from '../../../messages/en.json';
 import es from '../../../messages/es.json';
 import type { EmailMessage } from '../email';
-import { BRAND_LINE, escapeHtml, renderEmailLayout } from '../email/layout';
+import { BRAND_LINE, renderEmailLayout } from '../email/layout';
 import { formatDateTime } from '../format';
 import { asLocale, LOCALES, type Locale } from '../locales';
 
