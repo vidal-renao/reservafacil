@@ -5,6 +5,8 @@
 
 /** Línea de marca del pie (HTML y texto plano). El nombre de la marca no se traduce. */
 export const BRAND_LINE = 'ReservaFácil · © VIDAL ECOSYSTEM';
+/** Firma secundaria aceptada por el propietario; solo en el pie HTML, bajo la línea de marca. */
+export const BRAND_SIGNATURE = 'Digital Transformation by VIDAL ECOSYSTEM';
 
 /** Paleta «Agenda de citas» de src/app/globals.css (modo claro); el oscuro solo lo aplican los clientes que lo admiten. */
 const C = {
@@ -97,7 +99,7 @@ function ctaBlock(cta: NonNullable<EmailLayout['cta']>): string {
 
 /** Documento HTML completo del correo. Escapa aquí todo el texto recibido. */
 export function renderEmailLayout(layout: EmailLayout): string {
-  const footer = [...(layout.footer ?? []).map(escapeHtml), escapeHtml(BRAND_LINE)].join('<br>');
+  const footer = [...(layout.footer ?? []).map(escapeHtml), escapeHtml(BRAND_LINE)].join('<br>') + `<br><span style="font-size:12px;">${escapeHtml(BRAND_SIGNATURE)}</span>`;
   return [
     '<!DOCTYPE html>',
     `<html lang="${escapeHtml(layout.lang)}" xmlns="http://www.w3.org/1999/xhtml">`,

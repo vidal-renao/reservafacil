@@ -30,6 +30,7 @@ describe('correos de reserva: diseño y marca', () => {
     const mail = composeEmail(kind, base, 'http://localhost:3100');
     expect(mail.html).toContain(BRAND);
     expect(mail.text.trimEnd().endsWith(BRAND)).toBe(true);
+    expect(mail.html).toContain('Digital Transformation by VIDAL ECOSYSTEM');
   });
 
   it('es un documento HTML con idioma, maquetado en tablas y ancho máximo de 560 px', () => {
@@ -123,5 +124,9 @@ describe('pie de la aplicación web', () => {
     expect(layout).toMatch(/<footer[^>]*>/);
     expect(layout).toContain("t('copyright'");
     expect(layout.indexOf('<footer')).toBeGreaterThan(layout.indexOf('</main>'));
+    expect(layout).toContain('<BrandMark />');
+    const mark = readFileSync(join(process.cwd(), 'src/components/brand-mark.tsx'), 'utf8');
+    expect(mark).toContain('aria-hidden="true"');
+    expect(mark).toContain('viewBox="0 0 112 88"');
   });
 });
