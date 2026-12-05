@@ -46,7 +46,7 @@ describe('correos de reserva: diseño y marca', () => {
   it('el botón lleva al enlace de la reserva y el enlace también aparece en texto debajo', () => {
     const mail = composeEmail('confirmation', base, 'http://localhost:3100');
     expect(mail.html).toMatch(new RegExp(`<a href="${LINK}"[^>]*>[^<]*${de.notify.email.ctaManage}</a>`));
-    expect(mail.html).toContain('bgcolor="#0f5c5c"');
+    expect(mail.html).toMatch(new RegExp(`<td align="center" bgcolor="#0f5c5c"[^>]*>\\s*<a href="${LINK}"`));
     expect(mail.html).toContain(`>${LINK}</a>`);
     expect(mail.html).toContain(de.notify.email.linkFallback);
     expect(hrefCount(mail.html, LINK)).toBe(2);
@@ -67,7 +67,7 @@ describe('correos de reserva: diseño y marca', () => {
   it('sin token no hay botón, ni enlace de respaldo, ni ningún href', () => {
     const mail = composeEmail('cancellation', { ...base, link_token: null }, 'http://localhost:3100');
     expect(mail.html).not.toContain('href=');
-    expect(mail.html).not.toContain('bgcolor="#0f5c5c"');
+    expect(mail.html).not.toContain(de.notify.email.ctaManage);
     expect(mail.html).not.toContain(de.notify.email.linkFallback);
     expect(mail.html).not.toContain('/booking/');
     expect(mail.html).toContain(BRAND);
@@ -87,7 +87,7 @@ describe('otros correos de la app: mismo envoltorio', () => {
     expect(mail.html).toContain(BRAND);
     expect(mail.text.trimEnd().endsWith(BRAND)).toBe(true);
     expect(mail.html).toContain(`<html lang="${locale}"`);
-    expect(mail.html).toContain('bgcolor="#0f5c5c"');
+    expect(mail.html).toMatch(new RegExp(`bgcolor="#0f5c5c"[^>]*>\\s*<a href="${link}"[^>]*>${{ de, en, es }[locale].email.cta}</a>`));
     expect(hrefCount(mail.html, link)).toBe(2);
     expect(mail.html).toContain({ de, en, es }[locale].email.linkFallback);
   });

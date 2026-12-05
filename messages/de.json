@@ -15,7 +15,8 @@
     "tryAgain": "Erneut versuchen",
     "notFoundTitle": "Seite nicht gefunden",
     "notFoundText": "Diese Seite gibt es nicht oder der Salon wurde nicht gefunden. Prüfen Sie die Adresse oder gehen Sie zur Startseite.",
-    "backHome": "Zur Startseite"
+    "backHome": "Zur Startseite",
+    "copyright": "© {year} VIDAL ECOSYSTEM"
   },
   "home": {
     "title": "ReservaFácil",
@@ -163,7 +164,8 @@
     "bookingLink": {
       "subject": "Ihre Reservierung bei {company}",
       "body": "Ihre Reservierung bei {company} ist bestätigt. Über diesen persönlichen Link sehen Sie sie ein und können sie später verwalten. Teilen Sie den Link nicht."
-    }
+    },
+    "linkFallback": "Falls die Schaltfläche nicht funktioniert, öffnen Sie diesen Link:"
   },
   "panel": {
     "nav": {
@@ -356,7 +358,8 @@
       "cancellation": {
         "subject": "Reservierung storniert: {company}",
         "intro": "Ihre Reservierung bei {company} wurde storniert. Die stornierte Reservierung:"
-      }
+      },
+      "linkFallback": "Falls die Schaltfläche nicht funktioniert, öffnen Sie diesen Link:"
     },
     "sms": {
       "confirmation": "{company}: Ihre Reservierung {service} am {when} ist bestätigt.",

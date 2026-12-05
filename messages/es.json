@@ -15,7 +15,8 @@
     "tryAgain": "Intentar de nuevo",
     "notFoundTitle": "Página no encontrada",
     "notFoundText": "Esta página no existe o no se ha encontrado el salón. Comprueba la dirección o vuelve al inicio.",
-    "backHome": "Volver al inicio"
+    "backHome": "Volver al inicio",
+    "copyright": "© {year} VIDAL ECOSYSTEM"
   },
   "home": {
     "title": "ReservaFácil",
@@ -163,7 +164,8 @@
     "bookingLink": {
       "subject": "Tu reserva en {company}",
       "body": "Tu reserva en {company} está confirmada. Con este enlace personal puedes verla y gestionarla más adelante. No lo compartas."
-    }
+    },
+    "linkFallback": "Si el botón no funciona, abre este enlace:"
   },
   "panel": {
     "nav": {
@@ -356,7 +358,8 @@
       "cancellation": {
         "subject": "Reserva cancelada: {company}",
         "intro": "Tu reserva en {company} se ha cancelado. La reserva cancelada:"
-      }
+      },
+      "linkFallback": "Si el botón no funciona, abre este enlace:"
     },
     "sms": {
       "confirmation": "{company}: tu reserva {service} el {when} está confirmada.",

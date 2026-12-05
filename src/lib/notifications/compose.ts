@@ -3,6 +3,7 @@ import de from '../../../messages/de.json';
 import en from '../../../messages/en.json';
 import es from '../../../messages/es.json';
 import type { EmailMessage } from '../email';
+import { BRAND_LINE, escapeHtml, renderEmailLayout } from '../email/layout';
 import { formatDateTime } from '../format';
 import { asLocale, LOCALES, type Locale } from '../locales';
 
@@ -23,9 +24,6 @@ export const payloadSchema = z.object({
 });
 export type NotificationPayload = z.infer<typeof payloadSchema>;
 export type NotificationKind = 'confirmation' | 'rescheduled' | 'cancellation' | 'reminder';
-
-const escapeHtml = (value: string): string =>
-  value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 
 // Los valores vienen de la base de datos (nombre del salón, servicio…): se compactan los espacios y saltos de línea, que no
 // tienen sentido en un asunto ni en un SMS (y en una cabecera de correo serían un riesgo).
@@ -56,13 +54,21 @@ export function composeEmail(kind: Exclude<NotificationKind, 'reminder'>, payloa
   if (payload.company.phone) details.push([m.detailsPhone, payload.company.phone]);
   const link = payload.link_token ? bookingLink(appUrl, payload.locale, payload.link_token) : null;
 
-  const text = [fill(texts.intro, values), '', ...details.map(([label, value]) => `${label}: ${value}`), ...(link ? ['', `${m.ctaManage}: ${link}`] : [])].join('\n');
-  const html = [
-    `<p>${escapeHtml(fill(texts.intro, values))}</p>`,
-    `<ul>${details.map(([label, value]) => `<li>${escapeHtml(label)}: ${escapeHtml(value)}</li>`).join('')}</ul>`,
-    ...(link ? [`<p><a href="${escapeHtml(link)}">${escapeHtml(m.ctaManage)}</a></p>`] : []),
-  ].join('');
-  return { to: payload.to, subject: fill(texts.subject, values), text, html };
+  const intro = fill(texts.intro, values);
+  const subject = fill(texts.subject, values);
+  const text = [intro, '', ...details.map(([label, value]) => `${label}: ${value}`), ...(link ? ['', `${m.ctaManage}: ${link}`] : []), '', BRAND_LINE].join('\n');
+  // renderEmailLayout escapa todo lo que recibe (nombre del salón, servicio, empleado, teléfono, enlace).
+  const html = renderEmailLayout({
+    lang: payload.locale,
+    title: subject,
+    preheader: intro,
+    heading: single(payload.company.name),
+    lead: intro,
+    details,
+    cta: link ? { label: m.ctaManage, href: link, fallbackLabel: m.linkFallback } : null,
+    footer: payload.company.phone ? [`${m.detailsPhone}: ${payload.company.phone}`] : [],
+  });
+  return { to: payload.to, subject, text, html };
 }
 
 export function composeSms(kind: NotificationKind, payload: NotificationPayload): string {
