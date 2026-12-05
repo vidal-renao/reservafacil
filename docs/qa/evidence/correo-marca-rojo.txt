@@ -1,0 +1,319 @@
+
+ RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/rf-correo
+
+ ❯ |unit| tests/unit/email-brand.test.ts (18 tests | 16 failed) 239ms
+   ❯ correos de reserva: diseño y marca (9)
+     × confirmation lleva la línea de marca en HTML y al final del texto 35ms
+     × rescheduled lleva la línea de marca en HTML y al final del texto 18ms
+     × cancellation lleva la línea de marca en HTML y al final del texto 7ms
+     × es un documento HTML con idioma, maquetado en tablas y ancho máximo de 560 px 23ms
+     × el botón lleva al enlace de la reserva y el enlace también aparece en texto debajo 28ms
+     × lleva un preheader oculto con la frase principal 30ms
+     × sin token no hay botón, ni enlace de respaldo, ni ningún href 10ms
+     × el teléfono del salón aparece en la tarjeta y en el pie, sin enlace tel: 18ms
+   ❯ otros correos de la app: mismo envoltorio (5)
+     × invitación de personal en de: marca, botón y enlace de respaldo 28ms
+     × invitación de personal en en: marca, botón y enlace de respaldo 3ms
+     × invitación de personal en es: marca, botón y enlace de respaldo 3ms
+     × el correo del enlace de reserva usa el mismo envoltorio 3ms
+   ❯ pie de la aplicación web (4)
+     × de tiene el texto del pie con el año y la marca sin traducir 1ms
+     × en tiene el texto del pie con el año y la marca sin traducir 1ms
+     × es tiene el texto del pie con el año y la marca sin traducir 1ms
+     × el layout principal tiene un <footer> fuera de <main> con ese texto 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/email-brand.test.ts > correos de reserva: diseño y marca > confirmation lleva la línea de marca en HTML y al final del texto
+AssertionError: expected '<p>Ihre Reservierung bei Salon Rosa i…' to contain 'ReservaFácil · © VIDAL ECOSYSTEM'
+
+Expected: "ReservaFácil · © VIDAL ECOSYSTEM"
+Received: "<p>Ihre Reservierung bei Salon Rosa ist bestätigt.</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: +41 44 111 22 33</li></ul><p><a href="http://localhost:3100/de/booking/abc-DEF_123">Reservierung ansehen, ändern oder stornieren</a></p>"
+
+ ❯ tests/unit/email-brand.test.ts:31:23
+     29|   it.each(['confirmation', 'rescheduled', 'cancellation'] as const)('%…
+     30|     const mail = composeEmail(kind, base, 'http://localhost:3100');
+     31|     expect(mail.html).toContain(BRAND);
+       |                       ^
+     32|     expect(mail.text.trimEnd().endsWith(BRAND)).toBe(true);
+     33|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  |unit| tests/unit/email-brand.test.ts > correos de reserva: diseño y marca > rescheduled lleva la línea de marca en HTML y al final del texto
+AssertionError: expected '<p>Ihre Reservierung bei Salon Rosa w…' to contain 'ReservaFácil · © VIDAL ECOSYSTEM'
+
+Expected: "ReservaFácil · © VIDAL ECOSYSTEM"
+Received: "<p>Ihre Reservierung bei Salon Rosa wurde geändert. Die neuen Angaben:</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: +41 44 111 22 33</li></ul><p><a href="http://localhost:3100/de/booking/abc-DEF_123">Reservierung ansehen, ändern oder stornieren</a></p>"
+
+ ❯ tests/unit/email-brand.test.ts:31:23
+     29|   it.each(['confirmation', 'rescheduled', 'cancellation'] as const)('%…
+     30|     const mail = composeEmail(kind, base, 'http://localhost:3100');
+     31|     expect(mail.html).toContain(BRAND);
+       |                       ^
+     32|     expect(mail.text.trimEnd().endsWith(BRAND)).toBe(true);
+     33|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  |unit| tests/unit/email-brand.test.ts > correos de reserva: diseño y marca > cancellation lleva la línea de marca en HTML y al final del texto
+AssertionError: expected '<p>Ihre Reservierung bei Salon Rosa w…' to contain 'ReservaFácil · © VIDAL ECOSYSTEM'
+
+Expected: "ReservaFácil · © VIDAL ECOSYSTEM"
+Received: "<p>Ihre Reservierung bei Salon Rosa wurde storniert. Die stornierte Reservierung:</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: +41 44 111 22 33</li></ul><p><a href="http://localhost:3100/de/booking/abc-DEF_123">Reservierung ansehen, ändern oder stornieren</a></p>"
+
+ ❯ tests/unit/email-brand.test.ts:31:23
+     29|   it.each(['confirmation', 'rescheduled', 'cancellation'] as const)('%…
+     30|     const mail = composeEmail(kind, base, 'http://localhost:3100');
+     31|     expect(mail.html).toContain(BRAND);
+       |                       ^
+     32|     expect(mail.text.trimEnd().endsWith(BRAND)).toBe(true);
+     33|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  |unit| tests/unit/email-brand.test.ts > correos de reserva: diseño y marca > es un documento HTML con idioma, maquetado en tablas y ancho máximo de 560 px
+AssertionError: expected '<p>Your booking at Salon Rosa is conf…' to match /^<!DOCTYPE html>/
+
+- Expected:
+/^<!DOCTYPE html>/
+
++ Received:
+"<p>Your booking at Salon Rosa is confirmed.</p><ul><li>Service: Herrenschnitt</li><li>Staff member: Ana</li><li>Time: 07.12.2026 13:00</li><li>Salon phone: +41 44 111 22 33</li></ul><p><a href=\"http://localhost:3100/en/booking/abc-DEF_123\">View, change or cancel your booking</a></p>"
+
+ ❯ tests/unit/email-brand.test.ts:37:23
+     35|   it('es un documento HTML con idioma, maquetado en tablas y ancho máx…
+     36|     const mail = composeEmail('confirmation', { ...base, locale: 'en' …
+     37|     expect(mail.html).toMatch(/^<!DOCTYPE html>/);
+       |                       ^
+     38|     expect(mail.html).toContain('<html lang="en"');
+     39|     expect(mail.html).toContain('role="presentation"');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  |unit| tests/unit/email-brand.test.ts > correos de reserva: diseño y marca > el botón lleva al enlace de la reserva y el enlace también aparece en texto debajo
+AssertionError: expected '<p>Ihre Reservierung bei Salon Rosa i…' to contain 'bgcolor="#0f5c5c"'
+
+Expected: "bgcolor="#0f5c5c""
+Received: "<p>Ihre Reservierung bei Salon Rosa ist bestätigt.</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: +41 44 111 22 33</li></ul><p><a href="http://localhost:3100/de/booking/abc-DEF_123">Reservierung ansehen, ändern oder stornieren</a></p>"
+
+ ❯ tests/unit/email-brand.test.ts:49:23
+     47|     const mail = composeEmail('confirmation', base, 'http://localhost:…
+     48|     expect(mail.html).toMatch(new RegExp(`<a href="${LINK}"[^>]*>[^<]*…
+     49|     expect(mail.html).toContain('bgcolor="#0f5c5c"');
+       |                       ^
+     50|     expect(mail.html).toContain(`>${LINK}</a>`);
+     51|     expect(mail.html).toContain(de.notify.email.linkFallback);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  |unit| tests/unit/email-brand.test.ts > correos de reserva: diseño y marca > lleva un preheader oculto con la frase principal
+AssertionError: expected '<p>Tu reserva en Salon Rosa se ha mod…' to match /<div style="display:none;[^"]*"[^>]*>…/
+
+- Expected:
+/<div style="display:none;[^"]*"[^>]*>Tu reserva en Salon Rosa se ha modificado\./
+
++ Received:
+"<p>Tu reserva en Salon Rosa se ha modificado. Los nuevos datos:</p><ul><li>Servicio: Herrenschnitt</li><li>Empleado: Ana</li><li>Hora: 07.12.2026 13:00</li><li>Teléfono del salón: +41 44 111 22 33</li></ul><p><a href=\"http://localhost:3100/es/booking/abc-DEF_123\">Ver, cambiar o cancelar tu reserva</a></p>"
+
+ ❯ tests/unit/email-brand.test.ts:57:23
+     55|   it('lleva un preheader oculto con la frase principal', () => {
+     56|     const mail = composeEmail('rescheduled', { ...base, locale: 'es' }…
+     57|     expect(mail.html).toMatch(/<div style="display:none;[^"]*"[^>]*>Tu…
+       |                       ^
+     58|   });
+     59|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  |unit| tests/unit/email-brand.test.ts > correos de reserva: diseño y marca > sin token no hay botón, ni enlace de respaldo, ni ningún href
+AssertionError: expected '<p>Ihre Reservierung bei Salon Rosa w…' to contain 'ReservaFácil · © VIDAL ECOSYSTEM'
+
+Expected: "ReservaFácil · © VIDAL ECOSYSTEM"
+Received: "<p>Ihre Reservierung bei Salon Rosa wurde storniert. Die stornierte Reservierung:</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: +41 44 111 22 33</li></ul>"
+
+ ❯ tests/unit/email-brand.test.ts:73:23
+     71|     expect(mail.html).not.toContain(de.notify.email.linkFallback);
+     72|     expect(mail.html).not.toContain('/booking/');
+     73|     expect(mail.html).toContain(BRAND);
+       |                       ^
+     74|   });
+     75|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  |unit| tests/unit/email-brand.test.ts > correos de reserva: diseño y marca > el teléfono del salón aparece en la tarjeta y en el pie, sin enlace tel:
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/unit/email-brand.test.ts:78:60
+     76|   it('el teléfono del salón aparece en la tarjeta y en el pie, sin enl…
+     77|     const mail = composeEmail('confirmation', base, 'http://localhost:…
+     78|     expect(mail.html.split('+41 44 111 22 33').length - 1).toBe(2);
+       |                                                            ^
+     79|     expect(mail.html).not.toContain('tel:');
+     80|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  |unit| tests/unit/email-brand.test.ts > otros correos de la app: mismo envoltorio > invitación de personal en de: marca, botón y enlace de respaldo
+AssertionError: expected '<p>Sie wurden eingeladen, bei Salón A…' to contain 'ReservaFácil · © VIDAL ECOSYSTEM'
+
+Expected: "ReservaFácil · © VIDAL ECOSYSTEM"
+Received: "<p>Sie wurden eingeladen, bei Salón Ana mitzuarbeiten. Der Link ist 7 Tage gültig und funktioniert nur mit dieser E-Mail-Adresse.</p><p><a href="http://localhost:3100/de/staff-invite/abc_DEF-123">Link öffnen</a></p>"
+
+ ❯ tests/unit/email-brand.test.ts:87:23
+     85|   it.each(['de', 'en', 'es'] as const)('invitación de personal en %s: …
+     86|     const mail = staffInvitationEmail(locale, { to: 'x@test.local', co…
+     87|     expect(mail.html).toContain(BRAND);
+       |                       ^
+     88|     expect(mail.text.trimEnd().endsWith(BRAND)).toBe(true);
+     89|     expect(mail.html).toContain(`<html lang="${locale}"`);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  |unit| tests/unit/email-brand.test.ts > otros correos de la app: mismo envoltorio > invitación de personal en en: marca, botón y enlace de respaldo
+AssertionError: expected '<p>You have been invited to work at S…' to contain 'ReservaFácil · © VIDAL ECOSYSTEM'
+
+Expected: "ReservaFácil · © VIDAL ECOSYSTEM"
+Received: "<p>You have been invited to work at Salón Ana. The link is valid for 7 days and only works with this email address.</p><p><a href="http://localhost:3100/de/staff-invite/abc_DEF-123">Open link</a></p>"
+
+ ❯ tests/unit/email-brand.test.ts:87:23
+     85|   it.each(['de', 'en', 'es'] as const)('invitación de personal en %s: …
+     86|     const mail = staffInvitationEmail(locale, { to: 'x@test.local', co…
+     87|     expect(mail.html).toContain(BRAND);
+       |                       ^
+     88|     expect(mail.text.trimEnd().endsWith(BRAND)).toBe(true);
+     89|     expect(mail.html).toContain(`<html lang="${locale}"`);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  |unit| tests/unit/email-brand.test.ts > otros correos de la app: mismo envoltorio > invitación de personal en es: marca, botón y enlace de respaldo
+AssertionError: expected '<p>Te han invitado a trabajar en Saló…' to contain 'ReservaFácil · © VIDAL ECOSYSTEM'
+
+Expected: "ReservaFácil · © VIDAL ECOSYSTEM"
+Received: "<p>Te han invitado a trabajar en Salón Ana. El enlace es válido 7 días y solo funciona con este correo.</p><p><a href="http://localhost:3100/de/staff-invite/abc_DEF-123">Abrir enlace</a></p>"
+
+ ❯ tests/unit/email-brand.test.ts:87:23
+     85|   it.each(['de', 'en', 'es'] as const)('invitación de personal en %s: …
+     86|     const mail = staffInvitationEmail(locale, { to: 'x@test.local', co…
+     87|     expect(mail.html).toContain(BRAND);
+       |                       ^
+     88|     expect(mail.text.trimEnd().endsWith(BRAND)).toBe(true);
+     89|     expect(mail.html).toContain(`<html lang="${locale}"`);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  |unit| tests/unit/email-brand.test.ts > otros correos de la app: mismo envoltorio > el correo del enlace de reserva usa el mismo envoltorio
+AssertionError: expected '<p>Tu reserva en Salón Ana está confi…' to contain 'ReservaFácil · © VIDAL ECOSYSTEM'
+
+Expected: "ReservaFácil · © VIDAL ECOSYSTEM"
+Received: "<p>Tu reserva en Salón Ana está confirmada. Con este enlace personal puedes verla y gestionarla más adelante. No lo compartas.</p><p><a href="http://localhost:3100/de/booking/abc-DEF_123">Abrir enlace</a></p>"
+
+ ❯ tests/unit/email-brand.test.ts:97:23
+     95|   it('el correo del enlace de reserva usa el mismo envoltorio', () => {
+     96|     const mail = bookingLinkEmail('es', { to: 'x@test.local', company:…
+     97|     expect(mail.html).toContain(BRAND);
+       |                       ^
+     98|     expect(mail.html).toContain('max-width:560px');
+     99|     expect(hrefCount(mail.html, LINK)).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  |unit| tests/unit/email-brand.test.ts > pie de la aplicación web > de tiene el texto del pie con el año y la marca sin traducir
+ FAIL  |unit| tests/unit/email-brand.test.ts > pie de la aplicación web > en tiene el texto del pie con el año y la marca sin traducir
+ FAIL  |unit| tests/unit/email-brand.test.ts > pie de la aplicación web > es tiene el texto del pie con el año y la marca sin traducir
+AssertionError: expected '' to contain '{year}'
+
+- Expected
++ Received
+
+- {year}
+
+ ❯ tests/unit/email-brand.test.ts:116:23
+    114|   ] as const)('%s tiene el texto del pie con el año y la marca sin tra…
+    115|     const copyright = (messages.common as Record<string, string>).copy…
+    116|     expect(copyright).toContain('{year}');
+       |                       ^
+    117|     expect(copyright).toContain('VIDAL ECOSYSTEM');
+    118|     expect(copyright).toContain('©');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  |unit| tests/unit/email-brand.test.ts > pie de la aplicación web > el layout principal tiene un <footer> fuera de <main> con ese texto
+AssertionError: expected 'import type { Metadata, Viewport } fr…' to match /<footer[^>]*>/
+
+- Expected:
+/<footer[^>]*>/
+
++ Received:
+"import type { Metadata, Viewport } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
+import type { ReactNode } from 'react';
+import { ServiceWorker } from '@/components/service-worker';
+import { SiteHeader } from '@/components/site-header';
+import { LOCALES } from '@/lib/locales';
+import { pageLocale } from '@/lib/page';
+import '../globals.css';
+
+export const metadata: Metadata = {
+  title: 'ReservaFácil',
+  description: 'Reservas online para peluquerías.',
+  icons: { apple: '/icons/icon-192.png' },
+};
+
+export const viewport: Viewport = { themeColor: '#0f5c5c' };
+
+export function generateStaticParams(): { locale: string }[] {
+  return LOCALES.map((locale) => ({ locale }));
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const locale = await pageLocale(params);
+  const t = await getTranslations({ locale, namespace: 'common' });
+
+  return (
+    <html lang={locale}>
+      <body>
+        <ServiceWorker />
+        <NextIntlClientProvider>
+          <a className=\"skip-link\" href=\"#main\">
+            {t('skipToContent')}
+          </a>
+          <SiteHeader locale={locale} />
+          <main id=\"main\">{children}</main>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}
+"
+
+ ❯ tests/unit/email-brand.test.ts:123:20
+    121|   it('el layout principal tiene un <footer> fuera de <main> con ese te…
+    122|     const layout = readFileSync(join(process.cwd(), 'src/app/[locale]/…
+    123|     expect(layout).toMatch(/<footer[^>]*>/);
+       |                    ^
+    124|     expect(layout).toContain("t('copyright'");
+    125|     expect(layout.indexOf('<footer')).toBeGreaterThan(layout.indexOf('…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  16 failed | 2 passed (18)
+   Start at  17:11:37
+   Duration  5.38s (import 82%, tests 11%, transform 6%, worker 1%)
+
