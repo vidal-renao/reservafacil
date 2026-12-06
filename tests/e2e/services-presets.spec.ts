@@ -33,7 +33,8 @@ test('el owner añade dos presets con un clic y aparecen en la lista; repetirlos
   await expect(page.getByLabel(/^Herrenschnitt/)).toHaveCount(0);
   await page.getByLabel(/^Damenschnitt/).check();
   await page.getByRole('button', { name: 'Ausgewählte hinzufügen' }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'Gespeichert' })).toBeVisible();
+  // Se espera a que la segunda alta aparezca en la lista: el aviso «Gespeichert» de la primera aún podría estar en pantalla.
+  await expect(list.getByText('Damenschnitt')).toBeVisible();
   const count = await sql<{ n: number }[]>`select count(*)::int as n from public.services where company_id = ${company.id}`;
   expect(count[0]?.n).toBe(3);
 });
