@@ -97,6 +97,8 @@ test('A-09: guardar la asignación no borra las de un empleado dado de baja', as
   await assignService(company.id, colleague, serviceId);
 
   await page.goto('/de/dashboard/services');
+  // Las tarjetas de servicio son <details> plegados: se abren todas antes de usar sus formularios.
+  await page.locator('li.service-card details').evaluateAll((els) => els.forEach((el) => ((el as HTMLDetailsElement).open = true)));
   const form = page.locator('form', { has: page.locator(`input[name="serviceId"][value="${serviceId}"]`) }).filter({ has: page.getByRole('button', { name: 'Zuordnung speichern' }) });
   await form.getByLabel('Dora').uncheck();
   await form.getByRole('button', { name: 'Zuordnung speichern' }).click();

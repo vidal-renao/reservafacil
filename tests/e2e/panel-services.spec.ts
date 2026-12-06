@@ -21,6 +21,17 @@ import { login } from './helpers/ui';
 
 test.afterAll(cleanup);
 
+/** Las tarjetas de servicio y el alta manual son <details> plegados: se abren antes de usar sus formularios. */
+async function openManual(page: Page): Promise<void> {
+  const manual = page.locator('details.service-manual');
+  if (!(await manual.evaluate((el) => (el as HTMLDetailsElement).open))) await manual.locator('summary').click();
+}
+async function openCard(page: Page, serviceName: string): Promise<void> {
+  const card = page.locator('li.service-card details', { has: page.locator(`input[name="name"][value="${serviceName}"]`) });
+  if (!(await card.evaluate((el) => (el as HTMLDetailsElement).open))) await card.locator('summary').click();
+}
+
+
 async function ownerSession(browser: Browser): Promise<{ page: Page; company: { id: string; slug: string; name: string }; ownerEmployeeId: string }> {
   const email = uniqueEmail('owner');
   const ownerId = await createUser(email);
@@ -47,6 +58,7 @@ test('REQ-006: el owner crea un servicio y queda guardado con sus datos', async 
   await page.goto('/de/dashboard/services');
   await expect(page.getByRole('heading', { level: 1, name: 'Leistungen' })).toBeVisible();
 
+  await openManual(page);
   const form = page.locator('form', { has: page.getByRole('button', { name: 'Leistung anlegen' }) });
   await form.getByLabel('Name').fill('Herrenschnitt');
   await form.getByLabel('Dauer in Minuten').fill('45');
@@ -64,6 +76,7 @@ test('REQ-006: se rechaza una duración no válida en el servidor y no se guarda
   await page.goto('/de/dashboard/services');
   for (const duration of ['20', '0', '-15', '495', 'abc']) {
     await page.goto('/de/dashboard/services');
+    await openManual(page);
     const form = page.locator('form', { has: page.getByRole('button', { name: 'Leistung anlegen' }) });
     // El navegador ya impide estos valores: se desactiva su validación para probar la del servidor.
     await form.evaluate((el) => ((el as HTMLFormElement).noValidate = true));
@@ -87,6 +100,7 @@ test('REQ-006: editar la duración no cambia las reservas existentes y desactiva
   const bookingId = await addBooking(company.id, { customerId, employeeId: ownerEmployeeId, serviceId, start, end });
 
   await page.goto('/de/dashboard/services');
+  await openCard(page, 'Färben');
   const card = page.locator('form', { has: page.locator('input[name="name"][value="Färben"]') });
   await card.getByLabel('Dauer in Minuten').fill('60');
   await card.getByRole('button', { name: 'Speichern' }).click();
@@ -98,6 +112,7 @@ test('REQ-006: editar la duración no cambia las reservas existentes y desactiva
   expect(booking[0]?.p).toContain('2031-01-06 09:30:00+00');
 
   await page.goto('/de/dashboard/services'); // sin el aviso de la acción anterior
+  await openCard(page, 'Färben');
   const card2 = page.locator('form', { has: page.locator('input[name="name"][value="Färben"]') });
   await card2.getByLabel('Aktiv').uncheck();
   await card2.getByRole('button', { name: 'Speichern' }).click();
@@ -116,6 +131,7 @@ test('REQ-007: asignar empleados a un servicio; sin empleados aparece el aviso',
   await page.goto('/de/dashboard/services');
   await expect(page.getByText('Keine Mitarbeiter zugeordnet')).toBeVisible();
 
+  await openCard(page, 'Waschen');
   const assign = page.locator('form', { has: page.locator(`input[name="serviceId"][value="${serviceId}"]`) }).filter({ has: page.getByRole('button', { name: 'Zuordnung speichern' }) });
   await assign.getByLabel('Berta').check();
   await assign.getByLabel('Owner').check();
@@ -127,6 +143,7 @@ test('REQ-007: asignar empleados a un servicio; sin empleados aparece el aviso',
 
   // Quitar a uno: solo queda el otro.
   await page.goto('/de/dashboard/services'); // sin el aviso de la acción anterior
+  await openCard(page, 'Waschen');
   const assign2 = page.locator('form', { has: page.locator(`input[name="serviceId"][value="${serviceId}"]`) }).filter({ has: page.getByRole('button', { name: 'Zuordnung speichern' }) });
   await assign2.getByLabel('Berta').uncheck();
   await assign2.getByRole('button', { name: 'Zuordnung speichern' }).click();
@@ -150,11 +167,13 @@ test('REQ-006: un empleado (no owner) no gestiona servicios y un owner no toca l
 
   // Owner de B fuerza el identificador de un servicio de A en su propio formulario: nada cambia y se avisa.
   await b.page.goto('/de/dashboard/services');
+  await openManual(b.page);
   const createForm = b.page.locator('form', { has: b.page.getByRole('button', { name: 'Leistung anlegen' }) });
   await createForm.getByLabel('Name').fill('Eigene');
   await createForm.getByLabel('Dauer in Minuten').fill('30');
   await createForm.getByRole('button', { name: 'Leistung anlegen' }).click();
   await expect(b.page.getByRole('status').filter({ hasText: 'Gespeichert' })).toBeVisible();
+  await openCard(b.page, 'Eigene');
   const editForm = b.page.locator('form', { has: b.page.locator('input[name="name"][value="Eigene"]') });
   await editForm.evaluate((el, id) => {
     const input = el.querySelector('input[name="id"]');

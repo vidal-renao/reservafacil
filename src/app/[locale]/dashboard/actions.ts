@@ -1,5 +1,6 @@
 'use server';
 
+import { getTranslations } from 'next-intl/server';
 import { goer } from '@/lib/go';
 import type { Locale } from '@/lib/locales';
 import { requireMembership, type Membership } from '@/lib/membership';
@@ -14,6 +15,7 @@ import {
   scheduleSchema,
   serviceSchema,
 } from '@/lib/panel-schemas';
+import { presetByKey, normalizeServiceName } from '@/lib/service-presets';
 import { rangeLiteral } from '@/lib/ranges';
 import { schedulePrefillParams } from '@/lib/schedule-prefill';
 import { kickDispatcher } from '@/lib/notifications/kick';
@@ -49,6 +51,36 @@ export async function createServiceAction(locale: Locale, form: FormData): Promi
     price_chf: parsed.data.priceChf,
     active: parsed.data.active,
   });
+  return go('/dashboard/services', error ? { error: 'invalid' } : { saved: '1' });
+}
+
+// Crea varios servicios a partir del catálogo de presets (sin precio, activos). Mismo permiso que createServiceAction (solo owner,
+// insert con la sesión del usuario: RLS decide) y la misma validación por fila; los nombres que ya existen se omiten.
+export async function createServicesFromPresetsAction(locale: Locale, form: FormData): Promise<void> {
+  const go = goer(locale);
+  const m = await requireMembership(locale, '/dashboard/services');
+  if (!m?.isOwner) return go('/dashboard/services', { error: 'notfound' });
+  const presets = [...new Set(form.getAll('presetKeys').filter((value): value is string => typeof value === 'string'))]
+    .map((key) => presetByKey(key))
+    .filter((preset) => preset !== undefined);
+  if (presets.length === 0) return go('/dashboard/services', { error: 'invalid' });
+
+  const t = await getTranslations({ locale, namespace: 'panel.services.presets' });
+  const { data: existing, error: readError } = await m.supabase.from('services').select('name').eq('company_id', m.companyId);
+  if (readError) return go('/dashboard/services', { error: 'invalid' });
+  const taken = new Set((existing ?? []).map((row) => normalizeServiceName(String(row.name))));
+
+  const rows: { company_id: string; name: string; duration_min: number; price_chf: null; active: boolean }[] = [];
+  for (const preset of presets) {
+    const parsed = serviceSchema.safeParse({ name: t(preset.key), durationMin: String(preset.durationMin), priceChf: '', active: 'on' });
+    if (!parsed.success) return go('/dashboard/services', { error: 'invalid' });
+    const normalized = normalizeServiceName(parsed.data.name);
+    if (taken.has(normalized)) continue;
+    taken.add(normalized);
+    rows.push({ company_id: m.companyId, name: parsed.data.name, duration_min: parsed.data.durationMin, price_chf: null, active: parsed.data.active });
+  }
+  if (rows.length === 0) return go('/dashboard/services', { saved: '1' });
+  const { error } = await m.supabase.from('services').insert(rows);
   return go('/dashboard/services', error ? { error: 'invalid' } : { saved: '1' });
 }
 
