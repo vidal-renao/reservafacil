@@ -1,9 +1,0 @@
-
-> reservafacil@0.0.0 start
-> next start --port 3100
-
-▲ Next.js 16.4.5
-- Local:         http://localhost:3100
-- Network:       http://172.19.176.1:3100
-✓ Ready in 771ms
-✓ Running next.config.ts took 235ms
