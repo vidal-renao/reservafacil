@@ -200,3 +200,168 @@ label.check.schedule-pill:has(input:focus-visible) {
     border: 2px solid Highlight;
   }
 }
+
+/* Servicios: catálogo de presets, alta manual plegada y lista compacta */
+.service-add,
+.service-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  padding: var(--space-4);
+  margin: var(--space-4) 0;
+  min-width: 0;
+}
+.service-add form {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.service-add > .hint {
+  margin: 0;
+}
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+label.check.chip {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  cursor: pointer;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+label.check.chip:has(input:checked) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+label.check.chip:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.chip-meta {
+  color: var(--muted);
+  font-weight: 400;
+}
+.service-manual {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-3);
+}
+.service-manual > form {
+  margin-top: var(--space-3);
+}
+.service-list {
+  gap: 0;
+}
+ul.plain.service-list > li.service-card {
+  display: block;
+  margin: var(--space-3) 0;
+  padding: 0;
+}
+.service-card > details > summary,
+.service-manual > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+}
+.service-manual > summary {
+  display: block;
+  padding: var(--space-2) 0;
+  font-weight: 600;
+  color: var(--accent);
+}
+.service-card > details > summary:focus-visible,
+.service-manual > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.service-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.service-meta,
+.service-staff {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.service-edit {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.badge {
+  justify-self: start;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border: 1px solid currentColor;
+}
+.badge.ok {
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+.badge.off {
+  color: var(--muted);
+  background: var(--bg);
+}
+.service-card.is-inactive .service-name {
+  color: var(--muted);
+}
+.service-body {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.service-body form {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.service-card > .notice {
+  margin: 0;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.service-grid input {
+  min-width: 0;
+  width: 100%;
+}
+@media (min-width: 48rem) {
+  .service-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .service-card > details > summary {
+    grid-template-columns: minmax(0, 2fr) auto auto minmax(0, 2fr) auto;
+  }
+  .service-edit {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+@media (forced-colors: active) {
+  label.check.chip:has(input:checked) {
+    border: 2px solid Highlight;
+  }
+}
