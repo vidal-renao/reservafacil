@@ -213,6 +213,7 @@ label.check.schedule-pill:has(input:focus-visible) {
   min-width: 0;
 }
 .service-add form {
+  max-width: none;
   margin: 0;
   display: grid;
   gap: var(--space-3);
@@ -222,8 +223,15 @@ label.check.schedule-pill:has(input:focus-visible) {
 }
 .chip-list {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+.chip-list label.check.chip {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  margin: 0;
 }
 label.check.chip {
   min-height: 44px;
