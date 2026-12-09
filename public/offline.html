@@ -75,6 +75,12 @@
         outline: 3px solid var(--accent);
         outline-offset: 2px;
       }
+      footer {
+        max-width: 36rem;
+        margin: 2rem auto 0;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
       [hidden] {
         display: none;
       }
@@ -107,6 +113,7 @@
         <button type="button" data-retry>Intentar de nuevo</button>
       </section>
     </main>
+    <footer>© 2026 VIDAL ECOSYSTEM · v0.9.0</footer>
     <script>
       // Cuando el service worker sirve esta página, la dirección sigue siendo la que se pidió (/de/…, /en/…, /es/…): se muestra
       // solo ese idioma. Sin una dirección con idioma (o sin JavaScript) se ven los tres.

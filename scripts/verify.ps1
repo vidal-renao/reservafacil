@@ -99,9 +99,48 @@ if ($hasDbTests) {
 # Integracion: falla (no se omite) si Supabase local no responde.
 if (Test-NpmScript 'test:integration' 'test:integration') { Invoke-Stage 'test:integration' 'npm' @('run', 'test:integration', '--silent') }
 
+# Compila y arranca la app en el puerto de Playwright. Devuelve el proceso, o $null (con la etapa en FAIL).
+# Un puerto ocupado es un fallo: reutilizar ese servidor probaria otro codigo.
+function Start-E2eServer {
+    $port = 3100
+    if (Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue) {
+        Add-Result 'test:e2e' 'FAIL' "el puerto $port ya esta ocupado; para ese servidor y repite"
+        return $null
+    }
+    $previousAppUrl = $env:APP_URL
+    $env:APP_URL = "http://localhost:$port"
+    try {
+        Write-Host "`n== servidor E2E" -ForegroundColor Cyan
+        & npm run build --silent | Out-Host
+        if ($LASTEXITCODE -ne 0) { Add-Result 'test:e2e' 'FAIL' 'la compilacion fallo'; return $null }
+        $process = Start-Process -FilePath 'node' -ArgumentList 'node_modules/next/dist/bin/next', 'start', '--port', "$port" -PassThru -WindowStyle Hidden
+        foreach ($attempt in 1..60) {
+            if ($process.HasExited) { break }
+            try {
+                Invoke-WebRequest "http://localhost:$port/de" -UseBasicParsing -TimeoutSec 5 | Out-Null
+                return $process
+            } catch { Start-Sleep -Seconds 1 }
+        }
+        if (-not $process.HasExited) { & taskkill /PID $process.Id /T /F 2>&1 | Out-Null }
+        Add-Result 'test:e2e' 'FAIL' 'el servidor no respondio'
+        return $null
+    } finally {
+        $env:APP_URL = $previousAppUrl
+    }
+}
+
 if ($Fast) { Add-Result 'test:e2e' 'SKIP' '-Fast'; Add-Result 'build-secrets' 'SKIP' '-Fast' }
 elseif (Test-NpmScript 'test:e2e' 'test:e2e') {
-    Invoke-Stage 'test:e2e' 'npm' @('run', 'test:e2e', '--silent')
+    # En local el servidor se compila y arranca aparte: cuando lo arrancaba Playwright, Node caia al azar en Windows.
+    # En CI lo sigue arrancando Playwright (reuseExistingServer es false alli).
+    $server = $null
+    $serverReady = $true
+    if (-not $CI) { $server = Start-E2eServer; $serverReady = $null -ne $server }
+    try {
+        if ($serverReady) { Invoke-Stage 'test:e2e' 'npm' @('run', 'test:e2e', '--silent') }
+    } finally {
+        if ($server) { & taskkill /PID $server.Id /T /F 2>&1 | Out-Null }
+    }
     # Constitucion 5: ningun secreto de .env.local en el codigo que llega al navegador (el build lo hacen los E2E).
     Invoke-Stage 'build-secrets' 'node' @('scripts/check-build-secrets.ts')
 }

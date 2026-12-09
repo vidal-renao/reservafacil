@@ -16,7 +16,7 @@
     "notFoundTitle": "Página no encontrada",
     "notFoundText": "Esta página no existe o no se ha encontrado el salón. Comprueba la dirección o vuelve al inicio.",
     "backHome": "Volver al inicio",
-    "copyright": "© {year} VIDAL ECOSYSTEM"
+    "copyright": "© {year} VIDAL ECOSYSTEM · v{version}"
   },
   "home": {
     "title": "ReservaFácil",
