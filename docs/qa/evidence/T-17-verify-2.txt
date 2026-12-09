@@ -267,7 +267,7 @@ Running 157 tests using 1 worker
       18 |   await expect(page.getByText(email)).toBeVisible();
       19 | });
       20 |
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:17:77
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:17:77
 
     Error Context: test-results\access-un-cliente-con-cuenta-inicia-sesión-y-ve-su-cuenta-chromium\error-context.md
 
@@ -297,8 +297,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:25:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:25:9
 
     Error Context: test-results\access-REQ-003-contraseña--8941d--exactamente-el-mismo-error-chromium\error-context.md
 
@@ -328,8 +328,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:40:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:40:9
 
     Error Context: test-results\access-REQ-003-un-usuario--88d41--dato-en-el-panel-del-salón-chromium\error-context.md
 
@@ -357,7 +357,7 @@ Running 157 tests using 1 worker
       51 |   await expect(page).toHaveURL(/\/de\/login\?next=%2Fde%2Fdashboard$/);
       52 |   await page.getByLabel('E-Mail').fill(email);
       53 |   await page.getByLabel('Passwort').fill(PASSWORD);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:50:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:50:14
 
     Error Context: test-results\access-REQ-003-el-panel-de-67833-lve-al-panel-tras-iniciarla-chromium\error-context.md
 
@@ -385,7 +385,7 @@ Running 157 tests using 1 worker
       63 |   await page.getByLabel('E-Mail').fill(email);
       64 |   await page.getByLabel('Passwort').fill(PASSWORD);
       65 |   await page.getByRole('button', { name: 'Anmelden' }).click();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:62:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:62:14
 
     Error Context: test-results\access-el-parámetro-next-n-d5e5c-igir-fuera-de-la-aplicación-chromium\error-context.md
 
@@ -413,7 +413,7 @@ Running 157 tests using 1 worker
       72 |   await page.getByLabel('Name').fill('Ana Prueba');
       73 |   await page.getByLabel('E-Mail').fill(email);
       74 |   await page.getByLabel('Passwort').fill(PASSWORD);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:71:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:71:14
 
     Error Context: test-results\access-REQ-031-registro-ve-b3823-e-sesión-y-cierre-de-sesión-chromium\error-context.md
 
@@ -441,7 +441,7 @@ Running 157 tests using 1 worker
       106 |     await page.getByLabel('E-Mail').fill(email);
       107 |     await page.getByLabel('Passwort').fill(PASSWORD);
       108 |     await page.getByRole('button', { name: 'Konto erstellen' }).click();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:105:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:105:16
 
     Error Context: test-results\access-REQ-031-registrar-u-10ba7-uesta-y-no-revela-la-cuenta-chromium\error-context.md
 
@@ -469,7 +469,7 @@ Running 157 tests using 1 worker
       118 |   await page.getByLabel('E-Mail').fill(email);
       119 |   // El navegador ya exige 10 caracteres; se salta para comprobar también la validación del servidor.
       120 |   await page.getByLabel('Passwort').evaluate((input: HTMLInputElement) => {
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:117:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:117:14
 
     Error Context: test-results\access-el-registro-rechaza-f409b-n-aviso-sin-crear-la-cuenta-chromium\error-context.md
 
@@ -497,7 +497,7 @@ Running 157 tests using 1 worker
       137 |     await page.getByLabel('E-Mail').fill(target);
       138 |     await page.getByRole('button', { name: 'Link senden' }).click();
       139 |     await expect(page).toHaveURL(/status=sent$/);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:136:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:136:16
 
     Error Context: test-results\access-REQ-031-recuperar-l-f8e47-uenta-y-entrar-con-la-nueva-chromium\error-context.md
 
@@ -525,7 +525,7 @@ Running 157 tests using 1 worker
       164 |   await page.getByLabel('E-Mail').fill(email);
       165 |   await page.getByRole('button', { name: 'Link senden' }).click();
       166 |   await expect(page).toHaveURL(/status=sent$/);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:163:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:163:14
 
     Error Context: test-results\access-no-se-envía-ningún--bc60d-ar-una-cuenta-que-no-existe-chromium\error-context.md
 
@@ -553,7 +553,7 @@ Running 157 tests using 1 worker
       173 |   await expect(page).toHaveURL(/\/de\/login\?linkError=1$/);
       174 |   await expect(page.locator('main').getByRole('alert')).toContainText('ungültig oder abgelaufen');
       175 | });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:172:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:172:14
 
     Error Context: test-results\access-un-enlace-de-confir-17231-lleva-al-login-con-un-aviso-chromium\error-context.md
 
@@ -581,7 +581,7 @@ Running 157 tests using 1 worker
       179 |   await expect(page).toHaveURL(/localhost:3100\/de\/login\?linkError=1$/);
       180 | });
       181 |
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:178:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:178:14
 
     Error Context: test-results\access-la-ruta-de-confirma-6e89c-rige-fuera-de-la-aplicación-chromium\error-context.md
 
@@ -606,7 +606,7 @@ Running 157 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.get: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:183:34
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:183:34
 
     Error Context: test-results\access-el-proxy-único-añade-su-cabecera-y-enruta-por-idioma-chromium\error-context.md
 
@@ -634,7 +634,7 @@ Running 157 tests using 1 worker
       193 |     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       194 |     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
       195 |   });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:192:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:192:16
 
     Error Context: test-results\access-accesibilidad-y-375-px-de-login-chromium\error-context.md
 
@@ -662,7 +662,7 @@ Running 157 tests using 1 worker
       193 |     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       194 |     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
       195 |   });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:192:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:192:16
 
     Error Context: test-results\access-accesibilidad-y-375-px-de-signup-chromium\error-context.md
 
@@ -690,7 +690,7 @@ Running 157 tests using 1 worker
       193 |     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       194 |     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
       195 |   });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:192:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:192:16
 
     Error Context: test-results\access-accesibilidad-y-375-px-de-forgot-password-chromium\error-context.md
 
@@ -718,7 +718,7 @@ Running 157 tests using 1 worker
       193 |     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       194 |     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
       195 |   });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:192:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:192:16
 
     Error Context: test-results\access-accesibilidad-y-375-px-en-login-chromium\error-context.md
 
@@ -746,7 +746,7 @@ Running 157 tests using 1 worker
       193 |     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       194 |     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
       195 |   });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:192:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:192:16
 
     Error Context: test-results\access-accesibilidad-y-375-px-es-signup-chromium\error-context.md
 
@@ -774,7 +774,7 @@ Running 157 tests using 1 worker
       200 |   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
       201 |   await expect(page.getByRole('heading', { level: 1, name: 'Iniciar sesión' })).toBeVisible();
       202 |   await page.goto('/en/login');
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:199:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:199:14
 
     Error Context: test-results\access-idioma-los-textos-c-48ad8-y-la-página-declara-su-lang-chromium\error-context.md
 
@@ -802,7 +802,7 @@ Running 157 tests using 1 worker
       15 |   expect(response?.headers()['referrer-policy']).toBe('no-referrer');
       16 |   expect(response?.headers()['cache-control']).toContain('no-store');
       17 |   await expect(page.getByRole('heading', { level: 1, name: 'Ihre Reservierung' })).toBeVisible();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\booking-link.spec.ts:14:31
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\booking-link.spec.ts:14:31
 
     Error Context: test-results\booking-link-el-enlace-mue-fb386-atos-personales-del-cliente-chromium\error-context.md
 
@@ -830,7 +830,7 @@ Running 157 tests using 1 worker
       34 |     await expect(page.locator('main').getByRole('alert')).toContainText('ungültig oder abgelaufen');
       35 |     bodies.push((await page.locator('main').textContent()) ?? '');
       36 |   }
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\booking-link.spec.ts:33:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\booking-link.spec.ts:33:16
 
     Error Context: test-results\booking-link-un-enlace-cad-a31b4-xactamente-el-mismo-mensaje-chromium\error-context.md
 
@@ -858,7 +858,7 @@ Running 157 tests using 1 worker
       45 |   await expect(page.getByRole('heading', { level: 1, name: 'Your booking' })).toBeVisible();
       46 |   await expect(page.getByText('Confirmed')).toBeVisible();
       47 |   await page.goto(`/es/booking/${token}`);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\booking-link.spec.ts:44:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\booking-link.spec.ts:44:14
 
     Error Context: test-results\booking-link-el-enlace-sirve-en-los-tres-idiomas-chromium\error-context.md
 
@@ -886,7 +886,7 @@ Running 157 tests using 1 worker
       57 |   await expect(page.getByText('Bestätigt')).toBeVisible();
       58 |   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       59 |   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\booking-link.spec.ts:56:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\booking-link.spec.ts:56:14
 
     Error Context: test-results\booking-link-accesibilidad-77c75--de-la-página-de-la-reserva-chromium\error-context.md
 
@@ -914,7 +914,7 @@ Running 157 tests using 1 worker
       90 |   await expect(page.getByRole('heading', { level: 1, name: 'Ihre Reservierung' })).toBeVisible();
       91 |   await page.getByRole('link', { name: 'Stornieren' }).click();
       92 |   await expect(page).toHaveURL(/confirm=cancel/);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:89:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:89:14
 
     Error Context: test-results\customer-change-REQ-014-el-c8487--y-repetirlo-no-cambia-nada-chromium\error-context.md
 
@@ -942,7 +942,7 @@ Running 157 tests using 1 worker
       121 |   const confirm = page.getByRole('button', { name: 'Ja, stornieren' });
       122 |   await expect(confirm).toBeVisible();
       123 |   await page.waitForTimeout(10_000);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:120:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:120:14
 
     Error Context: test-results\customer-change-REQ-015-pa-8fb07--botón-y-enseña-el-contacto-chromium\error-context.md
 
@@ -970,7 +970,7 @@ Running 157 tests using 1 worker
       144 |   await page.getByRole('link', { name: 'Verschieben' }).click();
       145 |   await expect(page).toHaveURL(new RegExp(`/de/booking/${token}/change`));
       146 |   await expect(page.getByRole('heading', { level: 1, name: 'Termin verschieben' })).toBeVisible();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:143:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:143:14
 
     Error Context: test-results\customer-change-REQ-033-mo-9c621--antigua-queda-reprogramada-chromium\error-context.md
 
@@ -998,7 +998,7 @@ Running 157 tests using 1 worker
       183 |   await expect(page.getByRole('link', { name: '10:30', exact: true })).toBeVisible(); // solapa con la propia reserva
       184 |   await page.getByRole('link', { name: '10:00', exact: true }).click(); // el mismo hueco
       185 |   await page.getByRole('button', { name: 'Termin verschieben' }).click();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:182:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:182:14
 
     Error Context: test-results\customer-change-REQ-033-el-6d104-ia-reserva-se-pueden-elegir-chromium\error-context.md
 
@@ -1026,7 +1026,7 @@ Running 157 tests using 1 worker
       204 |   await page.getByRole('link', { name: '10:00', exact: true }).click();
       205 |   await expect(page.getByRole('button', { name: 'Termin verschieben' })).toBeVisible(); // la página con ese hueco ya está cargada
       206 |   const target = await localInstant(day, '10:00');
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:203:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:203:14
 
     Error Context: test-results\customer-change-REQ-033-si-9b0a7-eda-exactamente-como-estaba-chromium\error-context.md
 
@@ -1054,7 +1054,7 @@ Running 157 tests using 1 worker
       226 |   await page.getByRole('link', { name: /^\d{2}:\d{2}$/ }).first().click();
       227 |   const submit = page.getByRole('button', { name: 'Termin verschieben' });
       228 |   await expect(submit).toBeVisible();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:225:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:225:14
 
     Error Context: test-results\customer-change-REQ-015-03-3f836-era-mostrando-el-formulario-chromium\error-context.md
 
@@ -1082,7 +1082,7 @@ Running 157 tests using 1 worker
       243 |   await expect(page.locator('main')).not.toContainText('Reservierung storniert');
       244 |   await expect(page.locator('main').getByRole('status')).toHaveCount(0);
       245 |   await expect(page.locator('main')).toContainText('Bestätigt');
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:242:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:242:14
 
     Error Context: test-results\customer-change-los-avisos-dfc5c-sobre-una-reserva-cancelada-chromium\error-context.md
 
@@ -1108,9 +1108,9 @@ Running 157 tests using 1 worker
     > 253 |   await page.goto(`/de/booking/${token}/change`);
           |              ^
       254 |   await expect(page.locator('main')).toContainText('12 Stunden');
-      255 |   await expect(page.locator('main')).toContainText('+41 44 000 00 00');
+      255 |   await expect(page.locator('main')).toContainText('<TELEFONO>');
       256 |   await expect(page.getByRole('table')).toHaveCount(0);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:253:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:253:14
 
     Error Context: test-results\customer-change-REQ-015-03-e7fc6-enos-de-12-h-lleva-su-aviso-chromium\error-context.md
 
@@ -1140,8 +1140,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:268:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:268:9
 
     Error Context: test-results\customer-change-REQ-004-un-27446-tado-otra-cuenta-no-ve-nada-chromium\error-context.md
 
@@ -1169,7 +1169,7 @@ Running 157 tests using 1 worker
       319 |     await expect(page).toHaveURL(/\/de\/login\?next=/);
       320 |     await expect(page.locator('main')).not.toContainText('Clara Ajena');
       321 |   }
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:318:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:318:16
 
     Error Context: test-results\customer-change-sin-sesión-e8e03-erificar-la-cubre-pgTAP-16--chromium\error-context.md
 
@@ -1197,7 +1197,7 @@ Running 157 tests using 1 worker
       338 |       texts.push((await page.locator('main').innerText()).trim());
       339 |       await expect(page.locator('main').getByRole('alert')).toBeVisible();
       340 |     }
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:337:18
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:337:18
 
     Error Context: test-results\customer-change-un-enlace--53c18-an-las-cabeceras-del-enlace-chromium\error-context.md
 
@@ -1225,7 +1225,7 @@ Running 157 tests using 1 worker
       360 |     await axeAndNarrow(page);
       361 |   }
       362 |   await login(page, email, PASSWORD);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:359:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\customer-change.spec.ts:359:16
 
     Error Context: test-results\customer-change-NFR-001-00-22eee-mplen-axe-y-caben-en-375-px-chromium\error-context.md
 
@@ -1253,7 +1253,7 @@ Running 157 tests using 1 worker
       6 |   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
       7 |   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       8 | });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\home.spec.ts:5:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\home.spec.ts:5:14
 
     Error Context: test-results\home-la-página-inicial-en-alemán-carga-con-lang-de--chromium\error-context.md
 
@@ -1279,7 +1279,7 @@ Running 157 tests using 1 worker
       12 |   const results = await new AxeBuilder({ page }).analyze();
       13 |   expect(results.violations).toEqual([]);
       14 | });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\home.spec.ts:11:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\home.spec.ts:11:14
 
     Error Context: test-results\home-la-página-inicial-no--05cd9-bilidad-detectables-por-axe-chromium\error-context.md
 
@@ -1305,7 +1305,7 @@ Running 157 tests using 1 worker
       19 |   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       20 |   expect(overflow).toBe(false);
       21 | });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\home.spec.ts:18:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\home.spec.ts:18:14
 
     Error Context: test-results\home-no-hay-scroll-horizontal-a-375-px-NFR-002--chromium\error-context.md
 
@@ -1331,7 +1331,7 @@ Running 157 tests using 1 worker
       31 |   await expect(page).toHaveURL(/\/de$/);
       32 |   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
       33 | });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\i18n.spec.ts:30:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\i18n.spec.ts:30:14
 
     Error Context: test-results\i18n-la-raíz-lleva-al-alemán-el-idioma-por-defecto-chromium\error-context.md
 
@@ -1359,7 +1359,7 @@ Running 157 tests using 1 worker
       37 |   expect(response?.status()).toBe(404);
       38 | });
       39 |
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\i18n.spec.ts:36:31
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\i18n.spec.ts:36:31
 
     Error Context: test-results\i18n-un-idioma-desconocido-da-404-chromium\error-context.md
 
@@ -1387,7 +1387,7 @@ Running 157 tests using 1 worker
       56 |       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       57 |       await expect(page.getByRole('heading', { level: 1, name: titles[locale][key] })).toBeVisible();
       58 |     }
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\i18n.spec.ts:55:18
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\i18n.spec.ts:55:18
 
     Error Context: test-results\i18n-las-pantallas-pública-a58a4-g-y-sin-claves-sin-traducir-chromium\error-context.md
 
@@ -1415,7 +1415,7 @@ Running 157 tests using 1 worker
       84 |     await expect(visitor.locator('main')).toContainText('14.01.2031 15:30');
       85 |     expect(await visitor.locator('main').innerText()).not.toMatch(UNTRANSLATED);
       86 |   }
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\i18n.spec.ts:83:19
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\i18n.spec.ts:83:19
 
     Error Context: test-results\i18n-la-reserva-y-el-panel-91ddd-en-24-h-en-los-tres-idiomas-chromium\error-context.md
 
@@ -1443,7 +1443,7 @@ Running 157 tests using 1 worker
       115 |   await page.getByRole('link', { name: '09:00', exact: true }).click();
       116 |   await page.getByLabel('Name', { exact: true }).fill('Clara Aviso');
       117 |   await page.getByLabel('E-Mail', { exact: true }).fill(email);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\notifications.spec.ts:114:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\notifications.spec.ts:114:14
 
     Error Context: test-results\notifications-REQ-005-017--5e2a9-do-en-el-idioma-del-cliente-chromium\error-context.md
 
@@ -1471,7 +1471,7 @@ Running 157 tests using 1 worker
       156 |   await page.getByRole('button', { name: 'Ja, stornieren' }).click();
       157 |   await expect(page.locator('main').getByRole('status')).toContainText('storniert');
       158 |
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\notifications.spec.ts:155:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\notifications.spec.ts:155:14
 
     Error Context: test-results\notifications-REQ-016-020--cc1ca-n-y-no-un-SMS-R-01-de-T-10--chromium\error-context.md
 
@@ -1499,7 +1499,7 @@ Running 157 tests using 1 worker
       180 |   await page.getByRole('link', { name: '11:00', exact: true }).click();
       181 |   await page.getByRole('button', { name: 'Mover la cita' }).click();
       182 |   await expect(page).toHaveURL(/changed=1/);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\notifications.spec.ts:179:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\notifications.spec.ts:179:14
 
     Error Context: test-results\notifications-REQ-033-020--1a8c3-a-con-un-enlace-que-la-abre-chromium\error-context.md
 
@@ -1529,8 +1529,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\notifications.spec.ts:196:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\notifications.spec.ts:196:9
 
     Error Context: test-results\notifications-REQ-016-el-s-0b383-anel-pide-avisar-en-persona-chromium\error-context.md
 
@@ -1558,7 +1558,7 @@ Running 157 tests using 1 worker
       227 |   await expect(page.locator('main')).toContainText('SMS zu dieser Reservierung');
       228 |   await page.getByRole('button', { name: 'SMS-Zustimmung widerrufen' }).click();
       229 |   await expect(page.locator('main').getByRole('status')).toContainText('widerrufen');
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\notifications.spec.ts:226:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\notifications.spec.ts:226:14
 
     Error Context: test-results\notifications-REQ-021-el-c-77fd6-recibirlos-la-reserva-sigue-chromium\error-context.md
 
@@ -1586,7 +1586,7 @@ Running 157 tests using 1 worker
       252 |   await expect(page.locator('main')).toContainText('keine SMS zu dieser Reservierung');
       253 |   await expect(page.getByRole('button', { name: 'SMS-Zustimmung widerrufen' })).toHaveCount(0);
       254 |   await page.goto(`/de/booking/${none.token}`);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\notifications.spec.ts:251:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\notifications.spec.ts:251:14
 
     Error Context: test-results\notifications-REQ-021-la-r-a5e49-éfono-y-cumple-axe-y-375-px-chromium\error-context.md
 
@@ -1611,7 +1611,7 @@ Running 157 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.post: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\notifications.spec.ts:275:36
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\notifications.spec.ts:275:36
 
     Error Context: test-results\notifications-el-despachad-ba87b-in-devolver-datos-de-avisos-chromium\error-context.md
 
@@ -1641,8 +1641,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:26:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:26:9
 
     Error Context: test-results\onboarding-una-invitación--772fe-a-a-quien-acepta-como-owner-chromium\error-context.md
 
@@ -1672,8 +1672,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:43:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:43:9
 
     Error Context: test-results\onboarding-una-invitación--33092-no-crea-una-segunda-empresa-chromium\error-context.md
 
@@ -1703,8 +1703,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:59:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:59:9
 
     Error Context: test-results\onboarding-una-invitación--20e49-smo-mensaje-y-no-crean-nada-chromium\error-context.md
 
@@ -1734,8 +1734,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:81:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:81:9
 
     Error Context: test-results\onboarding-un-slug-repetid-38c3b--sin-consumir-la-invitación-chromium\error-context.md
 
@@ -1763,7 +1763,7 @@ Running 157 tests using 1 worker
       101 |   await expect(page.getByRole('status')).toContainText('Konto');
       102 |   const href = await page.getByRole('link', { name: 'Konto erstellen' }).last().getAttribute('href');
       103 |   expect(href).toContain(`next=%2Fde%2Fonboarding%2F${token}`);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:100:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:100:14
 
     Error Context: test-results\onboarding-sin-sesión-se-p-9688b-ces-vuelven-a-la-invitación-chromium\error-context.md
 
@@ -1793,8 +1793,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:111:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:111:9
 
     Error Context: test-results\onboarding-una-cuenta-con--ca78c--puede-dar-de-alta-el-salón-chromium\error-context.md
 
@@ -1819,7 +1819,7 @@ Running 157 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.get: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:118:36
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:118:36
 
     Error Context: test-results\onboarding-las-páginas-con-6c2a9-no-referrer-y-no-se-cachean-chromium\error-context.md
 
@@ -1849,8 +1849,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:129:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\onboarding.spec.ts:129:9
 
     Error Context: test-results\onboarding-accesibilidad-y-375-px-del-formulario-de-alta-chromium\error-context.md
 
@@ -1880,9 +1880,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerPage (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:26:37
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerPage (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:26:37
 
     Error Context: test-results\owner-employee-el-owner-si-e577e-uenta-y-el-botón-desaparece-chromium\error-context.md
 
@@ -1912,9 +1912,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerPage (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:39:29
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerPage (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:39:29
 
     Error Context: test-results\owner-employee-un-nombre-v-d1e14--el-servidor-y-no-crea-nada-chromium\error-context.md
 
@@ -1944,9 +1944,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerPage (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:49:37
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerPage (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:49:37
 
     Error Context: test-results\owner-employee-enviar-dos--9ed29-mulario-no-duplica-la-ficha-chromium\error-context.md
 
@@ -1976,9 +1976,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerPage (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:63:29
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerPage (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:63:29
 
     Error Context: test-results\owner-employee-no-se-ofrec-3c5c5-iene-ficha-ni-a-un-empleado-chromium\error-context.md
 
@@ -2008,9 +2008,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerPage (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:77:20
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerPage (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\owner-employee.spec.ts:77:20
 
     Error Context: test-results\owner-employee-la-pantalla-e0d72-cumple-axe-y-cabe-en-375-px-chromium\error-context.md
 
@@ -2040,9 +2040,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:69:20
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:69:20
 
     Error Context: test-results\panel-calendar-REQ-003-tra-be4a2-ersonal-llega-al-calendario-chromium\error-context.md
 
@@ -2072,9 +2072,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:81:57
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:81:57
 
     Error Context: test-results\panel-calendar-REQ-010-el--f82b8-ea-cliente-de-otra-reserva--chromium\error-context.md
 
@@ -2104,9 +2104,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:125:57
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:125:57
 
     Error Context: test-results\panel-calendar-REQ-010-la--162ce-a-semana-del-cambio-de-hora-chromium\error-context.md
 
@@ -2136,9 +2136,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:153:57
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:153:57
 
     Error Context: test-results\panel-calendar-REQ-016-el--4c8eb--al-cliente-por-sus-canales-chromium\error-context.md
 
@@ -2168,9 +2168,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:179:51
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:179:51
 
     Error Context: test-results\panel-calendar-REQ-016-un--c20c4-que-fuerce-el-identificador-chromium\error-context.md
 
@@ -2200,9 +2200,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:206:57
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:206:57
 
     Error Context: test-results\panel-calendar-REQ-013-el--d416b-el-consentimiento-declarado-chromium\error-context.md
 
@@ -2232,9 +2232,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:246:57
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:246:57
 
     Error Context: test-results\panel-calendar-REQ-013-sin-3f256-tra-nombre-vacío-se-rechaza-chromium\error-context.md
 
@@ -2264,9 +2264,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:273:57
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:273:57
 
     Error Context: test-results\panel-calendar-REQ-012-013-8755c-se-crea-una-segunda-reserva-chromium\error-context.md
 
@@ -2296,9 +2296,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:291:51
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:291:51
 
     Error Context: test-results\panel-calendar-REQ-013-un--6c6e1--a-otro-empleado-se-rechaza-chromium\error-context.md
 
@@ -2328,9 +2328,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:320:57
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:320:57
 
     Error Context: test-results\panel-calendar-REQ-030-las-3adc4-ancelan-desde-el-calendario-chromium\error-context.md
 
@@ -2360,9 +2360,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:374:34
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:374:34
 
     Error Context: test-results\panel-calendar-REQ-030-un--22362-rbidden-la-prueba-pgTAP-15--chromium\error-context.md
 
@@ -2392,9 +2392,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:389:57
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:40:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:389:57
 
     Error Context: test-results\panel-calendar-el-calendar-0838a-mplen-axe-y-caben-en-375-px-chromium\error-context.md
 
@@ -2424,8 +2424,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-nav.spec.ts:14:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-nav.spec.ts:14:9
 
     Error Context: test-results\panel-nav-el-menú-del-panel-marca-solo-la-sección-actual-chromium\error-context.md
 
@@ -2455,8 +2455,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-nav.spec.ts:39:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-nav.spec.ts:39:9
 
     Error Context: test-results\panel-nav-botones-campos-y-51ebd-den-al-menos-44-px-a-375-px-chromium\error-context.md
 
@@ -2486,9 +2486,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:25:29
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:25:29
 
     Error Context: test-results\panel-review-A-01-el-perfi-2c05c-ug-creado-después-de-un-404-chromium\error-context.md
 
@@ -2518,9 +2518,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:53:34
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:53:34
 
     Error Context: test-results\panel-review-REQ-016-un-em-554b3-con-éxito-su-propia-reserva-chromium\error-context.md
 
@@ -2550,9 +2550,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:72:57
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:72:57
 
     Error Context: test-results\panel-review-A-08-una-rese-d9e85-celada-da-un-mensaje-propio-chromium\error-context.md
 
@@ -2582,9 +2582,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:93:57
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:93:57
 
     Error Context: test-results\panel-review-A-09-guardar--6a910-de-un-empleado-dado-de-baja-chromium\error-context.md
 
@@ -2614,9 +2614,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:109:57
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-review.spec.ts:109:57
 
     Error Context: test-results\panel-review-A-04-A-05-más-3cf44-res-de-cliente-se-resuelven-chromium\error-context.md
 
@@ -2646,9 +2646,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:56:29
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at owner (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:56:29
 
     Error Context: test-results\panel-schedule-REQ-008-el--791e0-ario-semanal-de-un-empleado-chromium\error-context.md
 
@@ -2678,9 +2678,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:81:46
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at owner (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:81:46
 
     Error Context: test-results\panel-schedule-REQ-008-se--78b0d-ramos-contiguos-se-permiten-chromium\error-context.md
 
@@ -2710,9 +2710,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:98:37
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at owner (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:98:37
 
     Error Context: test-results\panel-schedule-REQ-008-el--10e19-de-a-varios-días-de-una-vez-chromium\error-context.md
 
@@ -2742,9 +2742,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:109:46
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at owner (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:109:46
 
     Error Context: test-results\panel-schedule-REQ-008-si--79088-ngún-día-marcado-se-rechaza-chromium\error-context.md
 
@@ -2774,9 +2774,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:124:46
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at owner (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:124:46
 
     Error Context: test-results\panel-schedule-REQ-008-un--15b3d-s-se-rechaza-en-el-servidor-chromium\error-context.md
 
@@ -2806,9 +2806,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:136:40
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at owner (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:136:40
 
     Error Context: test-results\panel-schedule-REQ-008-un--3eeb5-de-tocar-el-horario-de-otro-chromium\error-context.md
 
@@ -2838,9 +2838,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:167:46
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at owner (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:167:46
 
     Error Context: test-results\panel-schedule-REQ-008-una-73947-s-afectadas-sin-cancelarlas-chromium\error-context.md
 
@@ -2870,9 +2870,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:195:46
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at owner (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:195:46
 
     Error Context: test-results\panel-schedule-REQ-008-una-dc0fa-angos-inválidos-se-rechazan-chromium\error-context.md
 
@@ -2902,9 +2902,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:230:13
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at owner (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:230:13
 
     Error Context: test-results\panel-schedule-REQ-008-bor-db2ba--no-puede-borrar-la-de-esta-chromium\error-context.md
 
@@ -2934,9 +2934,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:255:46
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at owner (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-schedule.spec.ts:255:46
 
     Error Context: test-results\panel-schedule-la-pantalla-d9560-cumple-axe-y-cabe-en-375-px-chromium\error-context.md
 
@@ -2966,9 +2966,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:46:29
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:46:29
 
     Error Context: test-results\panel-services-REQ-006-el--b3005-ueda-guardado-con-sus-datos-chromium\error-context.md
 
@@ -2998,9 +2998,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:63:29
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:63:29
 
     Error Context: test-results\panel-services-REQ-006-se--97f0e-ervidor-y-no-se-guarda-nada-chromium\error-context.md
 
@@ -3030,9 +3030,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:81:46
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:81:46
 
     Error Context: test-results\panel-services-REQ-006-edi-37af0-s-y-desactivar-las-conserva-chromium\error-context.md
 
@@ -3062,9 +3062,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:112:46
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:112:46
 
     Error Context: test-results\panel-services-REQ-007-asi-51e37--empleados-aparece-el-aviso-chromium\error-context.md
 
@@ -3094,9 +3094,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:139:13
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:139:13
 
     Error Context: test-results\panel-services-REQ-006-un--b3f3d-no-toca-los-de-otra-empresa-chromium\error-context.md
 
@@ -3126,9 +3126,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:171:46
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:171:46
 
     Error Context: test-results\panel-services-REQ-032-el--38af2-servicios-activos-asignados-chromium\error-context.md
 
@@ -3158,9 +3158,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:210:29
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:210:29
 
     Error Context: test-results\panel-services-REQ-032-un--c7abc-empleado-no-edita-el-perfil-chromium\error-context.md
 
@@ -3190,9 +3190,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:232:23
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:232:23
 
     Error Context: test-results\panel-services-REQ-032-una-eb766-atos-de-contacto-se-escapan-chromium\error-context.md
 
@@ -3222,9 +3222,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:243:46
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-services.spec.ts:243:46
 
     Error Context: test-results\panel-services-las-pantall-5522d-mplen-axe-y-caben-en-375-px-chromium\error-context.md
 
@@ -3254,9 +3254,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:41:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:72:13
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:41:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:72:13
 
     Error Context: test-results\privacy-REQ-029-el-owner-v-1fdbf-mo-email-se-agrupan-y-busca-chromium\error-context.md
 
@@ -3286,9 +3286,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:41:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:93:13
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:41:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:93:13
 
     Error Context: test-results\privacy-REQ-029-el-owner-e-faab9-e-otras-personas-ni-enlaces-chromium\error-context.md
 
@@ -3318,9 +3318,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:41:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:126:13
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:41:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:126:13
 
     Error Context: test-results\privacy-REQ-029-anonimizar-60765-cto-y-conserva-el-historial-chromium\error-context.md
 
@@ -3350,9 +3350,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:41:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:173:13
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:41:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:173:13
 
     Error Context: test-results\privacy-REQ-029-un-emplead-f12cb-den-a-los-datos-de-clientes-chromium\error-context.md
 
@@ -3382,9 +3382,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:41:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:201:13
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:41:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:201:13
 
     Error Context: test-results\privacy-REQ-029-el-cliente-accab-uras-debe-cancelarlas-antes-chromium\error-context.md
 
@@ -3414,9 +3414,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:41:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:239:13
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:41:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:239:13
 
     Error Context: test-results\privacy-REQ-029-sin-sesión-9e080--sin-verificar-en-pgTAP-18--chromium\error-context.md
 
@@ -3446,9 +3446,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at salon (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:41:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:249:13
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at salon (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:41:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\privacy.spec.ts:249:13
 
     Error Context: test-results\privacy-los-textos-de-los--c7d9e-muestra-claves-sin-traducir-chromium\error-context.md
 
@@ -3476,7 +3476,7 @@ Running 157 tests using 1 worker
       89 |   await page.getByRole('link', { name: /Reservieren.*Corte/ }).click();
       90 |   await expect(page.getByRole('heading', { level: 1, name: 'Termin buchen' })).toBeVisible();
       91 |   // Calendario: solo los lunes (los únicos días con horario) se pueden elegir; el resto son texto, no enlaces.
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:88:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:88:14
 
     Error Context: test-results\public-booking-REQ-011-034-38d4d-ega-a-su-reserva-con-enlace-chromium\error-context.md
 
@@ -3504,7 +3504,7 @@ Running 157 tests using 1 worker
       135 |     await pickSlot(page, '10:00');
       136 |     await fillAndBook(page, uniqueEmail(`c${i}`));
       137 |     await expect(page).toHaveURL(/\/booking\//);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:134:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:134:16
 
     Error Context: test-results\public-booking-REQ-012-con-4c000-después-el-hueco-desaparece-chromium\error-context.md
 
@@ -3532,7 +3532,7 @@ Running 157 tests using 1 worker
       154 |   await pickSlot(page, '09:30');
       155 |   await page.waitForURL(/slot=/);
       156 |   await expect(page.getByRole('button', { name: 'Verbindlich buchen' })).toBeVisible();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:153:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:153:14
 
     Error Context: test-results\public-booking-REQ-011-si--8cdc1-esca-y-se-puede-elegir-otro-chromium\error-context.md
 
@@ -3560,7 +3560,7 @@ Running 157 tests using 1 worker
       184 |   const first = page.getByRole('link', { name: /^\d{2}:\d{2}$/ }).first();
       185 |   await expect(first).toBeVisible();
       186 |   await first.click();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:183:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:183:14
 
     Error Context: test-results\public-booking-REQ-015-una-57b05-frece-cancelar-ni-modificar-chromium\error-context.md
 
@@ -3588,7 +3588,7 @@ Running 157 tests using 1 worker
       208 |     await pickSlot(page, '09:00');
       209 |     await page.locator(`form input[name="${field}"]`).evaluate((el, v) => ((el as HTMLInputElement).value = v), value);
       210 |     await fillAndBook(page, uniqueEmail('forzada'));
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:207:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:207:16
 
     Error Context: test-results\public-booking-una-petició-74dd2-o-se-rechaza-y-no-crea-nada-chromium\error-context.md
 
@@ -3616,7 +3616,7 @@ Running 157 tests using 1 worker
       223 |     await expect(page.getByRole('link', { name: '09:00', exact: true })).toBeVisible(); // la página sigue ofreciendo los huecos reales
       224 |     await expect(page.getByRole('button', { name: 'Verbindlich buchen' })).toHaveCount(0);
       225 |   }
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:222:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:222:16
 
     Error Context: test-results\public-booking-un-hueco-ma-03011-lista-no-abre-el-formulario-chromium\error-context.md
 
@@ -3644,7 +3644,7 @@ Running 157 tests using 1 worker
       232 |   await pickSlot(page, '09:00');
       233 |   await page.locator('form').evaluate((el) => {
       234 |     (el as HTMLFormElement).noValidate = true;
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:231:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:231:14
 
     Error Context: test-results\public-booking-NFR-004-dat-8dc68-er-el-sitio-y-no-crean-nada-chromium\error-context.md
 
@@ -3672,7 +3672,7 @@ Running 157 tests using 1 worker
       256 |       await pickSlot(page, time);
       257 |       await fillAndBook(page, uniqueEmail(`ip${i}`));
       258 |       if (i < 2) {
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:255:18
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:255:18
 
     Error Context: test-results\public-booking-REQ-028-el--b570e-tra-IP-tiene-su-propio-cupo-chromium\error-context.md
 
@@ -3700,7 +3700,7 @@ Running 157 tests using 1 worker
       284 |     await pickSlot(page, time);
       285 |     await fillAndBook(page, email);
       286 |     if (i < 3) await expect(page).toHaveURL(/\/booking\//);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:283:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:283:16
 
     Error Context: test-results\public-booking-REQ-028-más-2788d--se-rechazan-con-un-mensaje-chromium\error-context.md
 
@@ -3730,8 +3730,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:299:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:299:9
 
     Error Context: test-results\public-booking-REQ-004-una-ef214-a-y-la-ve-en-«mis-reservas»-chromium\error-context.md
 
@@ -3759,7 +3759,7 @@ Running 157 tests using 1 worker
       319 |   const response = await page.goto(`/de/${s.company.slug}/book?service=${'0'.repeat(8)}-0000-0000-0000-${'0'.repeat(12)}`);
       320 |   expect(response?.status()).toBe(200);
       321 |   await expect(page.getByRole('link', { name: /Corte/ })).toBeVisible();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:318:22
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:318:22
 
     Error Context: test-results\public-booking-un-servicio-56a46-de-servicios-nunca-un-error-chromium\error-context.md
 
@@ -3787,7 +3787,7 @@ Running 157 tests using 1 worker
       332 |   await expect(page.locator('main')).toContainText('keine freien Tage');
       333 |   await expect(page.getByRole('link', { name: 'Nächster Monat' })).toBeVisible();
       334 |   await expect(page.getByRole('table').getByRole('link')).toHaveCount(0);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:331:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:331:14
 
     Error Context: test-results\public-booking-un-mes-sin--73439-e-ir-más-allá-del-horizonte-chromium\error-context.md
 
@@ -3815,7 +3815,7 @@ Running 157 tests using 1 worker
       348 |
       349 |   const activate = async (name: string | RegExp, role: 'link' | 'button' = 'link') => {
       350 |     const target = page.getByRole(role, { name });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:347:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:347:14
 
     Error Context: test-results\public-booking-NFR-001-se--3068b-eclado-y-el-foco-es-visible-chromium\error-context.md
 
@@ -3843,7 +3843,7 @@ Running 157 tests using 1 worker
       385 |     await axeAndNarrow(page);
       386 |   }
       387 |   await page.goto(bookUrl(s, monday));
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:384:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\public-booking.spec.ts:384:16
 
     Error Context: test-results\public-booking-NFR-001-002-9abad-cumple-axe-y-cabe-en-375-px-chromium\error-context.md
 
@@ -3871,7 +3871,7 @@ Running 157 tests using 1 worker
       37 |   const href = await page.locator('link[rel="manifest"]').getAttribute('href');
       38 |   expect(href).toBeTruthy();
       39 |   const response = await request.get(href ?? '');
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:36:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:36:14
 
     Error Context: test-results\pwa-el-manifiesto-es-válido-y-está-enlazado-desde-la-página-chromium\error-context.md
 
@@ -3897,7 +3897,7 @@ Running 157 tests using 1 worker
       73 |   await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', /^#[0-9a-f]{6}$/i);
       74 |   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', /icon/);
       75 | });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:72:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:72:14
 
     Error Context: test-results\pwa-la-página-declara-el-color-del-tema-y-el-icono-para-iOS-chromium\error-context.md
 
@@ -3923,7 +3923,7 @@ Running 157 tests using 1 worker
       79 |   const result = await registered(page);
       80 |   expect(result).toBe('http://localhost:3100/|activated');
       81 |   const response = await request.get('/sw.js');
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:78:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:78:14
 
     Error Context: test-results\pwa-el-service-worker-se-r-25e14-activa-y-se-sirve-sin-caché-chromium\error-context.md
 
@@ -3949,7 +3949,7 @@ Running 157 tests using 1 worker
       89 |   await registered(page);
       90 |   await context.setOffline(true);
       91 |
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:88:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:88:14
 
     Error Context: test-results\pwa-sin-conexión-una-naveg-16bda-hay-formularios-ni-reservas-chromium\error-context.md
 
@@ -3975,7 +3975,7 @@ Running 157 tests using 1 worker
       112 |   await registered(page);
       113 |   // Una página que existe y muestra datos (la de un enlace inexistente es suficiente para que se intente cachear algo).
       114 |   await page.goto('/de/booking/enlace-de-prueba');
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:111:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:111:14
 
     Error Context: test-results\pwa-no-se-guarda-ninguna-p-7b21d-endo-la-página-sin-conexión-chromium\error-context.md
 
@@ -4001,7 +4001,7 @@ Running 157 tests using 1 worker
       133 |   await registered(page);
       134 |   await context.setOffline(true);
       135 |   const outcome = await page.evaluate(() => fetch('/api/no-existe').then((response) => `status:${response.status}`, () => 'error de red'));
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:132:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:132:14
 
     Error Context: test-results\pwa-sin-conexión-solo-se-s-a1a6a-cibe-la-página-sin-conexión-chromium\error-context.md
 
@@ -4027,7 +4027,7 @@ Running 157 tests using 1 worker
       142 |   await registered(page);
       143 |   await context.setOffline(true);
       144 |   await page.goto('/de');
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:141:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:141:14
 
     Error Context: test-results\pwa-el-botón-«Erneut-versu-ef24a-uelta-aparece-la-aplicación-chromium\error-context.md
 
@@ -4053,7 +4053,7 @@ Running 157 tests using 1 worker
       152 |   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
       153 |   expect(results.violations.map((v) => v.id)).toEqual([]);
       154 |   await page.setViewportSize({ width: 375, height: 812 });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:151:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\pwa.spec.ts:151:14
 
     Error Context: test-results\pwa-la-página-sin-conexión-c5a23-px-y-respeta-el-modo-oscuro-chromium\error-context.md
 
@@ -4081,8 +4081,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:16:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:16:9
 
     Error Context: test-results\security-A-01-la-cookie-de-sesión-es-httpOnly-y-SameSite-Lax-chromium\error-context.md
 
@@ -4107,7 +4107,7 @@ Running 157 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.get: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:29:36
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:29:36
 
     Error Context: test-results\security-A-03-cabeceras-de-seguridad-en-de-login-chromium\error-context.md
 
@@ -4132,7 +4132,7 @@ Running 157 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.get: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:29:36
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:29:36
 
     Error Context: test-results\security-A-03-cabeceras-de-seguridad-en-en-signup-chromium\error-context.md
 
@@ -4157,7 +4157,7 @@ Running 157 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.get: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:29:36
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:29:36
 
     Error Context: test-results\security-A-03-cabeceras-de-seguridad-en-es-forgot-password-chromium\error-context.md
 
@@ -4182,7 +4182,7 @@ Running 157 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.get: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:40:38
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:40:38
 
     Error Context: test-results\security-las-páginas-con-t-ba7cf-o-referrer-y-no-store-en-de-chromium\error-context.md
 
@@ -4207,7 +4207,7 @@ Running 157 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.get: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:40:38
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:40:38
 
     Error Context: test-results\security-las-páginas-con-t-9e7d5-o-referrer-y-no-store-en-en-chromium\error-context.md
 
@@ -4232,7 +4232,7 @@ Running 157 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.get: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:40:38
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:40:38
 
     Error Context: test-results\security-las-páginas-con-t-625bc-o-referrer-y-no-store-en-es-chromium\error-context.md
 
@@ -4260,7 +4260,7 @@ Running 157 tests using 1 worker
       51 |   await expect(page).toHaveURL(/\/de\/login\?linkError=1$/);
       52 |   await page.goto(`/auth/confirm?${dup}&type=signup&type=recovery&next=%2Fde%2Faccount`);
       53 |   await expect(page).toHaveURL(/\/de\/login\?linkError=1$/);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:50:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:50:14
 
     Error Context: test-results\security-A-02-un-enlace-co-71427-rechaza-fijación-de-sesión--chromium\error-context.md
 
@@ -4288,7 +4288,7 @@ Running 157 tests using 1 worker
       87 |   await expect(page).toHaveURL(/\/de\/login\?linkError=1$/);
       88 |   await page.goto('/de/account');
       89 |   await expect(page).toHaveURL(/\/de\/login/);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:86:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:86:14
 
     Error Context: test-results\security-A-02-el-ataque-co-dd4a6--con-la-sesión-del-atacante-chromium\error-context.md
 
@@ -4316,7 +4316,7 @@ Running 157 tests using 1 worker
       105 |   await expect(page).toHaveURL(/\/de\/login\?confirmed=1/);
       106 |   await page.goto('/de/account');
       107 |   await expect(page).toHaveURL(/\/de\/login/);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:104:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:104:14
 
     Error Context: test-results\security-R-02-T-10-el-enla-a7dc1--ninguna-sesión-login-CSRF--chromium\error-context.md
 
@@ -4346,8 +4346,8 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:117:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:117:9
 
     Error Context: test-results\security-A-07-«mis-reserva-58612-s-de-los-clientes-del-salón-chromium\error-context.md
 
@@ -4375,7 +4375,7 @@ Running 157 tests using 1 worker
       128 |     await page.getByLabel('E-Mail').fill(email);
       129 |     await page.getByLabel('Passwort').fill(PASSWORD);
       130 |     await page.getByRole('button', { name: 'Konto erstellen' }).click();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:127:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:127:16
 
     Error Context: test-results\security-A-04-registrar-do-21b72-uencia-no-delata-la-cuenta--chromium\error-context.md
 
@@ -4403,7 +4403,7 @@ Running 157 tests using 1 worker
       139 |   await page.getByLabel('E-Mail').fill(uniqueEmail('larga'));
       140 |   await page.getByLabel('Passwort').evaluate((input: HTMLInputElement) => {
       141 |     if (input.form) input.form.noValidate = true;
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:138:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\security.spec.ts:138:14
 
     Error Context: test-results\security-A-12-un-fallo-del-3b7fc--no-dice-«revisa-tu-correo»-chromium\error-context.md
 
@@ -4433,9 +4433,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:32:44
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:32:44
 
     Error Context: test-results\staff-REQ-002-el-owner-inv-9da86-uenta-y-entra-como-empleado-chromium\error-context.md
 
@@ -4465,9 +4465,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:62:42
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:62:42
 
     Error Context: test-results\staff-REQ-002-un-enlace-re-8825d-so-ni-consume-la-invitación-chromium\error-context.md
 
@@ -4497,9 +4497,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:90:42
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:90:42
 
     Error Context: test-results\staff-REQ-002-una-invitaci-d4440-uenta-sin-sesión-se-rechaza-chromium\error-context.md
 
@@ -4529,9 +4529,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:108:31
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:108:31
 
     Error Context: test-results\staff-REQ-002-un-email-inválido-no-envía-ninguna-invitación-chromium\error-context.md
 
@@ -4561,9 +4561,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:121:44
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:121:44
 
     Error Context: test-results\staff-REQ-030-al-dar-de-ba-e040c-ión-ya-no-ve-nada-del-salón-chromium\error-context.md
 
@@ -4593,9 +4593,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:145:31
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:145:31
 
     Error Context: test-results\staff-REQ-030-no-se-puede-dar-de-baja-al-último-owner-chromium\error-context.md
 
@@ -4625,9 +4625,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:153:20
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:153:20
 
     Error Context: test-results\staff-no-se-envía-correo-a-3dd87--cuando-la-invitación-falla-chromium\error-context.md
 
@@ -4657,9 +4657,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:168:20
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\staff.spec.ts:168:20
 
     Error Context: test-results\staff-accesibilidad-y-375-px-del-panel-del-salón-chromium\error-context.md
 
@@ -4689,9 +4689,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:25:29
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:25:29
 
     Error Context: test-results\whatsapp-link-el-owner-gua-1df27-leva-a-wa-me-con-el-mensaje-chromium\error-context.md
 
@@ -4721,9 +4721,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:60:29
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:60:29
 
     Error Context: test-results\whatsapp-link-sin-número-n-72ac3-r-el-número-oculta-el-botón-chromium\error-context.md
 
@@ -4753,9 +4753,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:90:29
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:90:29
 
     Error Context: test-results\whatsapp-link-el-nombre-de-57d70-enlace-y-no-rompe-la-página-chromium\error-context.md
 
@@ -4785,9 +4785,9 @@ Running 157 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:109:23
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\whatsapp-link.spec.ts:109:23
 
     Error Context: test-results\whatsapp-link-un-employee--bb9f3-úmero-de-WhatsApp-del-salón-chromium\error-context.md
 

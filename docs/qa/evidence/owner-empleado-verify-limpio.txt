@@ -265,7 +265,7 @@ Running 155 tests using 1 worker
       163 |   await expect(page.locator('main').getByRole('alert')).toBeVisible();
       164 |   expect(await countMails(victim)).toBe(0);
       165 | });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:162:22
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:162:22
 
     Error Context: test-results\staff-no-se-envía-correo-a-3dd87--cuando-la-invitación-falla-chromium\error-context.md
 

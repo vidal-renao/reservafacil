@@ -28,7 +28,7 @@
 AssertionError: expected '<p>Ihre Reservierung bei Salon Rosa i…' to contain 'ReservaFácil · © VIDAL ECOSYSTEM'
 
 Expected: "ReservaFácil · © VIDAL ECOSYSTEM"
-Received: "<p>Ihre Reservierung bei Salon Rosa ist bestätigt.</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: +41 44 111 22 33</li></ul><p><a href="http://localhost:3100/de/booking/abc-DEF_123">Reservierung ansehen, ändern oder stornieren</a></p>"
+Received: "<p>Ihre Reservierung bei Salon Rosa ist bestätigt.</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: <TELEFONO></li></ul><p><a href="http://localhost:3100/de/booking/abc-DEF_123">Reservierung ansehen, ändern oder stornieren</a></p>"
 
  ❯ tests/unit/email-brand.test.ts:31:23
      29|   it.each(['confirmation', 'rescheduled', 'cancellation'] as const)('%…
@@ -44,7 +44,7 @@ Received: "<p>Ihre Reservierung bei Salon Rosa ist bestätigt.</p><ul><li>Leistu
 AssertionError: expected '<p>Ihre Reservierung bei Salon Rosa w…' to contain 'ReservaFácil · © VIDAL ECOSYSTEM'
 
 Expected: "ReservaFácil · © VIDAL ECOSYSTEM"
-Received: "<p>Ihre Reservierung bei Salon Rosa wurde geändert. Die neuen Angaben:</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: +41 44 111 22 33</li></ul><p><a href="http://localhost:3100/de/booking/abc-DEF_123">Reservierung ansehen, ändern oder stornieren</a></p>"
+Received: "<p>Ihre Reservierung bei Salon Rosa wurde geändert. Die neuen Angaben:</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: <TELEFONO></li></ul><p><a href="http://localhost:3100/de/booking/abc-DEF_123">Reservierung ansehen, ändern oder stornieren</a></p>"
 
  ❯ tests/unit/email-brand.test.ts:31:23
      29|   it.each(['confirmation', 'rescheduled', 'cancellation'] as const)('%…
@@ -60,7 +60,7 @@ Received: "<p>Ihre Reservierung bei Salon Rosa wurde geändert. Die neuen Angabe
 AssertionError: expected '<p>Ihre Reservierung bei Salon Rosa w…' to contain 'ReservaFácil · © VIDAL ECOSYSTEM'
 
 Expected: "ReservaFácil · © VIDAL ECOSYSTEM"
-Received: "<p>Ihre Reservierung bei Salon Rosa wurde storniert. Die stornierte Reservierung:</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: +41 44 111 22 33</li></ul><p><a href="http://localhost:3100/de/booking/abc-DEF_123">Reservierung ansehen, ändern oder stornieren</a></p>"
+Received: "<p>Ihre Reservierung bei Salon Rosa wurde storniert. Die stornierte Reservierung:</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: <TELEFONO></li></ul><p><a href="http://localhost:3100/de/booking/abc-DEF_123">Reservierung ansehen, ändern oder stornieren</a></p>"
 
  ❯ tests/unit/email-brand.test.ts:31:23
      29|   it.each(['confirmation', 'rescheduled', 'cancellation'] as const)('%…
@@ -79,7 +79,7 @@ AssertionError: expected '<p>Your booking at Salon Rosa is conf…' to match /^<
 /^<!DOCTYPE html>/
 
 + Received:
-"<p>Your booking at Salon Rosa is confirmed.</p><ul><li>Service: Herrenschnitt</li><li>Staff member: Ana</li><li>Time: 07.12.2026 13:00</li><li>Salon phone: +41 44 111 22 33</li></ul><p><a href=\"http://localhost:3100/en/booking/abc-DEF_123\">View, change or cancel your booking</a></p>"
+"<p>Your booking at Salon Rosa is confirmed.</p><ul><li>Service: Herrenschnitt</li><li>Staff member: Ana</li><li>Time: 07.12.2026 13:00</li><li>Salon phone: <TELEFONO></li></ul><p><a href=\"http://localhost:3100/en/booking/abc-DEF_123\">View, change or cancel your booking</a></p>"
 
  ❯ tests/unit/email-brand.test.ts:37:23
      35|   it('es un documento HTML con idioma, maquetado en tablas y ancho máx…
@@ -95,7 +95,7 @@ AssertionError: expected '<p>Your booking at Salon Rosa is conf…' to match /^<
 AssertionError: expected '<p>Ihre Reservierung bei Salon Rosa i…' to contain 'bgcolor="#0f5c5c"'
 
 Expected: "bgcolor="#0f5c5c""
-Received: "<p>Ihre Reservierung bei Salon Rosa ist bestätigt.</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: +41 44 111 22 33</li></ul><p><a href="http://localhost:3100/de/booking/abc-DEF_123">Reservierung ansehen, ändern oder stornieren</a></p>"
+Received: "<p>Ihre Reservierung bei Salon Rosa ist bestätigt.</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: <TELEFONO></li></ul><p><a href="http://localhost:3100/de/booking/abc-DEF_123">Reservierung ansehen, ändern oder stornieren</a></p>"
 
  ❯ tests/unit/email-brand.test.ts:49:23
      47|     const mail = composeEmail('confirmation', base, 'http://localhost:…
@@ -114,7 +114,7 @@ AssertionError: expected '<p>Tu reserva en Salon Rosa se ha mod…' to match /<d
 /<div style="display:none;[^"]*"[^>]*>Tu reserva en Salon Rosa se ha modificado\./
 
 + Received:
-"<p>Tu reserva en Salon Rosa se ha modificado. Los nuevos datos:</p><ul><li>Servicio: Herrenschnitt</li><li>Empleado: Ana</li><li>Hora: 07.12.2026 13:00</li><li>Teléfono del salón: +41 44 111 22 33</li></ul><p><a href=\"http://localhost:3100/es/booking/abc-DEF_123\">Ver, cambiar o cancelar tu reserva</a></p>"
+"<p>Tu reserva en Salon Rosa se ha modificado. Los nuevos datos:</p><ul><li>Servicio: Herrenschnitt</li><li>Empleado: Ana</li><li>Hora: 07.12.2026 13:00</li><li>Teléfono del salón: <TELEFONO></li></ul><p><a href=\"http://localhost:3100/es/booking/abc-DEF_123\">Ver, cambiar o cancelar tu reserva</a></p>"
 
  ❯ tests/unit/email-brand.test.ts:57:23
      55|   it('lleva un preheader oculto con la frase principal', () => {
@@ -130,7 +130,7 @@ AssertionError: expected '<p>Tu reserva en Salon Rosa se ha mod…' to match /<d
 AssertionError: expected '<p>Ihre Reservierung bei Salon Rosa w…' to contain 'ReservaFácil · © VIDAL ECOSYSTEM'
 
 Expected: "ReservaFácil · © VIDAL ECOSYSTEM"
-Received: "<p>Ihre Reservierung bei Salon Rosa wurde storniert. Die stornierte Reservierung:</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: +41 44 111 22 33</li></ul>"
+Received: "<p>Ihre Reservierung bei Salon Rosa wurde storniert. Die stornierte Reservierung:</p><ul><li>Leistung: Herrenschnitt</li><li>Mitarbeiter: Ana</li><li>Zeit: 07.12.2026 13:00</li><li>Telefon des Salons: <TELEFONO></li></ul>"
 
  ❯ tests/unit/email-brand.test.ts:73:23
      71|     expect(mail.html).not.toContain(de.notify.email.linkFallback);
@@ -154,7 +154,7 @@ AssertionError: expected 1 to be 2 // Object.is equality
  ❯ tests/unit/email-brand.test.ts:78:60
      76|   it('el teléfono del salón aparece en la tarjeta y en el pie, sin enl…
      77|     const mail = composeEmail('confirmation', base, 'http://localhost:…
-     78|     expect(mail.html.split('+41 44 111 22 33').length - 1).toBe(2);
+     78|     expect(mail.html.split('<TELEFONO>').length - 1).toBe(2);
        |                                                            ^
      79|     expect(mail.html).not.toContain('tel:');
      80|   });
@@ -169,7 +169,7 @@ Received: "<p>Sie wurden eingeladen, bei Salón Ana mitzuarbeiten. Der Link ist 
 
  ❯ tests/unit/email-brand.test.ts:87:23
      85|   it.each(['de', 'en', 'es'] as const)('invitación de personal en %s: …
-     86|     const mail = staffInvitationEmail(locale, { to: 'x@test.local', co…
+     86|     const mail = staffInvitationEmail(locale, { to: '<EMAIL>', co…
      87|     expect(mail.html).toContain(BRAND);
        |                       ^
      88|     expect(mail.text.trimEnd().endsWith(BRAND)).toBe(true);
@@ -185,7 +185,7 @@ Received: "<p>You have been invited to work at Salón Ana. The link is valid for
 
  ❯ tests/unit/email-brand.test.ts:87:23
      85|   it.each(['de', 'en', 'es'] as const)('invitación de personal en %s: …
-     86|     const mail = staffInvitationEmail(locale, { to: 'x@test.local', co…
+     86|     const mail = staffInvitationEmail(locale, { to: '<EMAIL>', co…
      87|     expect(mail.html).toContain(BRAND);
        |                       ^
      88|     expect(mail.text.trimEnd().endsWith(BRAND)).toBe(true);
@@ -201,7 +201,7 @@ Received: "<p>Te han invitado a trabajar en Salón Ana. El enlace es válido 7 d
 
  ❯ tests/unit/email-brand.test.ts:87:23
      85|   it.each(['de', 'en', 'es'] as const)('invitación de personal en %s: …
-     86|     const mail = staffInvitationEmail(locale, { to: 'x@test.local', co…
+     86|     const mail = staffInvitationEmail(locale, { to: '<EMAIL>', co…
      87|     expect(mail.html).toContain(BRAND);
        |                       ^
      88|     expect(mail.text.trimEnd().endsWith(BRAND)).toBe(true);
@@ -217,7 +217,7 @@ Received: "<p>Tu reserva en Salón Ana está confirmada. Con este enlace persona
 
  ❯ tests/unit/email-brand.test.ts:97:23
      95|   it('el correo del enlace de reserva usa el mismo envoltorio', () => {
-     96|     const mail = bookingLinkEmail('es', { to: 'x@test.local', company:…
+     96|     const mail = bookingLinkEmail('es', { to: '<EMAIL>', company:…
      97|     expect(mail.html).toContain(BRAND);
        |                       ^
      98|     expect(mail.html).toContain('max-width:560px');

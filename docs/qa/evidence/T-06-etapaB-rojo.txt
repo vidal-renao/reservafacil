@@ -3,8 +3,8 @@
       43 | }
       44 |
       45 | test('REQ-006: el owner crea un servicio y queda guardado con sus datos', async ({ browser }) => {
-        at axeClean (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\panel-services.spec.ts:42:106)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\panel-services.spec.ts:246:5
+        at axeClean (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\panel-services.spec.ts:42:106)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\panel-services.spec.ts:246:5
 
     Error Context: test-results\panel-services-las-pantall-5522d-mplen-axe-y-caben-en-375-px-chromium\error-context.md
 
