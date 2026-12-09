@@ -5,12 +5,12 @@ Connecting to local database...
 /Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/03_bookings_schema.test.sql ..... 
 # Failed test 27: "dos fichas de invitado con el mismo email se admiten: cada reserva lleva sus propios datos (T-01)"
 #     died: 23505: duplicate key value violates unique constraint "customers_guest_email_unique"
-#         DETAIL:     Key (company_id, email)=(bc25f226-60d4-4d39-280b-52f95501dc38, A@TEST.LOCAL) already exists.
+#         DETAIL:     Key (company_id, email)=(bc25f226-60d4-4d39-280b-52f95501dc38, <EMAIL>) already exists.
 #         SCHEMA:     public
 #         TABLE:      customers
 #         CONSTRAINT: customers_guest_email_unique
 #         CONTEXT:
-#             SQL statement "insert into public.customers (company_id, name, email) values ('bc25f226-60d4-4d39-280b-52f95501dc38', 'Otro', 'A@TEST.LOCAL')"
+#             SQL statement "insert into public.customers (company_id, name, email) values ('bc25f226-60d4-4d39-280b-52f95501dc38', 'Otro', '<EMAIL>')"
 #             PL/pgSQL function lives_ok(text,text) line 14 at EXECUTE
 # Looks like you failed 1 test of 28
 Failed 1/28 subtests 

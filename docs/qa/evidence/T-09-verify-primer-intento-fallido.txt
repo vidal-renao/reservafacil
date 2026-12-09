@@ -245,8 +245,8 @@ Running 140 tests using 1 worker
       78 |   await page.setViewportSize({ width: 375, height: 812 });
       79 |   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
       80 |   await page.setViewportSize({ width: 1280, height: 720 });
-        at axeAndNarrow (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\customer-change.spec.ts:77:106)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\customer-change.spec.ts:360:5
+        at axeAndNarrow (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\customer-change.spec.ts:77:106)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\customer-change.spec.ts:360:5
 
     Error Context: test-results\customer-change-NFR-001-00-22eee-mplen-axe-y-caben-en-375-px-chromium\error-context.md
 
@@ -283,7 +283,7 @@ Running 140 tests using 1 worker
       104 |
       105 |   const email = uniqueEmail('cliente');
       106 |   await fillAndBook(page, email);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:103:58
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:103:58
 
     Error Context: test-results\public-booking-REQ-011-034-38d4d-ega-a-su-reserva-con-enlace-chromium\error-context.md
 
@@ -316,8 +316,8 @@ Running 140 tests using 1 worker
       78 |   await page.setViewportSize({ width: 375, height: 812 });
       79 |   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
       80 |   await page.setViewportSize({ width: 1280, height: 720 });
-        at axeAndNarrow (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:77:106)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:384:5
+        at axeAndNarrow (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:77:106)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:384:5
 
     Error Context: test-results\public-booking-NFR-001-002-9abad-cumple-axe-y-cabe-en-375-px-chromium\error-context.md
 

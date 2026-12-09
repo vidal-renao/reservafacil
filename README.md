@@ -16,13 +16,13 @@
 - **Task T-01 (development harness):** done.
 - **Booking features:** not implemented yet.
 
-Showing this repository as a finished product would be inaccurate. It documents how the product is being built. `[PENDIENTE DE CONFIRMAR: fecha prevista del primer flujo de reserva]`
+Showing this repository as a finished product would be inaccurate. It documents how the product is being built.
 
 ## Planned scope (from the specification)
 
 - Multi-company: each salon is an isolated tenant.
 - Installable web app (PWA) in German, English and Spanish.
-- Booking, availability and audit trail, with database-level rules. `[PENDIENTE DE CONFIRMAR: alcance exacto en specs/]`
+- Booking, availability and audit trail, with database-level rules. The detailed scope is described in `specs/`.
 
 ## Getting started
 

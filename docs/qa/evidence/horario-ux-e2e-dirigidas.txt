@@ -30,9 +30,9 @@ Running 14 tests using 1 worker
          |              ^
       11 | }
       12 |
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\helpers\ui.ts:10:14)
-        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:30:3)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:225:46
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\helpers\ui.ts:10:14)
+        at owner (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:30:3)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:225:46
 
     Error Context: test-results\panel-schedule-REQ-008-una-dc0fa-angos-inválidos-se-rechazan-chromium\error-context.md
 
@@ -64,9 +64,9 @@ Running 14 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\helpers\ui.ts:5:14)
-        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:260:13
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\helpers\ui.ts:5:14)
+        at owner (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:260:13
 
     Error Context: test-results\panel-schedule-REQ-008-bor-db2ba--no-puede-borrar-la-de-esta-chromium\error-context.md
 
@@ -98,9 +98,9 @@ Running 14 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\helpers\ui.ts:5:14)
-        at owner (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:30:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:285:46
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\helpers\ui.ts:5:14)
+        at owner (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:30:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-horario\tests\e2e\panel-schedule.spec.ts:285:46
 
     Error Context: test-results\panel-schedule-la-pantalla-d9560-cumple-axe-y-cabe-en-375-px-chromium\error-context.md
 

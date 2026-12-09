@@ -258,7 +258,7 @@ Running 148 tests using 1 worker
       91 |   // Calendario: solo los lunes (los únicos días con horario) se pueden elegir; el resto son texto, no enlaces.
       92 |   await expect(page.getByRole('table')).toBeVisible();
       93 |   const mondayLinks = await page.getByRole('table').getByRole('link').count();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:90:80
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:90:80
 
     Error Context: test-results\public-booking-REQ-011-034-38d4d-ega-a-su-reserva-con-enlace-chromium\error-context.md
 
@@ -286,7 +286,7 @@ Running 148 tests using 1 worker
       135 |     await pickSlot(page, '10:00');
       136 |     await fillAndBook(page, uniqueEmail(`c${i}`));
       137 |     await expect(page).toHaveURL(/\/booking\//);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:134:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:134:16
 
     Error Context: test-results\public-booking-REQ-012-con-4c000-después-el-hueco-desaparece-chromium\error-context.md
 
@@ -314,7 +314,7 @@ Running 148 tests using 1 worker
       154 |   await pickSlot(page, '09:30');
       155 |   await page.waitForURL(/slot=/);
       156 |   await expect(page.getByRole('button', { name: 'Verbindlich buchen' })).toBeVisible();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:153:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:153:14
 
     Error Context: test-results\public-booking-REQ-011-si--8cdc1-esca-y-se-puede-elegir-otro-chromium\error-context.md
 
@@ -342,7 +342,7 @@ Running 148 tests using 1 worker
       184 |   const first = page.getByRole('link', { name: /^\d{2}:\d{2}$/ }).first();
       185 |   await expect(first).toBeVisible();
       186 |   await first.click();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:183:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:183:14
 
     Error Context: test-results\public-booking-REQ-015-una-57b05-frece-cancelar-ni-modificar-chromium\error-context.md
 
@@ -370,7 +370,7 @@ Running 148 tests using 1 worker
       208 |     await pickSlot(page, '09:00');
       209 |     await page.locator(`form input[name="${field}"]`).evaluate((el, v) => ((el as HTMLInputElement).value = v), value);
       210 |     await fillAndBook(page, uniqueEmail('forzada'));
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:207:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:207:16
 
     Error Context: test-results\public-booking-una-petició-74dd2-o-se-rechaza-y-no-crea-nada-chromium\error-context.md
 
@@ -398,7 +398,7 @@ Running 148 tests using 1 worker
       223 |     await expect(page.getByRole('link', { name: '09:00', exact: true })).toBeVisible(); // la página sigue ofreciendo los huecos reales
       224 |     await expect(page.getByRole('button', { name: 'Verbindlich buchen' })).toHaveCount(0);
       225 |   }
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:222:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:222:16
 
     Error Context: test-results\public-booking-un-hueco-ma-03011-lista-no-abre-el-formulario-chromium\error-context.md
 
@@ -426,7 +426,7 @@ Running 148 tests using 1 worker
       232 |   await pickSlot(page, '09:00');
       233 |   await page.locator('form').evaluate((el) => {
       234 |     (el as HTMLFormElement).noValidate = true;
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:231:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:231:14
 
     Error Context: test-results\public-booking-NFR-004-dat-8dc68-er-el-sitio-y-no-crean-nada-chromium\error-context.md
 
@@ -454,7 +454,7 @@ Running 148 tests using 1 worker
       256 |       await pickSlot(page, time);
       257 |       await fillAndBook(page, uniqueEmail(`ip${i}`));
       258 |       if (i < 2) {
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:255:18
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:255:18
 
     Error Context: test-results\public-booking-REQ-028-el--b570e-tra-IP-tiene-su-propio-cupo-chromium\error-context.md
 
@@ -482,7 +482,7 @@ Running 148 tests using 1 worker
       284 |     await pickSlot(page, time);
       285 |     await fillAndBook(page, email);
       286 |     if (i < 3) await expect(page).toHaveURL(/\/booking\//);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:283:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:283:16
 
     Error Context: test-results\public-booking-REQ-028-más-2788d--se-rechazan-con-un-mensaje-chromium\error-context.md
 
@@ -512,8 +512,8 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:299:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:299:9
 
     Error Context: test-results\public-booking-REQ-004-una-ef214-a-y-la-ve-en-«mis-reservas»-chromium\error-context.md
 
@@ -541,7 +541,7 @@ Running 148 tests using 1 worker
       319 |   const response = await page.goto(`/de/${s.company.slug}/book?service=${'0'.repeat(8)}-0000-0000-0000-${'0'.repeat(12)}`);
       320 |   expect(response?.status()).toBe(200);
       321 |   await expect(page.getByRole('link', { name: /Corte/ })).toBeVisible();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:318:22
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:318:22
 
     Error Context: test-results\public-booking-un-servicio-56a46-de-servicios-nunca-un-error-chromium\error-context.md
 
@@ -569,7 +569,7 @@ Running 148 tests using 1 worker
       332 |   await expect(page.locator('main')).toContainText('keine freien Tage');
       333 |   await expect(page.getByRole('link', { name: 'Nächster Monat' })).toBeVisible();
       334 |   await expect(page.getByRole('table').getByRole('link')).toHaveCount(0);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:331:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:331:14
 
     Error Context: test-results\public-booking-un-mes-sin--73439-e-ir-más-allá-del-horizonte-chromium\error-context.md
 
@@ -597,7 +597,7 @@ Running 148 tests using 1 worker
       348 |
       349 |   const activate = async (name: string | RegExp, role: 'link' | 'button' = 'link') => {
       350 |     const target = page.getByRole(role, { name });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:347:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:347:14
 
     Error Context: test-results\public-booking-NFR-001-se--3068b-eclado-y-el-foco-es-visible-chromium\error-context.md
 
@@ -625,7 +625,7 @@ Running 148 tests using 1 worker
       385 |     await axeAndNarrow(page);
       386 |   }
       387 |   await page.goto(bookUrl(s, monday));
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:384:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:384:16
 
     Error Context: test-results\public-booking-NFR-001-002-9abad-cumple-axe-y-cabe-en-375-px-chromium\error-context.md
 
@@ -653,7 +653,7 @@ Running 148 tests using 1 worker
       37 |   const href = await page.locator('link[rel="manifest"]').getAttribute('href');
       38 |   expect(href).toBeTruthy();
       39 |   const response = await request.get(href ?? '');
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:36:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:36:14
 
     Error Context: test-results\pwa-el-manifiesto-es-válido-y-está-enlazado-desde-la-página-chromium\error-context.md
 
@@ -679,7 +679,7 @@ Running 148 tests using 1 worker
       73 |   await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', /^#[0-9a-f]{6}$/i);
       74 |   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', /icon/);
       75 | });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:72:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:72:14
 
     Error Context: test-results\pwa-la-página-declara-el-color-del-tema-y-el-icono-para-iOS-chromium\error-context.md
 
@@ -705,7 +705,7 @@ Running 148 tests using 1 worker
       79 |   const result = await registered(page);
       80 |   expect(result).toBe('http://localhost:3100/|activated');
       81 |   const response = await request.get('/sw.js');
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:78:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:78:14
 
     Error Context: test-results\pwa-el-service-worker-se-r-25e14-activa-y-se-sirve-sin-caché-chromium\error-context.md
 
@@ -731,7 +731,7 @@ Running 148 tests using 1 worker
       89 |   await registered(page);
       90 |   await context.setOffline(true);
       91 |
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:88:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:88:14
 
     Error Context: test-results\pwa-sin-conexión-una-naveg-16bda-hay-formularios-ni-reservas-chromium\error-context.md
 
@@ -757,7 +757,7 @@ Running 148 tests using 1 worker
       112 |   await registered(page);
       113 |   // Una página que existe y muestra datos (la de un enlace inexistente es suficiente para que se intente cachear algo).
       114 |   await page.goto('/de/booking/enlace-de-prueba');
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:111:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:111:14
 
     Error Context: test-results\pwa-no-se-guarda-ninguna-p-7b21d-endo-la-página-sin-conexión-chromium\error-context.md
 
@@ -783,7 +783,7 @@ Running 148 tests using 1 worker
       133 |   await registered(page);
       134 |   await context.setOffline(true);
       135 |   const outcome = await page.evaluate(() => fetch('/api/no-existe').then((response) => `status:${response.status}`, () => 'error de red'));
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:132:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:132:14
 
     Error Context: test-results\pwa-sin-conexión-solo-se-s-a1a6a-cibe-la-página-sin-conexión-chromium\error-context.md
 
@@ -809,7 +809,7 @@ Running 148 tests using 1 worker
       142 |   await registered(page);
       143 |   await context.setOffline(true);
       144 |   await page.goto('/de');
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:141:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:141:14
 
     Error Context: test-results\pwa-el-botón-«Erneut-versu-ef24a-uelta-aparece-la-aplicación-chromium\error-context.md
 
@@ -835,7 +835,7 @@ Running 148 tests using 1 worker
       152 |   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
       153 |   expect(results.violations.map((v) => v.id)).toEqual([]);
       154 |   await page.setViewportSize({ width: 375, height: 812 });
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:151:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\pwa.spec.ts:151:14
 
     Error Context: test-results\pwa-la-página-sin-conexión-c5a23-px-y-respeta-el-modo-oscuro-chromium\error-context.md
 
@@ -863,8 +863,8 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:16:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:16:9
 
     Error Context: test-results\security-A-01-la-cookie-de-sesión-es-httpOnly-y-SameSite-Lax-chromium\error-context.md
 
@@ -889,7 +889,7 @@ Running 148 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.get: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:29:36
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:29:36
 
     Error Context: test-results\security-A-03-cabeceras-de-seguridad-en-de-login-chromium\error-context.md
 
@@ -914,7 +914,7 @@ Running 148 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.get: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:29:36
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:29:36
 
     Error Context: test-results\security-A-03-cabeceras-de-seguridad-en-en-signup-chromium\error-context.md
 
@@ -939,7 +939,7 @@ Running 148 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.get: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:29:36
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:29:36
 
     Error Context: test-results\security-A-03-cabeceras-de-seguridad-en-es-forgot-password-chromium\error-context.md
 
@@ -964,7 +964,7 @@ Running 148 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.get: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:40:38
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:40:38
 
     Error Context: test-results\security-las-páginas-con-t-ba7cf-o-referrer-y-no-store-en-de-chromium\error-context.md
 
@@ -989,7 +989,7 @@ Running 148 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.get: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:40:38
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:40:38
 
     Error Context: test-results\security-las-páginas-con-t-9e7d5-o-referrer-y-no-store-en-en-chromium\error-context.md
 
@@ -1014,7 +1014,7 @@ Running 148 tests using 1 worker
         - accept-encoding: gzip,deflate,br
 
         at apiRequestContext.get: connect ECONNREFUSED ::1:3100
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:40:38
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:40:38
 
     Error Context: test-results\security-las-páginas-con-t-625bc-o-referrer-y-no-store-en-es-chromium\error-context.md
 
@@ -1042,7 +1042,7 @@ Running 148 tests using 1 worker
       51 |   await expect(page).toHaveURL(/\/de\/login\?linkError=1$/);
       52 |   await page.goto(`/auth/confirm?${dup}&type=signup&type=recovery&next=%2Fde%2Faccount`);
       53 |   await expect(page).toHaveURL(/\/de\/login\?linkError=1$/);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:50:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:50:14
 
     Error Context: test-results\security-A-02-un-enlace-co-71427-rechaza-fijación-de-sesión--chromium\error-context.md
 
@@ -1070,7 +1070,7 @@ Running 148 tests using 1 worker
       87 |   await expect(page).toHaveURL(/\/de\/login\?linkError=1$/);
       88 |   await page.goto('/de/account');
       89 |   await expect(page).toHaveURL(/\/de\/login/);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:86:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:86:14
 
     Error Context: test-results\security-A-02-el-ataque-co-dd4a6--con-la-sesión-del-atacante-chromium\error-context.md
 
@@ -1098,7 +1098,7 @@ Running 148 tests using 1 worker
       105 |   await expect(page).toHaveURL(/\/de\/login\?confirmed=1/);
       106 |   await page.goto('/de/account');
       107 |   await expect(page).toHaveURL(/\/de\/login/);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:104:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:104:14
 
     Error Context: test-results\security-R-02-T-10-el-enla-a7dc1--ninguna-sesión-login-CSRF--chromium\error-context.md
 
@@ -1128,8 +1128,8 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:117:9
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:117:9
 
     Error Context: test-results\security-A-07-«mis-reserva-58612-s-de-los-clientes-del-salón-chromium\error-context.md
 
@@ -1157,7 +1157,7 @@ Running 148 tests using 1 worker
       128 |     await page.getByLabel('E-Mail').fill(email);
       129 |     await page.getByLabel('Passwort').fill(PASSWORD);
       130 |     await page.getByRole('button', { name: 'Konto erstellen' }).click();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:127:16
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:127:16
 
     Error Context: test-results\security-A-04-registrar-do-21b72-uencia-no-delata-la-cuenta--chromium\error-context.md
 
@@ -1185,7 +1185,7 @@ Running 148 tests using 1 worker
       139 |   await page.getByLabel('E-Mail').fill(uniqueEmail('larga'));
       140 |   await page.getByLabel('Passwort').evaluate((input: HTMLInputElement) => {
       141 |     if (input.form) input.form.noValidate = true;
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:138:14
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\security.spec.ts:138:14
 
     Error Context: test-results\security-A-12-un-fallo-del-3b7fc--no-dice-«revisa-tu-correo»-chromium\error-context.md
 
@@ -1215,9 +1215,9 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:32:44
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:32:44
 
     Error Context: test-results\staff-REQ-002-el-owner-inv-9da86-uenta-y-entra-como-empleado-chromium\error-context.md
 
@@ -1247,9 +1247,9 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:62:42
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:62:42
 
     Error Context: test-results\staff-REQ-002-un-enlace-re-8825d-so-ni-consume-la-invitación-chromium\error-context.md
 
@@ -1279,9 +1279,9 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:90:42
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:90:42
 
     Error Context: test-results\staff-REQ-002-una-invitaci-d4440-uenta-sin-sesión-se-rechaza-chromium\error-context.md
 
@@ -1311,9 +1311,9 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:108:31
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:108:31
 
     Error Context: test-results\staff-REQ-002-un-email-inválido-no-envía-ninguna-invitación-chromium\error-context.md
 
@@ -1343,9 +1343,9 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:121:44
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:121:44
 
     Error Context: test-results\staff-REQ-030-al-dar-de-ba-e040c-ión-ya-no-ve-nada-del-salón-chromium\error-context.md
 
@@ -1375,9 +1375,9 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:145:31
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:145:31
 
     Error Context: test-results\staff-REQ-030-no-se-puede-dar-de-baja-al-último-owner-chromium\error-context.md
 
@@ -1407,9 +1407,9 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:153:20
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:153:20
 
     Error Context: test-results\staff-no-se-envía-correo-a-3dd87--cuando-la-invitación-falla-chromium\error-context.md
 
@@ -1439,9 +1439,9 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at ownerWithCompany (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:168:20
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at ownerWithCompany (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:16:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\staff.spec.ts:168:20
 
     Error Context: test-results\staff-accesibilidad-y-375-px-del-panel-del-salón-chromium\error-context.md
 
@@ -1471,9 +1471,9 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:25:29
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:25:29
 
     Error Context: test-results\whatsapp-link-el-owner-gua-1df27-leva-a-wa-me-con-el-mensaje-chromium\error-context.md
 
@@ -1503,9 +1503,9 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:60:29
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:60:29
 
     Error Context: test-results\whatsapp-link-sin-número-n-72ac3-r-el-número-oculta-el-botón-chromium\error-context.md
 
@@ -1535,9 +1535,9 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:90:29
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:90:29
 
     Error Context: test-results\whatsapp-link-el-nombre-de-57d70-enlace-y-no-rompe-la-página-chromium\error-context.md
 
@@ -1567,9 +1567,9 @@ Running 148 tests using 1 worker
       6 |   const loginUrl = page.url();
       7 |   await page.getByLabel('E-Mail').fill(email);
       8 |   await page.getByLabel('Passwort').fill(password);
-        at login (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
-        at ownerSession (C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:18:9)
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:109:23
+        at login (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\helpers\ui.ts:5:14)
+        at ownerSession (C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:18:9)
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\whatsapp-link.spec.ts:109:23
 
     Error Context: test-results\whatsapp-link-un-employee--bb9f3-úmero-de-WhatsApp-del-salón-chromium\error-context.md
 

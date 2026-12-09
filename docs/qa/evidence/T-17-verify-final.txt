@@ -267,7 +267,7 @@ Running 157 tests using 1 worker
       152 |
       153 |   await page.getByRole('button', { name: 'Abmelden' }).click();
       154 |   await login(page, email, PASSWORD);
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:151:42
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\access.spec.ts:151:42
 
     Error Context: test-results\access-REQ-031-recuperar-l-f8e47-uenta-y-entrar-con-la-nueva-chromium\error-context.md
 

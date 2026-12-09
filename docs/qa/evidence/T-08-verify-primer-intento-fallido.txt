@@ -212,7 +212,7 @@ Running 121 tests using 1 worker
     + Received  + 1
 
       Object {
-        "email": "t05-cliente-89a406c6@test.local",
+        "email": "<EMAIL>",
         "source": "public",
         "status": "confirmed",
     -   "tokens": 1,
@@ -226,7 +226,7 @@ Running 121 tests using 1 worker
       118 |   expect([s.ana, s.berta]).toContain(rows[0]?.employee_id);
       119 |
       120 |   // La página de huecos no está en caché: el hueco reservado sigue ofreciéndose a la otra empleada, pero tras dos reservas desaparece.
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:117:19
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\reservafacil\tests\e2e\public-booking.spec.ts:117:19
 
     Error Context: test-results\public-booking-REQ-011-034-38d4d-ega-a-su-reserva-con-enlace-chromium\error-context.md
 

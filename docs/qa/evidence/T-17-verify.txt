@@ -267,7 +267,7 @@ Running 157 tests using 1 worker
       340 |   await page.getByRole('link', { name: 'Reservierungen ansehen' }).click();
       341 |   await expect(page).toHaveURL(/\/de\/dashboard\/calendar\?.*view=upcoming/);
       342 |   await expect(list(page).getByText('Clienta Libre')).toBeVisible();
-        at C:\Users\Admin\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:339:92
+        at C:\Users\<usuario>\Documents\VIDAL ECOSYSTEM\rf-t17\tests\e2e\panel-calendar.spec.ts:339:92
 
     Error Context: test-results\panel-calendar-REQ-030-las-3adc4-ancelan-desde-el-calendario-chromium\error-context.md
 
