@@ -176,7 +176,7 @@ export default async function ServicesPage({ params, searchParams }: { params: P
                 </div>
               </details>
               {service.active && assigned.size === 0 ? (
-                <p role="status" className="notice error">
+                <p className="notice error">
                   {t('services.noEmployees')}
                 </p>
               ) : null}

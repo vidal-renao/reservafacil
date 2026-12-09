@@ -113,11 +113,12 @@
         <button type="button" data-retry>Intentar de nuevo</button>
       </section>
     </main>
-    <footer>© 2026 VIDAL ECOSYSTEM · v0.9.0</footer>
+    <footer>© <span data-year>2026</span> VIDAL ECOSYSTEM · v0.9.0</footer>
     <script>
       // Cuando el service worker sirve esta página, la dirección sigue siendo la que se pidió (/de/…, /en/…, /es/…): se muestra
       // solo ese idioma. Sin una dirección con idioma (o sin JavaScript) se ven los tres.
       (function () {
+        document.querySelector('[data-year]').textContent = String(new Date().getFullYear());
         var locale = location.pathname.split('/')[1];
         var sections = document.querySelectorAll('[data-lang]');
         if (['de', 'en', 'es'].indexOf(locale) !== -1) {

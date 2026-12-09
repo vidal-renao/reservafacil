@@ -42,7 +42,7 @@ if ($LASTEXITCODE -ne 0) {
     if ($envFiles) { $problems += "archivos .env versionados: $($envFiles -join ', ')" }
 
     $secretPattern = 'sb_secret_[A-Za-z0-9_-]{10,}|eyJhbGciOiJIUzI1NiIs[A-Za-z0-9._-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
-    $textFiles = $tracked | Where-Object { $_ -match '\.(md|ts|tsx|js|mjs|cjs|json|sql|toml|ya?ml|ps1|sh|txt)$|^\.env\.example$' }
+    $textFiles = $tracked | Where-Object { $_ -match '\.(md|ts|tsx|js|mjs|cjs|json|sql|toml|ya?ml|ps1|sh|txt|log)$|^\.env\.example$' }
     foreach ($f in $textFiles) {
         if ((Test-Path -LiteralPath $f) -and (Select-String -LiteralPath $f -Pattern $secretPattern -Quiet)) {
             $problems += "posible secreto en $f"
@@ -103,8 +103,9 @@ if (Test-NpmScript 'test:integration' 'test:integration') { Invoke-Stage 'test:i
 # Un puerto ocupado es un fallo: reutilizar ese servidor probaria otro codigo.
 function Start-E2eServer {
     $port = 3100
+    $busy = "el puerto $port ya esta ocupado; para ese servidor y repite"
     if (Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue) {
-        Add-Result 'test:e2e' 'FAIL' "el puerto $port ya esta ocupado; para ese servidor y repite"
+        Add-Result 'test:e2e' 'FAIL' $busy
         return $null
     }
     $previousAppUrl = $env:APP_URL
@@ -113,12 +114,22 @@ function Start-E2eServer {
         Write-Host "`n== servidor E2E" -ForegroundColor Cyan
         & npm run build --silent | Out-Host
         if ($LASTEXITCODE -ne 0) { Add-Result 'test:e2e' 'FAIL' 'la compilacion fallo'; return $null }
-        $process = Start-Process -FilePath 'node' -ArgumentList 'node_modules/next/dist/bin/next', 'start', '--port', "$port" -PassThru -WindowStyle Hidden
+        # La compilacion tarda: otro proceso puede haber ocupado el puerto entretanto.
+        if (Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue) {
+            Add-Result 'test:e2e' 'FAIL' $busy
+            return $null
+        }
+        $process = Start-Process -FilePath 'node' -ArgumentList 'node_modules/next/dist/bin/next', 'start', '--port', "$port" -PassThru -WindowStyle Hidden `
+            -RedirectStandardOutput '.next/e2e-server.log' -RedirectStandardError '.next/e2e-server.err.log'
         foreach ($attempt in 1..60) {
             if ($process.HasExited) { break }
             try {
                 Invoke-WebRequest "http://localhost:$port/de" -UseBasicParsing -TimeoutSec 5 | Out-Null
-                return $process
+                # Quien responde tiene que ser NUESTRO servidor (o un hijo suyo), no uno ajeno en el mismo puerto.
+                $owners = @(Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue | ForEach-Object { $_.OwningProcess })
+                $ours = @($process.Id) + @(Get-CimInstance Win32_Process -Filter "ParentProcessId=$($process.Id)" | ForEach-Object { $_.ProcessId })
+                if (-not $process.HasExited -and @($owners | Where-Object { $ours -contains $_ }).Count -gt 0) { return $process }
+                Start-Sleep -Seconds 1
             } catch { Start-Sleep -Seconds 1 }
         }
         if (-not $process.HasExited) { & taskkill /PID $process.Id /T /F 2>&1 | Out-Null }
@@ -141,8 +152,10 @@ elseif (Test-NpmScript 'test:e2e' 'test:e2e') {
     } finally {
         if ($server) { & taskkill /PID $server.Id /T /F 2>&1 | Out-Null }
     }
-    # Constitucion 5: ningun secreto de .env.local en el codigo que llega al navegador (el build lo hacen los E2E).
-    Invoke-Stage 'build-secrets' 'node' @('scripts/check-build-secrets.ts')
+    # Constitucion 5: ningun secreto de .env.local en el codigo que llega al navegador. Sin compilacion en esta
+    # ejecucion no se analiza un .next antiguo.
+    if ($serverReady) { Invoke-Stage 'build-secrets' 'node' @('scripts/check-build-secrets.ts') }
+    else { Add-Result 'build-secrets' 'FAIL' 'sin compilacion en esta ejecucion' }
 }
 
 # --- resumen ---------------------------------------------------------------
