@@ -3,7 +3,7 @@
 > vitest run --project unit tests/unit/design-tokens.test.ts
 
 
- RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+ RUN  v5.1.0 C:/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil
 
  ❯ |unit| tests/unit/design-tokens.test.ts (33 tests | 24 failed) 41ms
    ❯ T-17 A: contrato de tokens Agenda de citas (33)

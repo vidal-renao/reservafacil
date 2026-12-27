@@ -8,7 +8,7 @@
 - Plan recuperado de `35fcc69`, disponible en `feat/t17-diseno-visual` (punta inspeccionada `d445155`). Se conserva como referencia histórica; su paleta azul y estado «propuesto» quedan sustituidos **solo para A** por la autorización actual y `prompt-T-17-pieza-A.md` del propietario.
 - Esa rama contiene B/C/D: no se integra ni se modifica su worktree. Sus verificaciones son históricas, no resultados nuevos.
 - La documentación de esa rama registra producción y una delegación anterior. La solicitud actual prevalece: sin merges, despliegues, mutaciones remotas ni cambios de Auth compartido.
-- Guía externa: `C:/Users/Admin/Downloads/frontend-design-SKILL.md`, licencia Apache-2.0 en `frontend-design-LICENSE.txt`, conservadas sin modificación ni redistribución.
+- Guía externa: `C:/Users/<usuario>/Downloads/frontend-design-SKILL.md`, licencia Apache-2.0 en `frontend-design-LICENSE.txt`, conservadas sin modificación ni redistribución.
 
 ## Archivos permitidos
 

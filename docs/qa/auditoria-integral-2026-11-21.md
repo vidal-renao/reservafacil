@@ -81,7 +81,7 @@ Evidencias: [generador SQL](../../scripts/build-schema-sql.mjs), [verify](../../
 
 ## 4. Contraste del prompt T-17 A con el código
 
-Referencia externa: `C:/Users/Admin/Downloads/prompt-T-17-pieza-A.md`.
+Referencia externa: `C:/Users/<usuario>/Downloads/prompt-T-17-pieza-A.md`.
 
 | Elemento de A | Estado comprobado |
 |---|---|
@@ -113,7 +113,7 @@ Se calcularon los 28 pares indicados por el prompt: 14 claros y 14 oscuros. Se u
 
 Todos esos pares superan el umbral. Esto verifica los valores de la propuesta, no su aplicación efectiva en todas las pantallas ni la conformidad completa de la interfaz.
 
-La guía `C:/Users/Admin/Downloads/frontend-design-SKILL.md` da prioridad al brief. Se recomienda conservar fuente del sistema, paleta y sobriedad de A, sin introducir otra estética.
+La guía `C:/Users/<usuario>/Downloads/frontend-design-SKILL.md` da prioridad al brief. Se recomienda conservar fuente del sistema, paleta y sobriedad de A, sin introducir otra estética.
 
 ### H-03 — P2: incoherencias de alcance y aceptación en el prompt
 
@@ -130,7 +130,7 @@ La guía `C:/Users/Admin/Downloads/frontend-design-SKILL.md` da prioridad al bri
 
 ### Licencia y atribución de la guía
 
-Se leyó `C:/Users/Admin/Downloads/frontend-design-LICENSE.txt`, que contiene Apache License 2.0. La licencia y la guía permanecieron intactas. No se copiaron ni redistribuyeron como parte de la auditoría o de este documento.
+Se leyó `C:/Users/<usuario>/Downloads/frontend-design-LICENSE.txt`, que contiene Apache License 2.0. La licencia y la guía permanecieron intactas. No se copiaron ni redistribuyeron como parte de la auditoría o de este documento.
 
 Cualquier futura incorporación de la skill deberá conservar su licencia y atribuciones. La atribución de este informe a VIDAL ECOSYSTEM no sustituye las de terceros.
 
