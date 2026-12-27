@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { APP_VERSION } from '@/lib/app-version';
 import { BrandMark } from '@/components/brand-mark';
 import { ServiceWorker } from '@/components/service-worker';
 import { SiteHeader } from '@/components/site-header';
@@ -44,7 +45,7 @@ export default async function LocaleLayout({
           <footer className="site-footer">
             <p>
               <BrandMark />
-              <span>{t('copyright', { year: String(new Date().getFullYear()) })}</span>
+              <span>{t('copyright', { year: String(new Date().getFullYear()), version: APP_VERSION })}</span>
             </p>
           </footer>
         </NextIntlClientProvider>

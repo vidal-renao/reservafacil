@@ -16,7 +16,7 @@
     "notFoundTitle": "Page not found",
     "notFoundText": "This page does not exist or the salon could not be found. Check the address or go back to the home page.",
     "backHome": "Back to home",
-    "copyright": "© {year} VIDAL ECOSYSTEM"
+    "copyright": "© {year} VIDAL ECOSYSTEM · v{version}"
   },
   "home": {
     "title": "ReservaFácil",

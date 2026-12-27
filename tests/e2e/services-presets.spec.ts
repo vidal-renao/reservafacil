@@ -31,6 +31,13 @@ test('el owner añade dos presets con un clic y aparecen en la lista; repetirlos
 
   // Los ya creados desaparecen del catálogo y un envío forzado tampoco duplica.
   await expect(page.getByLabel(/^Herrenschnitt/)).toHaveCount(0);
+  await page.locator('form.preset-form').evaluate((form) => {
+    // Envío manipulado: un preset ya creado repetido y una clave inventada.
+    for (const value of ['herrenschnitt', 'herrenschnitt', 'inventado']) {
+      const input = Object.assign(document.createElement('input'), { type: 'hidden', name: 'presetKeys', value });
+      form.append(input);
+    }
+  });
   await page.getByLabel(/^Damenschnitt/).check();
   await page.getByRole('button', { name: 'Ausgewählte hinzufügen' }).click();
   // Se espera a que la segunda alta aparezca en la lista: el aviso «Gespeichert» de la primera aún podría estar en pantalla.

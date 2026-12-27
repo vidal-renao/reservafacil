@@ -36,3 +36,11 @@ Estado: AUTORREVISIÓN (la hizo el mismo agente que implementó; no es revisión
 ## Pendiente
 
 verify.ps1, E2E, revisión visual a 375 px y revisión independiente.
+
+## Auditoría independiente (2026-12-09, Opus 5.5)
+
+Sustituye a las notas anteriores que decían que verify, E2E y capturas estaban pendientes: quedaron hechos en «Evidencia». La pasada limpia no registró el SHA y precede a un ajuste de CSS, así que no cubre exactamente el commit publicado `453447e`.
+
+- Sin hallazgos bloqueantes. Permisos y formulario manipulado correctos.
+- Corregido en 0.9.0: la E2E ahora envía claves repetidas e inventadas; se quitó `role="status"` del aviso estático.
+- **Abierto:** un doble envío o dos pestañas pueden crear servicios duplicados (no hay restricción única en la base); si todo lo elegido ya existe se muestra «Gespeichert»; no hay prueba de la acción con un usuario no owner (lo protege RLS); axe no abre las tarjetas plegadas; claves i18n sin usar.
