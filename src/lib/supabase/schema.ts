@@ -7,7 +7,13 @@ const FORBIDDEN = new Set(['pg_catalog', 'information_schema', 'auth', 'storage'
 
 export function dbSchema(env: Record<string, string | undefined> = process.env): string {
   const value = env.SUPABASE_DB_SCHEMA;
-  if (value === undefined || value === '') return 'public';
+  if (value === undefined || value === '') {
+    // En producción el proyecto es compartido: sin esquema propio la app apuntaría al esquema public de las demás aplicaciones.
+    if (env.NODE_ENV === 'production') {
+      throw new Error('SUPABASE_DB_SCHEMA es obligatorio en producción: sin él la app apuntaría al esquema public del proyecto compartido');
+    }
+    return 'public';
+  }
   if (!SIMPLE.test(value) || FORBIDDEN.has(value) || value.startsWith('pg_')) throw new Error('SUPABASE_DB_SCHEMA no es un nombre de esquema válido');
   return value;
 }
