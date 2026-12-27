@@ -10,7 +10,7 @@
 
 == test:unit
 
- RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+ RUN  v5.1.0 C:/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil
 
 
  Test Files  13 passed (13)
@@ -40,27 +40,27 @@ We recommend updating regularly for new features and bug fixes: https://supabase
 
 == db test (pgTAP)
 Connecting to local database...
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql ......... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/01_schema_constraints.test.sql .. ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/02_rls_two_companies.test.sql ... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/03_bookings_schema.test.sql ..... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/04_audit_log.test.sql ........... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/05_slot_rules.test.sql .......... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/06_booking_public.test.sql ...... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/07_booking_changes.test.sql ..... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/08_bookings_rls.test.sql ........ ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/09_booking_guards.test.sql ...... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/10_normalization.test.sql ....... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/11_availability.test.sql ........ ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/12_company_onboarding.test.sql .. ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/13_staff_invitations.test.sql ... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/14_account_linking.test.sql ..... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/15_panel_salon.test.sql ......... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/16_public_flow.test.sql ......... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/17_notifications.test.sql ....... ok
-psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/18_privacy.test.sql:257: NOTICE:  column "outbox_id" of relation "rate_limit_hits" already exists, skipping
-psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/18_privacy.test.sql:309: WARNING:  apply_retention: 1 fichas saltadas (reserva futura, avisos sin enviar o error)
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/18_privacy.test.sql ............. ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql ......... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/01_schema_constraints.test.sql .. ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/02_rls_two_companies.test.sql ... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/03_bookings_schema.test.sql ..... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/04_audit_log.test.sql ........... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/05_slot_rules.test.sql .......... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/06_booking_public.test.sql ...... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/07_booking_changes.test.sql ..... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/08_bookings_rls.test.sql ........ ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/09_booking_guards.test.sql ...... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/10_normalization.test.sql ....... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/11_availability.test.sql ........ ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/12_company_onboarding.test.sql .. ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/13_staff_invitations.test.sql ... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/14_account_linking.test.sql ..... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/15_panel_salon.test.sql ......... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/16_public_flow.test.sql ......... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/17_notifications.test.sql ....... ok
+psql:/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/18_privacy.test.sql:257: NOTICE:  column "outbox_id" of relation "rate_limit_hits" already exists, skipping
+psql:/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/18_privacy.test.sql:309: WARNING:  apply_retention: 1 fichas saltadas (reserva futura, avisos sin enviar o error)
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/18_privacy.test.sql ............. ok
 All tests successful.
 Files=19, Tests=889,  5 wallclock secs ( 0.23 usr  0.07 sys +  0.36 cusr  0.22 csys =  0.88 CPU)
 Result: PASS
@@ -70,7 +70,7 @@ We recommend updating regularly for new features and bug fixes: https://supabase
 
 == test:integration
 
- RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+ RUN  v5.1.0 C:/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil
 
 
  Test Files  8 passed (8)

@@ -8,6 +8,6 @@
 #         have: false
 #         want: true
 Failed 3/47 subtests 
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/15_panel_salon.test.sql (Wstat: 0 Tests: 47 Failed: 3)
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/15_panel_salon.test.sql (Wstat: 0 Tests: 47 Failed: 3)
   Failed tests:  35-37
 Result: FAIL

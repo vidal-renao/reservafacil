@@ -1,5 +1,5 @@
 
- RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+ RUN  v5.1.0 C:/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil
 
  ❯ |integration| tests/integration/supabase-local.test.ts (5 tests | 3 failed) 105ms
    ❯ Supabase local (5)

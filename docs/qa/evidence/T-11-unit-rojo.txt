@@ -1,12 +1,12 @@
 
- RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+ RUN  v5.1.0 C:/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil
 
  ❯ |unit| tests/unit/whatsapp-link.test.ts (0 test)
 
 ⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
 
  FAIL  |unit| tests/unit/whatsapp-link.test.ts [ tests/unit/whatsapp-link.test.ts ]
-Error: Cannot find package '@/lib/whatsapp-link' imported from C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/tests/unit/whatsapp-link.test.ts
+Error: Cannot find package '@/lib/whatsapp-link' imported from C:/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/tests/unit/whatsapp-link.test.ts
  ❯ tests/unit/whatsapp-link.test.ts:2:1
       1| import { describe, expect, it } from 'vitest';
       2| import { normalizeWhatsappPhone, whatsappUrl } from '@/lib/whatsapp-li…

@@ -1,8 +1,8 @@
 Connecting to local database...
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql ......... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/01_schema_constraints.test.sql .. ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/02_rls_two_companies.test.sql ... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/03_bookings_schema.test.sql ..... 
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql ......... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/01_schema_constraints.test.sql .. ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/02_rls_two_companies.test.sql ... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/03_bookings_schema.test.sql ..... 
 # Failed test 1: "primera reserva 10:00-10:30"
 #     died: 42P01: relation "public.bookings" does not exist
 #         CONTEXT:
@@ -97,10 +97,10 @@ Connecting to local database...
 #       wanted: 23505
 # Looks like you planned 30 tests but ran 28
 Failed 29/30 subtests 
-psql:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/04_audit_log.test.sql:15: ERROR:  relation "public.audit_log" does not exist
+psql:/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/04_audit_log.test.sql:15: ERROR:  relation "public.audit_log" does not exist
 LINE 1: select is((select count(*)::int from public.audit_log where ...
                                              ^
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/04_audit_log.test.sql ........... 
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/04_audit_log.test.sql ........... 
 # Failed test 1: "private.audit_write inserta una fila"
 #     died: 42883: function private.actor_ref_for_user(unknown) does not exist
 #         HINT:       No function matches the given name and argument types. You might need to add explicit type casts.
@@ -111,10 +111,10 @@ Failed 17/17 subtests
 
 Test Summary Report
 -------------------
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/03_bookings_schema.test.sql   (Wstat: 0 Tests: 28 Failed: 27)
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/03_bookings_schema.test.sql   (Wstat: 0 Tests: 28 Failed: 27)
   Failed tests:  1-27
   Parse errors: Bad plan.  You planned 30 tests but ran 28.
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/04_audit_log.test.sql         (Wstat: 768 (exited 3) Tests: 1 Failed: 1)
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/04_audit_log.test.sql         (Wstat: 768 (exited 3) Tests: 1 Failed: 1)
   Failed test:  1
   Non-zero exit status: 3
   Parse errors: Bad plan.  You planned 17 tests but ran 1.

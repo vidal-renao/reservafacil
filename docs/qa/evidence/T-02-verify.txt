@@ -10,7 +10,7 @@
 
 == test:unit
 
- RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+ RUN  v5.1.0 C:/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil
 
 
  Test Files  1 passed (1)
@@ -40,9 +40,9 @@ We recommend updating regularly for new features and bug fixes: https://supabase
 
 == db test (pgTAP)
 Connecting to local database...
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql ......... ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/01_schema_constraints.test.sql .. ok
-/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/02_rls_two_companies.test.sql ... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/00_rls_catalog.test.sql ......... ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/01_schema_constraints.test.sql .. ok
+/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil/supabase/tests/02_rls_two_companies.test.sql ... ok
 All tests successful.
 Files=3, Tests=142,  0 wallclock secs ( 0.04 usr  0.03 sys +  0.04 cusr  0.04 csys =  0.15 CPU)
 Result: PASS
@@ -52,7 +52,7 @@ We recommend updating regularly for new features and bug fixes: https://supabase
 
 == test:integration
 
- RUN  v5.1.0 C:/Users/Admin/Documents/VIDAL ECOSYSTEM/reservafacil
+ RUN  v5.1.0 C:/Users/<usuario>/Documents/VIDAL ECOSYSTEM/reservafacil
 
 
  Test Files  1 passed (1)
