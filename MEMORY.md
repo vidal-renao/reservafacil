@@ -4,6 +4,10 @@
 
 ## Índice vigente
 
+- **Actualización posterior:** Preview READY de `c658a61`, reutilizando `reservafacil`, sin promoción. Owner solicitado ya existente; demo remota creada en salón separado y login/RLS puntual verificados. Evidencias y límites en la sección «Preview y demo» de despliegue. Staging descartado por el propietario. Compartir sin cuenta Vercel sigue bloqueado por revisión automática hasta autorización explícita del enlace temporal.
+
+- [Preparación remota, comprobación 2026-11-21](docs/deploy/produccion.md): autorización posterior para preparar despliegue de pruebas en un proyecto gratuito existente con esquema propio. Seleccionado `upuhppsbolpdpaighzfq` por menor tamaño total. `reservafacil` y `reservafacil_private` ya existen; no recreados. Auth actualmente no autoconfirma el correo. Staging separado y nuevo despliegue siguen Pending; no se ha modificado configuración compartida ni contratado servicios. Esta autorización posterior sustituye la frase inicial «sin despliegue autorizado» únicamente para el entorno de pruebas solicitado, no para promover a producción.
+
 - [Contrato de A](docs/plan/tareas/T-17A-contrato.md): alcance, archivos, requisitos y validación. Dirección «Agenda de citas» y tokens del prompt del propietario; incluye color PWA y actualización de caché. B/C/D/E fuera.
 - [Plan T-17 recuperado](docs/plan/tareas/T-17-diseno-visual.md): fuente `35fcc69`, encontrada en `feat/t17-diseno-visual` (`d445155`). Referencia histórica: su paleta azul se sustituye para A por el contrato aprobado. Esa rama contiene B/C/D y no se ha integrado.
 - [Aprobaciones](docs/qa/aprobaciones.md) y [trazabilidad](docs/qa/trazabilidad.md): el registro actual distingue implementación, evidencia histórica y comprobaciones nuevas.
@@ -25,3 +29,5 @@ SPEC-001 y puerta 2 aprobadas; Next.js 16.4.5 aceptado (ADR-0003). Invitación d
 SPEC-002 y su plan figuran aprobados en la MEMORY histórica de `2943a76`; proveedor real, gasto y configuración compartida no están autorizados por la tarea actual. Las delegaciones antiguas de otras ramas no amplían estos permisos.
 
 © VIDAL ECOSYSTEM
+
+- Enlace demo de siete días autorizado y creado sobre alias dedicado; acceso HTTP sin login Vercel comprobado. Caduca 2026-11-28 13:32 Europe/Vienna. Detalle en docs/deploy/produccion.md; sustituye el bloqueo anterior.

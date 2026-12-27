@@ -1,4 +1,6 @@
 import { getTranslations } from 'next-intl/server';
+import { cookies } from 'next/headers';
+import { generateTemporaryPasswordAction } from './actions';
 import { z } from 'zod';
 import { addSelfAsEmployeeAction, deactivateEmployeeAction, inviteStaffAction } from '@/app/[locale]/actions';
 import { Link, redirect } from '@/i18n/navigation';
@@ -17,6 +19,7 @@ const invitationRow = z.object({ id: z.uuid(), email: z.string(), expires_at: z.
 export default async function DashboardPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: SearchParams }) {
   const locale = await pageLocale(params);
   const query = await searchParams;
+  const temporaryPassword = (await cookies()).get('reservafacil-temporary-password')?.value;
   const t = await getTranslations({ locale, namespace: 'dashboard' });
   const c = await getTranslations({ locale, namespace: 'panel.calendar' });
   const user = await getCurrentUser();
@@ -74,6 +77,17 @@ export default async function DashboardPage({ params, searchParams }: { params: 
   return (
     <>
       <h1>{t('title')}</h1>
+      <section aria-labelledby="temporary-password">
+        <h2 id="temporary-password">{t('recoveryTitle')}</h2>
+        <p>{t('recoveryHint')}</p>
+        {query.recovery === 'generated' && temporaryPassword ? <p role="status" className="notice ok">{t('recoveryGenerated', { email: String(query.email), password: temporaryPassword })}</p> : null}
+        {query.recovery === 'notfound' ? <p role="alert" className="notice error">{t('recoveryNotFound')}</p> : null}
+        {query.recovery === 'error' ? <p role="alert" className="notice error">{t('recoveryError')}</p> : null}
+        <form action={generateTemporaryPasswordAction.bind(null, locale)}>
+          <label>{t('recoveryEmail')}<input type="email" name="email" autoComplete="off" required /></label>
+          <button type="submit">{t('recoverySubmit')}</button>
+        </form>
+      </section>
       <dl>
         <dt>{t('company')}</dt>
         <dd>{membership.companies?.name}</dd>

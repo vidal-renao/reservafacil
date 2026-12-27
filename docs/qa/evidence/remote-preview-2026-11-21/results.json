@@ -1,0 +1,12 @@
+{
+  "demoLoginApi": true,
+  "membershipIsolation": true,
+  "screens": [
+    "services-light-375.png",
+    "services-dark-375.png",
+    "services-light-1280.png",
+    "services-dark-1280.png"
+  ],
+  "browserLogin": true,
+  "dispatchStatus": 404
+}

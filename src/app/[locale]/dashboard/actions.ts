@@ -19,6 +19,9 @@ import { kickDispatcher } from '@/lib/notifications/kick';
 import { userRpc } from '@/lib/rpc';
 import { isValidDateString, localDateOf } from '@/lib/zurich';
 import { z } from 'zod';
+import { cookies } from 'next/headers';
+import { randomBytes } from 'node:crypto';
+import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 
 // Acciones del panel del salón. Cada una vuelve a comprobar sesión, empresa y rol en el servidor: nada del formulario (ni el
 // identificador de empresa ni el de empleado) se da por bueno, y toda escritura se hace con la sesión del usuario, así que RLS
@@ -29,6 +32,24 @@ const field = (form: FormData, name: string): string => {
   const value = form.get(name);
   return typeof value === 'string' ? value : '';
 };
+
+export async function generateTemporaryPasswordAction(locale: Locale, form: FormData): Promise<void> {
+  const go = goer(locale);
+  const m = await requireMembership(locale, '/dashboard');
+  if (!m?.isOwner) return go('/dashboard', { recovery: 'forbidden' });
+  const email = field(form, 'email').trim().toLowerCase();
+  if (!z.email().safeParse(email).success) return go('/dashboard', { recovery: 'invalid' });
+  const admin = createSupabaseAdminClient();
+  const { data: users, error: listError } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
+  const user = users?.users.find((candidate) => candidate.email?.toLowerCase() === email);
+  if (listError || !user) return go('/dashboard', { recovery: 'notfound' });
+  const temporaryPassword = `Rf-${randomBytes(18).toString('base64url')}-7a!`;
+  const { error } = await admin.auth.admin.updateUserById(user.id, { password: temporaryPassword });
+  if (error) return go('/dashboard', { recovery: 'error' });
+  const cookieStore = await cookies();
+  cookieStore.set('reservafacil-temporary-password', temporaryPassword, { httpOnly: true, sameSite: 'strict', secure: true, maxAge: 60, path: `/${locale}/dashboard` });
+  return go('/dashboard', { recovery: 'generated', email });
+}
 
 export async function createServiceAction(locale: Locale, form: FormData): Promise<void> {
   const go = goer(locale);
